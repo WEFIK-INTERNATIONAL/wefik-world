@@ -47,7 +47,6 @@ const CommandPalette = dynamic(
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
 });
@@ -55,7 +54,6 @@ const geist = Geist({
 const monoFont = JetBrains_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
   preload: false,
 });
