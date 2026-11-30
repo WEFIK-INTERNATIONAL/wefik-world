@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { createStaticClient } from '@/lib/supabase/static';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { MembershipPricingCards } from '@/components/pricing/membership-pricing-cards';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
@@ -43,14 +44,32 @@ export const metadata = {
     'Join our All-Access membership. Monthly and Lifetime options with unlimited downloads, commercial licenses, and priority developer support.',
 };
 
-export default async function PricingPage() {
-  const supabase = createStaticClient();
+type PricingPlanItem = {
+  plan: 'monthly' | 'lifetime';
+  name: string;
+  price_inr: number;
+  interval: string;
+  description: string;
+  features: string[];
+};
 
-  // Fetch plans from membership_plans DB table
-  const { data: plansData } = await supabase
-    .from('membership_plans')
-    .select('plan, name, price_inr, interval, description, features')
-    .eq('is_active', true);
+export default async function PricingPage() {
+  let plansData: PricingPlanItem[] | null = null;
+
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = createStaticClient();
+      const { data, error } = await supabase
+        .from('membership_plans')
+        .select('plan, name, price_inr, interval, description, features')
+        .eq('is_active', true);
+      if (!error && data && data.length > 0) {
+        plansData = data as unknown as PricingPlanItem[];
+      }
+    } catch (err) {
+      console.error('[pricing] Failed to fetch membership plans:', err instanceof Error ? err.message : String(err));
+    }
+  }
 
   const fallbackPlans = [
     {

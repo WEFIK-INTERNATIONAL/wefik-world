@@ -76,11 +76,17 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
       "eslint --fix --max-warnings=0 --no-warn-ignored"
     ]
+  },
+  "allowScripts": {
+    "@sentry/cli@2.58.6": true,
+    "core-js@3.50.0": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }
