@@ -145,7 +145,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
             return (
               <div
                 key={item.licenseId}
-                className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col justify-between hover:border-deep-green/30 transition-all duration-300"
+                className="cf-card p-5 flex flex-col justify-between hover:border-deep-green/30 transition-all duration-300"
               >
                 <div>
                   {/* Thumbnail & Title */}
@@ -161,10 +161,10 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-deep-green/10 text-deep-green capitalize">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-deep-green/10 text-deep-green capitalize">
                           {item.licenseType} License
                         </span>
-                        <span className="text-[10px] font-mono text-slate">v{item.version}</span>
+                        <span className="text-xs font-mono text-slate">v{item.version}</span>
                       </div>
                       <h4 className="text-base font-bold text-[var(--text)] truncate font-display">
                         {item.productTitle}
@@ -175,8 +175,8 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
 
                   {/* License Key Box */}
                   <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] mb-4">
-                    <div className="flex items-center justify-between text-[11px] text-slate mb-1">
-                      <span className="font-semibold uppercase tracking-wider text-[10px]">License Key</span>
+                    <div className="flex items-center justify-between text-xs text-slate mb-1">
+                      <span className="font-semibold uppercase tracking-wider text-xs">License Key</span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -231,7 +231,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
                         </DialogHeader>
                         <div className="space-y-4 text-xs text-[var(--text)] pt-2">
                           <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1">
-                            <p className="font-bold text-slate uppercase text-[10px]">Your License Key</p>
+                            <p className="font-bold text-slate uppercase text-xs">Your License Key</p>
                             <p className="font-mono font-semibold text-deep-green select-all">{item.licenseKey}</p>
                           </div>
                           <div className="space-y-2">
@@ -280,7 +280,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
                     size="sm"
                     onClick={() => handleDownload(item.productId, item.licenseKey)}
                     disabled={isDownloading}
-                    className="bg-deep-green text-white hover:bg-deep-green/90 text-xs font-semibold"
+                    className="bg-[var(--primary)] text-[var(--on-primary)] hover:brightness-105 text-xs font-semibold"
                   >
                     {isDownloading ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
@@ -296,11 +296,11 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
         </div>
       ) : (
         /* Honest Empty State */
-        <div className="p-12 text-center rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
+        <div className="cf-card p-12 text-center space-y-3">
           <div className="mx-auto w-12 h-12 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-slate">
             <Inbox className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-[var(--text)] font-display">
+          <h3 className="text-base font-semibold text-[var(--text)] font-display">
             You haven&apos;t bought or claimed anything yet
           </h3>
           <p className="text-xs text-slate max-w-md mx-auto">
@@ -313,7 +313,7 @@ export function LibraryView({ items }: { items: LibraryItem[] }) {
               </Button>
             </Link>
             <Link href="/marketplace">
-              <Button size="sm" className="bg-deep-green hover:bg-deep-green/90 text-white text-xs font-semibold">
+              <Button size="sm" className="bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] text-xs font-semibold">
                 Browse Marketplace
               </Button>
             </Link>

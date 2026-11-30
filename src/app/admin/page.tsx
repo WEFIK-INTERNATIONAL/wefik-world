@@ -61,10 +61,10 @@ export default async function AdminOverviewPage() {
       {/* Overview Banner */}
       <div className="bg-[var(--surface)] p-6 sm:p-8 rounded-3xl border border-border shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-deep-green">
+          <span className="text-xs font-bold uppercase tracking-wider text-deep-green">
             Wefik Single-Vendor Analytics
           </span>
-          <h1 className="text-2xl font-black text-ink tracking-tight mt-0.5">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight mt-0.5">
             Admin Management Console
           </h1>
           <p className="text-xs text-slate mt-1">
@@ -85,8 +85,8 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Gross Revenue</span>
             <IndianRupee className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">₹{formattedRevenue}</p>
-          <span className="text-[11px] text-slate block">{paidOrders.length} paid transactions</span>
+          <p className="text-2xl font-semibold text-ink">₹{formattedRevenue}</p>
+          <span className="text-xs text-slate block">{paidOrders.length} paid transactions</span>
         </div>
 
         <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
@@ -94,8 +94,8 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Active Members</span>
             <Sparkles className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{subscriberCount ?? 0}</p>
-          <span className="text-[11px] text-slate block">Monthly & Lifetime passes</span>
+          <p className="text-2xl font-semibold text-ink">{subscriberCount ?? 0}</p>
+          <span className="text-xs text-slate block">Monthly & Lifetime passes</span>
         </div>
 
         <div className="p-5 rounded-2xl bg-[var(--surface)] border border-border space-y-2">
@@ -103,8 +103,8 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Live Products</span>
             <Package className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{productCount ?? 0}</p>
-          <Link href="/admin/products" className="text-[11px] text-deep-green font-semibold hover:underline block">
+          <p className="text-2xl font-semibold text-ink">{productCount ?? 0}</p>
+          <Link href="/admin/products" className="text-xs text-deep-green font-semibold hover:underline block">
             Manage catalog →
           </Link>
         </div>
@@ -114,8 +114,8 @@ export default async function AdminOverviewPage() {
             <span className="text-xs font-semibold">Active Licenses</span>
             <KeyRound className="w-4 h-4 text-deep-green" />
           </div>
-          <p className="text-2xl font-black text-ink">{licenseCount ?? 0}</p>
-          <span className="text-[11px] text-slate block">Issued to clients</span>
+          <p className="text-2xl font-semibold text-ink">{licenseCount ?? 0}</p>
+          <span className="text-xs text-slate block">Issued to clients</span>
         </div>
       </div>
 
@@ -141,17 +141,17 @@ export default async function AdminOverviewPage() {
                   <span className="font-mono text-ink font-bold block">
                     #{order.id.slice(0, 8)}
                   </span>
-                  <span className="text-slate text-[11px]">
+                  <span className="text-slate text-xs">
                     Customer: {order.user?.email || 'Customer'}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <span className="font-extrabold text-ink">
+                  <span className="font-semibold text-ink">
                     ₹{((order.total_amount || 0) / 100).toLocaleString('en-IN')}
                   </span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
                       order.status === 'paid'
                         ? 'bg-lime/30 text-deep-green'
                         : 'bg-soft text-slate'
@@ -159,7 +159,7 @@ export default async function AdminOverviewPage() {
                   >
                     {order.status}
                   </span>
-                  <span className="text-slate text-[11px]">
+                  <span className="text-slate text-xs">
                     {new Date(order.created_at).toLocaleDateString('en-IN')}
                   </span>
                 </div>

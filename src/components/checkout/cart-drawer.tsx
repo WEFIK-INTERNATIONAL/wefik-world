@@ -121,7 +121,7 @@ export function CartDrawer() {
                         onChange={(e) =>
                           updateLicense(item.productId, e.target.value as CartLicenseType)
                         }
-                        className="text-[11px] bg-soft border border-border rounded-md px-2 py-1 text-slate font-medium focus:outline-none focus:ring-1 focus:ring-lime cursor-pointer"
+                        className="text-xs bg-soft border border-border rounded-md px-2 py-1 text-slate font-medium focus:outline-none focus:ring-1 focus:ring-lime cursor-pointer"
                       >
                         <option value="single">Single Site (1 Domain)</option>
                         <option value="unlimited">Unlimited Sites</option>
@@ -155,11 +155,11 @@ export function CartDrawer() {
               </div>
               <div className="border-t border-border pt-2 flex justify-between items-baseline text-sm font-bold text-ink">
                 <span>Total Due</span>
-                <span className="text-lg text-ink font-extrabold font-mono tabular-nums">₹{formattedTotal}</span>
+                <span className="text-lg text-ink font-semibold font-mono tabular-nums">₹{formattedTotal}</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-[11px] text-slate bg-soft p-2.5 rounded-lg border border-border">
+            <div className="flex items-center gap-1.5 text-xs text-slate bg-soft p-2.5 rounded-lg border border-border">
               <ShieldCheck className="w-4 h-4 text-deep-green flex-shrink-0" />
               <span>Instant digital download & crypto-secure license key</span>
             </div>
@@ -168,7 +168,7 @@ export function CartDrawer() {
               <Button
                 asChild
                 onClick={() => setIsOpen(false)}
-                className="w-full bg-deep-green hover:bg-deep-green/90 text-white font-semibold h-11 rounded-xl shadow-sm"
+                className="w-full bg-[var(--primary)] hover:brightness-105 text-[var(--on-primary)] font-semibold h-11 rounded-xl shadow-sm"
               >
                 <Link href="/checkout" className="flex items-center justify-center gap-2">
                   <span>Proceed to Checkout</span>
