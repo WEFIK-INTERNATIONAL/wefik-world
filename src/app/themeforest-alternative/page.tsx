@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'The ThemeForest Alternative for Modern Agencies & Creators | Wefik.world',
+  title: 'The ThemeForest Alternative for Modern Agencies & Creators',
   description:
     'Tired of bloated 80MB themes and abandoned plugins on ThemeForest? Discover Wefik.world: single-vendor code, 100/100 speed, lifetime updates, and Indian UPI payments.',
   alternates: {

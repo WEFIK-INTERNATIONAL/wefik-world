@@ -4,7 +4,7 @@ import { ShieldAlert } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions — Wefik.world',
+  title: 'Terms & Conditions',
   description:
     'Terms of Service and commercial conditions governing accounts, purchases, digital delivery, memberships, and usage of Wefik.world assets.',
   alternates: {

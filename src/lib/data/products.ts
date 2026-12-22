@@ -83,7 +83,8 @@ function withTimeout<T>(promise: PromiseLike<T>, timeoutMs = 2500): Promise<T> {
 }
 
 /**
- * Fetch products from Supabase (returns empty array on error after logging, never mock data).
+ * Fetch products from Supabase. Throws on a failed or slow query: the result is cached for an hour, and an
+ * outage must not be remembered as "no products" or "product not found".
  */
 async function fetchProductsInternal(optionsKey: string): Promise<ProductData[]> {
   const options = optionsKey ? JSON.parse(optionsKey) : undefined;
@@ -134,10 +135,7 @@ async function fetchProductsInternal(optionsKey: string): Promise<ProductData[]>
     }
 
     const { data, error } = await withTimeout(query, 2500);
-    if (error) {
-      console.error('[products] Failed to fetch products:', error.message);
-      return [];
-    }
+    if (error) throw new Error(error.message);
     if (!data || data.length === 0) {
       return [];
     }
@@ -145,13 +143,21 @@ async function fetchProductsInternal(optionsKey: string): Promise<ProductData[]>
     // P0-1: validated parsing instead of unsafe `as unknown as ProductData[]`
     return data.map((row) => normalizeProduct(row as Record<string, unknown>));
   } catch (err) {
-    console.error('[products] Exception fetching products:', err instanceof Error ? err.message : String(err));
-    return [];
+    console.error('[products] Failed to fetch products:', err instanceof Error ? err.message : String(err));
+    throw err;
+  }
+}
+
+async function retryOnce<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch {
+    return run();
   }
 }
 
 const getCachedProducts = unstable_cache(
-  async (key: string) => fetchProductsInternal(key),
+  async (key: string) => retryOnce(() => fetchProductsInternal(key)),
   ['products-catalog-cache'],
   { revalidate: 3600, tags: ['products'] }
 );
@@ -170,7 +176,11 @@ export async function getProducts(options?: {
   } catch (err: unknown) {
     if (err instanceof Error && err.message.includes('incrementalCache missing')) {
       products = await fetchProductsInternal(key);
+    } else if (process.env.NEXT_PHASE === 'phase-production-build') {
+      // A database hiccup must not block a deploy; the page refreshes itself within the hour.
+      products = [];
     } else {
+      // Next.js keeps serving the last good page when a refresh throws, which beats an empty shop.
       throw err;
     }
   }
@@ -218,23 +228,19 @@ async function fetchProductBySlugInternal(slug: string): Promise<ProductData | n
       .single();
 
     const { data, error } = await withTimeout(query, 2500);
-    if (error || !data) {
-      if (error && error.code !== 'PGRST116') {
-        console.error('[products] Failed to fetch product by slug:', error.message);
-      }
-      return null;
-    }
+    if (error && error.code !== 'PGRST116') throw new Error(error.message);
+    if (!data) return null; // really not there: safe to cache
 
     // P0-1: validated parsing instead of unsafe `as any` cast
     return normalizeProduct(data as Record<string, unknown>);
   } catch (err) {
-    console.error('[products] Exception fetching product by slug:', err instanceof Error ? err.message : String(err));
-    return null;
+    console.error('[products] Failed to fetch product by slug:', err instanceof Error ? err.message : String(err));
+    throw err;
   }
 }
 
 const getCachedProductBySlug = unstable_cache(
-  async (slug: string) => fetchProductBySlugInternal(slug),
+  async (slug: string) => retryOnce(() => fetchProductBySlugInternal(slug)),
   ['product-single-detail-cache'],
   { revalidate: 3600, tags: ['products'] }
 );

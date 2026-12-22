@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { GLOSSARY_TERMS } from '@/lib/seo/programmatic-data';
 
 export const metadata: Metadata = {
-  title: 'Web development and WordPress glossary — Complete Index | Wefik.world',
+  title: 'Web development and WordPress glossary — Complete Index',
   description:
     'Comprehensive technical glossary of web development, WordPress architecture, speed optimization, and licensing terms for developers and agencies.',
   alternates: {

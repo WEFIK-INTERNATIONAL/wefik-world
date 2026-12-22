@@ -4,7 +4,7 @@ import { ShieldAlert, Check, X } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Commercial License Agreement (EULA) — Wefik.world',
+  title: 'Commercial License Agreement (EULA)',
   description:
     'Single-Site and Unlimited-Site commercial license terms for themes, plugins, and web templates purchased on Wefik.world.',
   alternates: {

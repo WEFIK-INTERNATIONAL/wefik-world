@@ -4,7 +4,7 @@ import { ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Refund Policy — Wefik.world',
+  title: 'Refund Policy',
   description:
     'Clear, fair refund policy for digital themes, plugins, templates, and All-Access memberships on Wefik.world.',
   alternates: {

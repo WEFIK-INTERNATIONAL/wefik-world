@@ -4,7 +4,7 @@ import { ShieldAlert } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'All-Access Membership Terms — Wefik.world',
+  title: 'All-Access Membership Terms',
   description:
     'Commercial terms governing Wefik.world All-Access Monthly and Lifetime Deal memberships. Billing, renewals, cancellation rules, and post-expiry license rights.',
   alternates: {

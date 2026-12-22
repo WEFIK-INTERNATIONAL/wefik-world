@@ -4,7 +4,7 @@ import { HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions — Licenses, Billing & Support | Wefik.world',
+  title: 'Frequently Asked Questions — Licenses, Billing & Support',
   description:
     'Answers to all your questions about commercial licenses, lifetime updates, payment options, memberships, and technical support on Wefik.world.',
   alternates: {

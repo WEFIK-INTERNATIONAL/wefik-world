@@ -4,7 +4,7 @@ import { ShieldAlert } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Digital Delivery Policy — Wefik.world',
+  title: 'Digital Delivery Policy',
   description:
     'Instant electronic delivery policy for digital software, themes, plugins, and templates purchased on Wefik.world.',
   alternates: {

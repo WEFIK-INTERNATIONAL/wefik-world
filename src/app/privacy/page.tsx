@@ -4,7 +4,7 @@ import { ShieldAlert } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Wefik.world',
+  title: 'Privacy Policy',
   description:
     'Privacy Policy and data protection framework for Wefik.world. Details on account data, payment processors, security practices, and rights under India DPDP Act 2023.',
   alternates: {

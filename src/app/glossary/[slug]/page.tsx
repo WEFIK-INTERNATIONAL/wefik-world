@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!term) return {};
 
   return {
-    title: `${term.term}: Definition & Practical Guide | Wefik.world`,
+    title: `${term.term}: Definition & Practical Guide`,
     description: term.definition.slice(0, 155),
     alternates: {
       canonical: `https://www.wefik.world/glossary/${slug}`,

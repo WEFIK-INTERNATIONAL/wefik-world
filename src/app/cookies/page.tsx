@@ -4,7 +4,7 @@ import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import { PrintButton } from '@/components/account/print-button';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy — Wefik.world',
+  title: 'Cookie Policy',
   description:
     'Transparent disclosure of essential cookies, theme preferences, and privacy-respecting storage practices on Wefik.world.',
   alternates: {

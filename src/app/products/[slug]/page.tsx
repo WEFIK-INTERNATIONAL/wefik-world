@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const categoryName = product.category?.name || (product.is_bundle ? 'Bundle' : 'Digital Product');
   const priceFormatted = product.is_free ? 'Free' : `₹${Math.round(product.price_inr / 100)}`;
   const primaryUseCase = product.primary_use_case || 'Agencies & Professionals';
-  const fallbackTitle = `${product.title} – ${categoryName} for ${primaryUseCase} | Wefik.world`;
+  const fallbackTitle = `${product.title} – ${categoryName} for ${primaryUseCase}`;
   const fallbackDescription = `${product.tagline || product.title}. Single & unlimited licenses from ${priceFormatted}. Instant download, lifetime updates.`;
 
   const title = product.seo_title || fallbackTitle;
