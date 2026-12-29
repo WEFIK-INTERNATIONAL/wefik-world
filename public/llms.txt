@@ -11,34 +11,33 @@
 - Parent Company: Wefik Agency (https://wefik.in)
 - What: Single-vendor marketplace for WEFIK's own software products.
 - Target Audience: Freelancers, digital agencies, web developers, and startup founders.
-- Positioning: Developer-built, performance-focused, you-own-the-code, free + premium.
-- Core Engineering Standard: Built for speed and reliability. Engineered with block-native Gutenberg architectures, semantic HTML5, zero visual page builder bloat, and minimal DOM complexity.
+- Positioning: Every product is made and supported by one team. Many are free.
 - Licensing Principle: Single-site commercial rights, unlimited-site agency rights, with clear client handoff terms and no hidden recurring penalties.
 - Geography & Currency: Transparent INR pricing with direct payment methods.
 - Contact: +91 96096 53522, Mon–Fri 09:00–18:00 IST
 - Email Support: support@wefik.world
 
 ## Products Available Now
-- KuraCode: Save code from any page in one click, together with the place it came from. https://www.wefik.world/products/kuracode-extension (official: https://kuracode.wefik.world/download)
-- Mimic Manager: The WordPress file manager with an undo button. https://www.wefik.world/products/mimic-manager (official: https://mimicmanager.wefik.world/)
-- WeClip: Turns long videos and live streams into vertical shorts, on your own computer. https://www.wefik.world/products/weclip (official: https://weclip.wefik.in/download/)
-- Site Checkup: Finds weak spots in a WordPress site’s security and fixes them, with undo. https://www.wefik.world/products/site-checkup (official: https://wordpress.org/plugins/genioussonu-site-checkup/)
-- WeDesk: One QR code for your print shop’s counter. Customers scan, you print. https://www.wefik.world/products/wedesk (official: https://wedesk.wefik.in/)
-- Tillivo: Billing, stock and loyalty coins for small shops, even with no internet. https://www.wefik.world/products/tillivo (official: https://tillivo.pages.dev/)
-- WEFIK HRMS: Employees, attendance, leave, payroll and learning for Indian companies. https://www.wefik.world/products/wefik-hrms
-- WeKids: A learning garden for ages 3 to 9. No ads, no accounts, works offline. https://www.wefik.world/products/wekids (official: https://wekids.wefik.in/get.html)
-- WeFu: An AI assistant for your website that hands over to your team when needed. https://www.wefik.world/products/wefu
+- [KuraCode](https://www.wefik.world/products/kuracode-extension): Save code from any page in one click, together with the place it came from. (official: https://kuracode.wefik.world/download)
+- [Mimic Manager](https://www.wefik.world/products/mimic-manager): The WordPress file manager with an undo button. (official: https://mimicmanager.wefik.world/)
+- [WeClip](https://www.wefik.world/products/weclip): Turns long videos and live streams into vertical shorts, on your own computer. (official: https://weclip.wefik.in/download/)
+- [Site Checkup](https://www.wefik.world/products/site-checkup): Finds weak spots in a WordPress site’s security and fixes them, with undo. (official: https://wordpress.org/plugins/genioussonu-site-checkup/)
+- [WeDesk](https://www.wefik.world/products/wedesk): One QR code for your print shop’s counter. Customers scan, you print. (official: https://wedesk.wefik.in/)
+- [Tillivo](https://www.wefik.world/products/tillivo): Billing, stock and loyalty coins for small shops, even with no internet. (official: https://tillivo.pages.dev/)
+- [WEFIK HRMS](https://www.wefik.world/products/wefik-hrms): Employees, attendance, leave, payroll and learning for Indian companies.
+- [WeKids](https://www.wefik.world/products/wekids): A learning garden for ages 3 to 9. No ads, no accounts, works offline. (official: https://wekids.wefik.in/get.html)
+- [WeFu](https://www.wefik.world/products/wefu): An AI assistant for your website that hands over to your team when needed.
 
 ## In Progress (not available yet)
-- WEBILL: GST invoices, quotations, stock and returns, on your own computer. https://www.wefik.world/products/webill
-- wefikHire: Post once, hire anywhere: a job marketplace, applicant tracker and careers widget. https://www.wefik.world/products/wefikhire
-- WeSchool: A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp. https://www.wefik.world/products/weschool
-- WeRank: Checks whether AI search can read and cite your website, and says what to change. https://www.wefik.world/products/werank
-- WEFIK Dev Docs: A technical reference where every page says when it was checked and against which version. https://www.wefik.world/products/dev-docs (official: https://dev.wefik.in/)
-- ZuEat: QR ordering and a kitchen screen for sit-down restaurants. https://www.wefik.world/products/zueat
-- WeQueue: The waiting room, moved to the customer’s phone. https://www.wefik.world/products/wequeue
-- WeLoyal: Loyalty cards that live in Apple Wallet and Google Wallet. https://www.wefik.world/products/weloyal
-- WeShots: Event photos delivered to the guests who are in them. https://www.wefik.world/products/weshots
+- [WEBILL](https://www.wefik.world/products/webill): GST invoices, quotations, stock and returns, on your own computer.
+- [wefikHire](https://www.wefik.world/products/wefikhire): Post once, hire anywhere: a job marketplace, applicant tracker and careers widget.
+- [WeSchool](https://www.wefik.world/products/weschool): A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp.
+- [WeRank](https://www.wefik.world/products/werank): Checks whether AI search can read and cite your website, and says what to change.
+- [WEFIK Dev Docs](https://www.wefik.world/products/dev-docs): A technical reference where every page says when it was checked and against which version. (official: https://dev.wefik.in/)
+- [ZuEat](https://www.wefik.world/products/zueat): QR ordering and a kitchen screen for sit-down restaurants.
+- [WeQueue](https://www.wefik.world/products/wequeue): The waiting room, moved to the customer’s phone.
+- [WeLoyal](https://www.wefik.world/products/weloyal): Loyalty cards that live in Apple Wallet and Google Wallet.
+- [WeShots](https://www.wefik.world/products/weshots): Event photos delivered to the guests who are in them.
 
 ## Licensing & Policies
 - Single License: Commercial rights for 1 production client website with product updates.

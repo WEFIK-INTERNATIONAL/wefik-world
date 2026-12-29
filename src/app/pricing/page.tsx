@@ -39,7 +39,8 @@ const COMPARE_GROUPS: { title: string; rows: { label: string; values: (boolean |
 
 
 export const metadata = {
-  title: 'All-Access Memberships & Pricing — wefik.world',
+  title: 'Pricing & All-Access Membership',
+  alternates: { canonical: 'https://www.wefik.world/pricing' },
   description:
     'Join our All-Access membership. Monthly and Lifetime options with unlimited downloads, commercial licenses, and priority developer support.',
 };
@@ -77,7 +78,7 @@ export default async function PricingPage() {
       name: 'All-Access Monthly',
       price_inr: 99900,
       interval: 'month',
-      description: 'Unrestricted access to all current and future themes, plugins, and templates.',
+      description: 'Unrestricted access to all current and future products.',
       features: [
         'Access to all current digital products',
         'All new monthly releases included',

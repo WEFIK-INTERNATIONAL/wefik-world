@@ -5,7 +5,7 @@ import { LicenseList } from '@/components/dashboard/license-list';
 import { KeyRound } from 'lucide-react';
 
 export const metadata = {
-  title: 'My License Keys — wefik.world',
+  title: 'My License Keys',
 };
 
 export default async function LicensesPage() {

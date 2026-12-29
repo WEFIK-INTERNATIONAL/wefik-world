@@ -116,9 +116,6 @@ export default function RefundsPage() {
                 </p>
               </div>
             </div>
-            <p className="text-[var(--muted)] italic mt-2 text-[15px] leading-relaxed">
-              [FOUNDER: Confirm 7-day technical defect refund guarantee default]
-            </p>
           </section>
 
           <section id="ineligible" className="space-y-3 scroll-mt-24">

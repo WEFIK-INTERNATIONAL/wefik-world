@@ -75,6 +75,10 @@ const nextConfig: NextConfig = {
         destination: "/terms",
         permanent: true,
       },
+      // Comparisons that were written about products we never released
+      { source: "/compare/wefik-world-vs-themeforest", destination: "/themeforest-alternative", permanent: true },
+      { source: "/alternatives/themeforest", destination: "/themeforest-alternative", permanent: true },
+      { source: "/compare/:slug*", destination: "/marketplace", permanent: true },
       // The slugs used on wefik.in/products
       {
         source: "/products/kuracode",

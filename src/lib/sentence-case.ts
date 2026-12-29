@@ -13,9 +13,6 @@ const PROTECTED_PHRASES = [
   'Tailwind UI',
   'Envato Elements',
   'WP Rocket',
-  'Apex Forms',
-  'Zenith Agency',
-  'Agency Pro',
   'Core Web Vitals',
 ];
 

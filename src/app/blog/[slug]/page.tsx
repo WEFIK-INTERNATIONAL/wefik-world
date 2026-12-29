@@ -28,8 +28,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return {
-    title: `${post.title} — Wefik World Blog`,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
+    alternates: { canonical: `https://www.wefik.world/blog/${post.slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,

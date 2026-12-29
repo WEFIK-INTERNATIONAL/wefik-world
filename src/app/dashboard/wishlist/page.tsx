@@ -7,7 +7,7 @@ import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Saved Wishlist — wefik.world',
+  title: 'Saved Wishlist',
 };
 
 export default async function WishlistPage() {

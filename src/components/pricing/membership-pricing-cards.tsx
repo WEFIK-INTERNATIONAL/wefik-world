@@ -152,7 +152,7 @@ export function MembershipPricingCards({ plans }: MembershipPricingCardsProps) {
     name: 'All-Access Monthly',
     price_inr: 99900,
     interval: 'month',
-    description: 'Unrestricted access to all current and future themes, plugins, and templates.',
+    description: 'Unrestricted access to all current and future products.',
     features: [
       'Access to all current digital products',
       'All new monthly releases included',

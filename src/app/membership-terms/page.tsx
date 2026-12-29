@@ -130,9 +130,6 @@ export default function MembershipTermsPage() {
                 When you cancel, your subscription will not renew at the next billing cycle. You retain full All-Access download permissions and support access until the exact end of your current paid billing period (`current_period_end`).
               </p>
             </div>
-            <p className="text-[var(--muted)] italic text-[15px] leading-relaxed">
-              [FOUNDER: Confirm end-of-period cancellation policy without early termination fees]
-            </p>
           </section>
 
           <section id="post-expiry" className="space-y-3 scroll-mt-24">
@@ -153,9 +150,6 @@ export default function MembershipTermsPage() {
                 <strong>Already-Downloaded Files:</strong> You may continue using already-downloaded local copies in accordance with the standard commercial license for existing projects.
               </li>
             </ul>
-            <p className="text-[var(--muted)] italic text-[15px] leading-relaxed">
-              [FOUNDER: Confirm post-expiry perpetual license for client sites deployed during active term]
-            </p>
           </section>
 
           <section id="fair-use" className="space-y-3 scroll-mt-24">

@@ -52,14 +52,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const catalogProduct = getCatalogProduct(slug);
   if (catalogProduct) {
-    const title = `${catalogProduct.name}: ${catalogProduct.category.name} by WEFIK`;
+    const title = catalogProduct.seoTitle;
+    const description = catalogProduct.seoDescription;
     const url = `https://www.wefik.world/products/${slug}`;
     return {
       title,
-      description: catalogProduct.tagline,
+      description,
       alternates: { canonical: url },
-      openGraph: { title, description: catalogProduct.tagline, url, type: 'website' },
-      twitter: { card: 'summary_large_image', title, description: catalogProduct.tagline },
+      openGraph: { title, description, url, type: 'website' },
+      twitter: { card: 'summary_large_image', title, description },
     };
   }
 

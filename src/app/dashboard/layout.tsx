@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { requireAuth } from '@/lib/auth';
@@ -11,6 +12,11 @@ import {
   Settings,
   Shield,
 } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Your Dashboard',
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardLayout({
   children,

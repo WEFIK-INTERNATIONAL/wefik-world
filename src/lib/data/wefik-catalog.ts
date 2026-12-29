@@ -11,6 +11,9 @@
  * screenshots live in public/images/products/<slug>/.
  */
 
+/** When the facts below were last checked. Update it with them: the sitemap uses it as the last-changed date. */
+export const CATALOG_CHECKED_AT = '2026-12-29T00:00:00.000Z';
+
 export type ProductStage = 'live' | 'building' | 'planned';
 
 export interface ProductLink {
@@ -34,6 +37,10 @@ export interface WefikProduct {
   stageNote: string;
   price: 'free' | 'unlisted';
   tagline: string;
+  /** Search title, without the site name. About 45 characters. */
+  seoTitle: string;
+  /** Search description, about 110 to 160 characters. */
+  seoDescription: string;
   platforms: string[];
   logo?: string;
   /** The first shot is the card thumbnail. */
@@ -74,6 +81,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Free to install. Pro features are free during early access.',
     price: 'free',
     tagline: 'Save code from any page in one click, together with the place it came from.',
+    seoTitle: 'KuraCode: Browser Extension for Code Snippets',
+    seoDescription:
+      'Save code from any page in one click, with its source. KuraCode is a free, offline snippet library for Chrome, Edge and Firefox, with optional sync.',
     platforms: ['Chrome', 'Edge', 'Firefox', 'Web app'],
     logo: logo('kuracode-extension'),
     shots: [
@@ -113,6 +123,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Free plugin, with a demo that runs in your browser.',
     price: 'free',
     tagline: 'The WordPress file manager with an undo button.',
+    seoTitle: 'Mimic Manager: WordPress File Manager with Undo',
+    seoDescription:
+      'Edit, move and delete WordPress files without FTP. If a PHP change breaks your site, Mimic Manager puts the old version back by itself. Free plugin.',
     platforms: ['WordPress 6.4+'],
     logo: logo('mimic-manager'),
     shots: [
@@ -153,6 +166,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Free download for Windows and macOS.',
     price: 'free',
     tagline: 'Turns long videos and live streams into vertical shorts, on your own computer.',
+    seoTitle: 'WeClip: AI Video Clipper for Windows & macOS',
+    seoDescription:
+      'Turn long videos, streams and podcasts into Shorts, Reels and TikToks. WeClip finds the best moments and adds captions, free, on your own computer.',
     platforms: ['Windows 10/11', 'macOS 11+'],
     logo: logo('weclip', 'logo.png'),
     shots: [
@@ -188,6 +204,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Free on WordPress.org.',
     price: 'free',
     tagline: 'Finds weak spots in a WordPress site’s security and fixes them, with undo.',
+    seoTitle: 'Site Checkup: WordPress Security Audit Plugin',
+    seoDescription:
+      'Audit WordPress security with 65 checks, preview and undo every fix, and print a report for your client. Free on WordPress.org.',
     platforms: ['WordPress 5.8+', 'PHP 7.4+'],
     logo: logo('site-checkup'),
     shots: [
@@ -228,6 +247,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Live. Open a shop from the WeDesk site.',
     price: 'unlisted',
     tagline: 'One QR code for your print shop’s counter. Customers scan, you print.',
+    seoTitle: 'WeDesk: QR Code File Drop for Print Shops',
+    seoDescription:
+      'Put one QR code on your print shop’s counter. Customers send files from their phone with no app, and every job lands in one list.',
     platforms: ['Web app'],
     logo: logo('wedesk'),
     shots: [
@@ -263,6 +285,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Live. Set up a shop in the browser.',
     price: 'unlisted',
     tagline: 'Billing, stock and loyalty coins for small shops, even with no internet.',
+    seoTitle: 'Tillivo: Offline Billing & Stock App for Shops',
+    seoDescription:
+      'Billing, stock and loyalty coins for small Indian shops. Scan with your phone, send bills on WhatsApp and keep working with no internet.',
     platforms: ['Installable web app'],
     logo: logo('tillivo'),
     shots: [shot('tillivo', 1, 'Tillivo welcome screen with Create my shop and Log in', 'The Tillivo start screen')],
@@ -293,6 +318,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Live. Your HR team creates the accounts.',
     price: 'unlisted',
     tagline: 'Employees, attendance, leave, payroll and learning for Indian companies.',
+    seoTitle: 'WEFIK HRMS: HR & Payroll for Indian Companies',
+    seoDescription:
+      'Employees, attendance, leave, payroll and learning in one system, with PF, ESI and PT built in and a portal for every employee.',
     platforms: ['Web app', 'Employee portal'],
     logo: logo('wefik-hrms'),
     shots: [shot('wefik-hrms', 1, 'WEFIK HR sign-in page listing attendance, payroll, leave and learning', 'hr.wefik.in')],
@@ -323,6 +351,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Free in the browser, plus an Android app.',
     price: 'free',
     tagline: 'A learning garden for ages 3 to 9. No ads, no accounts, works offline.',
+    seoTitle: 'WeKids: Free Learning Games for Ages 3 to 9',
+    seoDescription:
+      '51 free learning games in five languages for children aged 3 to 9. No ads, no accounts, works offline, and progress stays on your device.',
     platforms: ['Web app', 'Android'],
     logo: logo('wekids'),
     shots: [
@@ -358,6 +389,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Answering visitors on wefik.in today. We set it up for you.',
     price: 'unlisted',
     tagline: 'An AI assistant for your website that hands over to your team when needed.',
+    seoTitle: 'WeFu: AI Chat Assistant for Your Website',
+    seoDescription:
+      'An AI assistant that answers website visitors from your own business information, at any hour, and hands over to your team when needed.',
     platforms: ['Website widget'],
     logo: logo('wefu'),
     shots: [shot('wefu', 1, 'WeFu chat window open on wefik.in with popular questions', 'WeFu on wefik.in')],
@@ -387,6 +421,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'The app works. The public download is not open yet.',
     price: 'free',
     tagline: 'GST invoices, quotations, stock and returns, on your own computer.',
+    seoTitle: 'WEBILL: Offline GST Billing Software',
+    seoDescription:
+      'GST invoices, quotations, stock and returns on your own computer, with your data kept there. In progress: the public download is not open yet.',
     platforms: ['Desktop'],
     logo: logo('webill'),
     shots: [
@@ -419,6 +456,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Works end to end in development. Not deployed yet.',
     price: 'unlisted',
     tagline: 'Post once, hire anywhere: a job marketplace, applicant tracker and careers widget.',
+    seoTitle: 'wefikHire: Job Board & Applicant Tracker',
+    seoDescription:
+      'Post a job once and show it on a job board, your careers page and your own website, with one applicant pipeline. In progress, not yet public.',
     platforms: ['Web app', 'WordPress plugin'],
     logo: logo('wefikhire'),
     shots: [
@@ -450,6 +490,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Built and tested. Waiting for WhatsApp approval and a pilot school.',
     price: 'unlisted',
     tagline: 'A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp.',
+    seoTitle: 'WeSchool: Absence Alerts on WhatsApp',
+    seoDescription:
+      'When a teacher marks a child absent, WeSchool asks the parents about it on WhatsApp within minutes. Built and waiting for a pilot school.',
     platforms: ['Web app', 'WhatsApp'],
     logo: logo('weschool'),
     shots: [
@@ -481,6 +524,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Command-line tools built and in use on our own sites. No public app yet.',
     price: 'unlisted',
     tagline: 'Checks whether AI search can read and cite your website, and says what to change.',
+    seoTitle: 'WeRank: Check If AI Search Can Cite Your Site',
+    seoDescription:
+      'WeRank checks whether AI assistants can read and cite your website, and says what to change. In progress, with no public app yet.',
     platforms: ['Command line'],
     shots: [],
     links: [CONTACT],
@@ -507,6 +553,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'The site is online. The first reference pages are still being written.',
     price: 'free',
     tagline: 'A technical reference where every page says when it was checked and against which version.',
+    seoTitle: 'WEFIK Dev Docs: Dated Technical Reference',
+    seoDescription:
+      'A free technical reference where every page says when it was checked and against which version. The first pages are being written.',
     platforms: ['Website'],
     logo: logo('dev-docs'),
     shots: [shot('dev-docs', 1, 'WEFIK Dev Docs home page listing its domains and coverage', 'dev.wefik.in')],
@@ -534,6 +583,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
     tagline: 'QR ordering and a kitchen screen for sit-down restaurants.',
+    seoTitle: 'ZuEat: QR Ordering for Restaurants',
+    seoDescription:
+      'QR ordering, a kitchen screen and split bills for sit-down restaurants, planned to keep working when the internet drops. Not built yet.',
     platforms: ['Web app'],
     logo: logo('zueat'),
     shots: [],
@@ -558,6 +610,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
     tagline: 'The waiting room, moved to the customer’s phone.',
+    seoTitle: 'WeQueue: Live Queue for Walk-in Businesses',
+    seoDescription:
+      'Let customers join a queue from a QR code and watch their place move. Planned for clinics, salons, barbershops and labs. Not built yet.',
     platforms: ['Web app'],
     shots: [],
     links: [CONTACT],
@@ -580,6 +635,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
     tagline: 'Loyalty cards that live in Apple Wallet and Google Wallet.',
+    seoTitle: 'WeLoyal: Loyalty Cards in Phone Wallets',
+    seoDescription:
+      'Shop loyalty cards that live in Apple Wallet and Google Wallet, with no app to install. Planned for cafes, salons and gyms. Not built yet.',
     platforms: ['Apple Wallet', 'Google Wallet'],
     shots: [],
     links: [CONTACT],
@@ -602,6 +660,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stageNote: 'On paper only, and waiting on a privacy and legal review.',
     price: 'unlisted',
     tagline: 'Event photos delivered to the guests who are in them.',
+    seoTitle: 'WeShots: Event Photo Galleries for Guests',
+    seoDescription:
+      'Branded event galleries that help guests find their own photos, only if they opt in. Planned, and waiting on a privacy review.',
     platforms: ['Web app'],
     shots: [],
     links: [CONTACT],

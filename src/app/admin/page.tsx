@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Admin Console — wefik.world',
+  title: 'Admin Console',
 };
 
 interface AdminOverviewOrder {

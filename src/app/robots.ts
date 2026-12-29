@@ -46,7 +46,6 @@ export default function robots(): MetadataRoute.Robots {
     '/code-snippets',
     '/code-snippets/*',
     '/alternatives/*',
-    '/compare/*',
     '/themeforest-alternative',
     '/free/*',
     '/collections/*',

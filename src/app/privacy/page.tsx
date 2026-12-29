@@ -199,7 +199,7 @@ export default function PrivacyPage() {
               We retain personal data only for as long as your account remains active. When you delete your account, your profile and authentication records are deleted from active systems.
             </p>
             <p>
-              However, in compliance with Indian tax legislation and commercial accounting regulations, completed financial order records (`orders`, `order_items`) are retained in an anonymized format for statutory statutory auditing periods. <span className="text-[var(--text)]">[FOUNDER: Confirm tax and financial records retention window, standard is 7-8 years under Indian tax laws]</span>.
+              However, in compliance with Indian tax legislation and commercial accounting regulations, completed financial order records (`orders`, `order_items`) are retained in an anonymized format for statutory auditing periods..
             </p>
           </section>
 
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
               <p><strong>Grievance &amp; Privacy Officer:</strong> Technical &amp; Compliance Team</p>
               <p><strong>Email:</strong> <a href="mailto:hello@wefik.world" className="underline">hello@wefik.world</a></p>
               <p><strong>Phone:</strong> <a href="tel:+919609653522" className="underline font-mono">+91 96096 53522</a></p>
-              <p><strong>Address:</strong> West Bengal, India <span className="text-[var(--text)]">[FOUNDER: Add exact legal address for formal privacy correspondence]</span></p>
+              <p><strong>Address:</strong> 111 A, Dr. G.S. Bose Road, Kolkata 700039, India</p>
             </div>
           </section>
 

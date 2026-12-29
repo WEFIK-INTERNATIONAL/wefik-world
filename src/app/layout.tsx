@@ -64,41 +64,29 @@ export const metadata: Metadata = {
     apple: "/logo.svg",
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.wefik.world"),
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: every page would inherit the home page's and drop out of search.
   title: {
-    default: "wefik.world — Premium Digital Products for Agencies & Developers",
-    template: "%s | wefik.world",
+    default: "WordPress Plugins, Apps & Developer Tools | WEFIK World",
+    template: "%s | WEFIK World",
   },
   description:
-    "Curated WordPress themes, plugins, HTML templates, and code starters by Wefik Agency. Single and unlimited commercial licenses with instant downloads.",
-  keywords: [
-    "WordPress themes",
-    "WordPress plugins",
-    "HTML templates",
-    "Tailwind templates",
-    "Digital marketplace India",
-    "Agency templates",
-    "Developer starters",
-  ],
+      "WordPress plugins, browser extensions, desktop apps and business tools, built and supported by the WEFIK team. Many are free to use today.",
   authors: [{ name: "Wefik", url: "https://wefik.in" }],
   creator: "Wefik",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.wefik.world",
-    title: "wefik.world — Premium Digital Products for Agencies & Developers",
+    title: "WordPress Plugins, Apps & Developer Tools | WEFIK World",
     description:
-      "Curated WordPress themes, plugins, HTML templates, and code starters by Wefik Agency. Commercial licenses & instant downloads.",
-    siteName: "wefik.world",
+      "WordPress plugins, browser extensions, desktop apps and business tools, built and supported by the WEFIK team. Many are free to use today.",
+    siteName: "WEFIK World",
   },
   twitter: {
     card: "summary_large_image",
-    title: "wefik.world — Premium Digital Products for Agencies & Developers",
+    title: "WordPress Plugins, Apps & Developer Tools | WEFIK World",
     description:
-      "Curated WordPress themes, plugins, HTML templates, and code starters by Wefik Agency.",
-    creator: "@wefik",
+      "WordPress plugins, browser extensions, desktop apps and business tools, built and supported by the WEFIK team. Many are free to use today.",
+    creator: "@wefikindia",
   },
   robots: {
     index: true,
@@ -122,12 +110,19 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': 'https://www.wefik.in/#organization',
-  name: 'Wefik',
+  name: 'WEFIK',
   url: 'https://www.wefik.in/',
   logo: 'https://www.wefik.world/icon.svg',
   description:
-    'Wefik is a digital agency specializing in web design, digital products, and full-stack engineering. Creator and single-vendor publisher of the Wefik.world marketplace.',
+    'WEFIK is a digital agency and product studio in Kolkata, India. It builds websites and software for clients and publishes its own products on WEFIK World.',
   telephone: '+91 96096 53522',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '111 A, Dr. G.S. Bose Road',
+    addressLocality: 'Kolkata',
+    postalCode: '700039',
+    addressCountry: 'IN',
+  },
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -146,7 +141,8 @@ const organizationJsonLd = {
     'https://www.wefik.world',
     'https://x.com/wefikindia',
     'https://github.com/WEFIK-INTERNATIONAL',
-    'https://linkedin.com/company/wefik',
+    'https://www.linkedin.com/company/wefik/',
+    'https://www.instagram.com/wefik.in/',
   ],
 };
 
@@ -154,10 +150,11 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': 'https://www.wefik.world/#website',
-  name: 'Wefik World',
+  name: 'WEFIK World',
+  alternateName: ['Wefik World', 'wefik.world'],
   url: 'https://www.wefik.world',
   description:
-    'The official digital marketplace of Wefik. Production-ready WordPress themes, plugins, and web templates built and supported by the Wefik team.',
+    'The marketplace for every product built by WEFIK: WordPress plugins, browser extensions, desktop apps and business tools.',
   publisher: {
     '@id': 'https://www.wefik.in/#organization',
   },

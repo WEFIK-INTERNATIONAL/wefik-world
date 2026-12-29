@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
@@ -9,6 +10,11 @@ import {
   MessageSquare,
   ArrowLeft,
 } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Admin',
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

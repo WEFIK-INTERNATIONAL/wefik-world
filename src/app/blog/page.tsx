@@ -7,9 +7,10 @@ import { PageHeader } from '@/components/layout/page-header';
 import { Frame } from '@/components/layout/frame';
 
 export const metadata = {
-  title: 'Engineering & Design Blog — wefik.world',
+  title: 'Blog: WordPress & Web Development Guides',
+  alternates: { canonical: 'https://www.wefik.world/blog' },
   description:
-    'In-depth technical guides on WordPress Full-Site Editing, Gutenberg block patterns, performance optimization, and Next.js templates by Wefik engineers.',
+    'Practical guides on choosing, installing, speeding up and securing WordPress themes, written by the WEFIK team.',
 };
 
 export default function BlogIndexPage() {
@@ -22,7 +23,7 @@ export default function BlogIndexPage() {
       <PageHeader
         kicker="Journal"
         title="The Wefik World Journal"
-        lead="Guides, benchmarks and lessons from building WordPress themes and web starters for real client work."
+        lead="Guides and lessons from building and looking after WordPress sites."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 space-y-20">

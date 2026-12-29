@@ -212,7 +212,7 @@ export default function TermsPage() {
               11. Governing Law &amp; Dispute Resolution
             </h2>
             <p>
-              These Terms shall be governed by and construed in accordance with the laws of the Republic of India. Any legal dispute, controversy, or claim arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the competent courts located in West Bengal, India. <span className="text-[var(--text)]">[FOUNDER: Confirm preferred city/jurisdiction court for litigation]</span>.
+              These Terms shall be governed by and construed in accordance with the laws of the Republic of India. Any legal dispute, controversy, or claim arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the competent courts located in West Bengal, India..
             </p>
           </section>
 

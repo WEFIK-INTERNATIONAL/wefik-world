@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProducts } from '@/lib/data/products';
 import { COLLECTIONS_PAGES } from '@/lib/seo/programmatic-data';
+import { getPageMetadata } from '@/lib/seo/programmatic-pages';
 import { ProgrammaticPageView } from '@/components/seo/programmatic-page-view';
 
 interface Props {
@@ -18,13 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!data) return {};
 
-  return {
-    title: data.title,
-    description: data.metaDescription,
-    alternates: {
-      canonical: `https://www.wefik.world/collections/${slug}`,
-    },
-  };
+  return getPageMetadata(data, `/collections/${slug}`, await getProducts());
 }
 
 export default async function CollectionPage({ params }: Props) {
@@ -39,10 +34,8 @@ export default async function CollectionPage({ params }: Props) {
 
   return (
     <ProgrammaticPageView
-      data={{
-        ...data,
-        parentHub: { label: 'Collections', url: '/marketplace' },
-      }}
+      data={data}
+      parentHub={{ label: 'Collections', url: '/marketplace' }}
       products={products}
       canonicalUrl={`https://www.wefik.world/collections/${slug}`}
     />

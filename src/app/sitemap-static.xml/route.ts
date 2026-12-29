@@ -1,29 +1,29 @@
 import { NextResponse } from 'next/server';
+import { getProducts } from '@/lib/data/products';
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 export async function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.wefik.world';
   // Real last content edit date for static core pages
-  const staticLastmod = '2026-09-27T00:00:00.000Z';
+  const staticLastmod = '2026-12-30T00:00:00.000Z';
   const legalLastmod = '2026-09-22T00:00:00.000Z';
 
+  const hasBundles = (await getProducts()).some((p) => p.is_bundle);
+
+  // Category hubs are listed in sitemap-programmatic.xml while they have products
   // Sane priority & changefreq per Part B2
   const staticRoutes = [
     { loc: `${baseUrl}`, priority: '1.0', changefreq: 'daily', lastmod: staticLastmod },
     { loc: `${baseUrl}/marketplace`, priority: '0.9', changefreq: 'daily', lastmod: staticLastmod },
-    { loc: `${baseUrl}/bundles`, priority: '0.8', changefreq: 'weekly', lastmod: staticLastmod },
+    ...(hasBundles
+      ? [{ loc: `${baseUrl}/bundles`, priority: '0.8', changefreq: 'weekly', lastmod: staticLastmod }]
+      : []),
     { loc: `${baseUrl}/freebies`, priority: '0.8', changefreq: 'weekly', lastmod: staticLastmod },
     { loc: `${baseUrl}/pricing`, priority: '0.9', changefreq: 'weekly', lastmod: staticLastmod },
     { loc: `${baseUrl}/about`, priority: '0.7', changefreq: 'monthly', lastmod: staticLastmod },
     { loc: `${baseUrl}/contact`, priority: '0.7', changefreq: 'monthly', lastmod: staticLastmod },
     { loc: `${baseUrl}/faqs`, priority: '0.7', changefreq: 'weekly', lastmod: staticLastmod },
-    { loc: `${baseUrl}/licensing`, priority: '0.7', changefreq: 'monthly', lastmod: staticLastmod },
-    // Category Hubs
-    { loc: `${baseUrl}/wordpress-themes`, priority: '0.8', changefreq: 'daily', lastmod: staticLastmod },
-    { loc: `${baseUrl}/wordpress-plugins`, priority: '0.8', changefreq: 'daily', lastmod: staticLastmod },
-    { loc: `${baseUrl}/html-templates`, priority: '0.8', changefreq: 'weekly', lastmod: staticLastmod },
-    { loc: `${baseUrl}/code-snippets`, priority: '0.8', changefreq: 'weekly', lastmod: staticLastmod },
     // Legal & Policy Pages (sane lower priority, single /delivery, no /status)
     { loc: `${baseUrl}/terms`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
     { loc: `${baseUrl}/privacy`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getProducts } from '@/lib/data/products';
 import { catalogToProductData } from '@/lib/data/catalog-products';
-import { UPCOMING_CATALOG } from '@/lib/data/wefik-catalog';
+import { CATALOG_CHECKED_AT, UPCOMING_CATALOG } from '@/lib/data/wefik-catalog';
 
 export const revalidate = 3600;
 
@@ -20,14 +20,14 @@ export async function GET() {
 
   // Sort products by updated_at descending
   const sorted = [...products].sort((a, b) => {
-    const timeA = new Date(a.updated_at || a.created_at || '2026-09-22T00:00:00.000Z').getTime();
-    const timeB = new Date(b.updated_at || b.created_at || '2026-09-22T00:00:00.000Z').getTime();
+    const timeA = new Date(a.updated_at || a.created_at || CATALOG_CHECKED_AT).getTime();
+    const timeB = new Date(b.updated_at || b.created_at || CATALOG_CHECKED_AT).getTime();
     return timeB - timeA;
   });
 
   const urls = sorted
     .map((p) => {
-      const lastmod = new Date(p.updated_at || p.created_at || '2026-09-22T00:00:00.000Z').toISOString();
+      const lastmod = new Date(p.updated_at || p.created_at || CATALOG_CHECKED_AT).toISOString();
       const productUrl = `${baseUrl}/products/${p.slug}`;
 
       // B3: Real product images (CDN / absolute URL, no placeholders)

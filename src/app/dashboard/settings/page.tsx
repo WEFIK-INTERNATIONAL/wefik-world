@@ -4,7 +4,7 @@ import { SettingsForm } from '@/components/dashboard/settings-form';
 import { Settings } from 'lucide-react';
 
 export const metadata = {
-  title: 'Account Settings — wefik.world',
+  title: 'Account Settings',
 };
 
 export default async function SettingsPage() {

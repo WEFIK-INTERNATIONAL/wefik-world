@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'wefik.world — Digital Product Marketplace';
+export const alt = 'WEFIK World: every product by WEFIK';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -52,7 +52,7 @@ export default async function Image() {
               letterSpacing: '2px',
             }}
           >
-            Curated by Wefik Agency Engineers
+            Built by the WEFIK team
           </span>
           <h1
             style={{
@@ -64,7 +64,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Production-Grade Themes, Plugins & Codebases for Ambitious Builders
+            Plugins, apps and tools from one team
           </h1>
         </div>
 
@@ -80,13 +80,13 @@ export default async function Image() {
             width: '100%',
           }}
         >
-          <span>WordPress Themes</span>
+          <span>WordPress plugins</span>
           <span>•</span>
-          <span>Performance Plugins</span>
+          <span>Browser extensions</span>
           <span>•</span>
-          <span>Next.js Starters</span>
+          <span>Desktop apps</span>
           <span>•</span>
-          <span>Commercial Licenses</span>
+          <span>Business tools</span>
         </div>
       </div>
     ),

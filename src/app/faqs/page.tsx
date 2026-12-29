@@ -20,17 +20,17 @@ const faqs = [
   },
   {
     category: 'Licensing & Usage',
-    q: 'Can I use these themes and templates for client commercial projects?',
+    q: 'Can I use your products for client commercial projects?',
     a: 'Yes. All paid products and memberships grant commercial usage rights. You can build websites for paying clients, charge for your design and development work, and transfer the final site to your client without requiring them to purchase an additional license.',
   },
   {
     category: 'Licensing & Usage',
-    q: 'Can I resell or redistribute the theme and plugin files?',
+    q: 'Can I resell or redistribute the product files?',
     a: 'No. You may not resell, redistribute, sub-license, or share the raw source files or license keys on any other platform, forum, or asset store. The license is granted to you or your agency for completed deliverables.',
   },
   {
     category: 'Licensing & Usage',
-    q: 'Are your WordPress themes and plugins GPL compatible?',
+    q: 'Are your WordPress plugins GPL compatible?',
     a: 'Yes. All PHP code interacting directly with the WordPress core is licensed under the GNU General Public License (GPL). Any proprietary CSS, JavaScript, HTML, and design assets remain protected under Wefik commercial license terms.',
   },
   {
@@ -51,12 +51,12 @@ const faqs = [
   {
     category: 'Downloads & Updates',
     q: 'What is your release schedule for new versions and changelogs?',
-    a: 'We maintain an active release schedule with detailed semver changelogs published on every product detail page. Critical security updates are deployed within 24 hours of discovery.',
+    a: 'Each product is released when it is ready rather than on a fixed schedule. Release notes are on the product’s own site, linked from its page here.',
   },
   {
     category: 'Memberships',
     q: 'How does the All-Access Monthly Membership work?',
-    a: 'The All-Access Monthly Membership costs ₹999/month and is billed automatically via Razorpay Subscriptions. You gain instant access to download every single theme, plugin, HTML template, and starter in our catalog for as long as your membership is active.',
+    a: 'The All-Access Monthly Membership costs ₹999/month and is billed automatically via Razorpay Subscriptions. You gain instant access to download every paid product in our catalog for as long as your membership is active.',
   },
   {
     category: 'Memberships',
@@ -90,28 +90,18 @@ const faqs = [
   },
   {
     category: 'Technical & Engineering',
-    q: 'Do your themes require heavy page builders like Elementor or Divi?',
-    a: 'No. We deliberately build our themes using clean, native Gutenberg block patterns and semantic CSS/Tailwind. This ensures zero visual builder bloat, effortless editing, and 95+ mobile Google PageSpeed scores out of the box.',
-  },
-  {
-    category: 'Technical & Engineering',
-    q: 'How fast do websites built with Wefik themes load?',
-    a: 'Our products are engineered to achieve sub-1.0s Largest Contentful Paint (LCP) and 100/100 Core Web Vitals on standard cloud hosting. We eliminate redundant JavaScript libraries, purge unused CSS, and optimize all asset delivery.',
-  },
-  {
-    category: 'Technical & Engineering',
     q: 'What is your technical support policy and response time?',
-    a: 'We provide direct developer-level support for all active purchases and memberships. Our support covers installation assistance, bug reports, and theme compatibility questions with average response times under 12 hours on business days.',
+    a: 'We provide direct developer-level support for all active purchases and memberships. Our support covers installation assistance, bug reports and compatibility questions, with a reply within 1 business day.',
   },
   {
-    category: 'Freebies & Lead Magnets',
+    category: 'Free Products & Security',
     q: 'Can I use free products on commercial client websites?',
-    a: 'Yes. Free products on Wefik.world include commercial usage rights. They are provided as lead magnets to demonstrate our engineering quality and code standards.',
+    a: 'Yes. Free products on Wefik.world include commercial usage rights. Each product page links to its own licence where it has one.',
   },
   {
-    category: 'Freebies & Lead Magnets',
+    category: 'Free Products & Security',
     q: 'How do I report a security issue or vulnerability?',
-    a: 'We take security very seriously. If you identify a potential security vulnerability in any Wefik product, please report it immediately to security@wefik.world. Valid reports receive priority engineering triage within 4 hours.',
+    a: 'We take security very seriously. If you identify a potential security vulnerability in any Wefik product, please report it immediately to security@wefik.world.',
   },
 ];
 

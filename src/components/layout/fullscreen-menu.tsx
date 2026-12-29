@@ -21,9 +21,9 @@ interface FullscreenMenuProps {
 }
 
 const MENU_ITEMS = [
-  { title: 'Marketplace', href: '/marketplace', hint: 'Browse themes, plugins, and starters' },
+  { title: 'Marketplace', href: '/marketplace', hint: 'Browse every WEFIK product' },
   { title: 'Bundles', href: '/bundles', hint: 'Related products packaged together' },
-  { title: 'Freebies', href: '/freebies', hint: 'Free themes and plugins' },
+  { title: 'Freebies', href: '/freebies', hint: 'Free plugins and apps' },
   { title: 'Blog', href: '/blog', hint: 'Guides and lessons from client work' },
   { title: 'License', href: '/license', hint: 'Single-site and unlimited-site rights' },
   { title: 'Support', href: '/contact', hint: 'Help and contact' },

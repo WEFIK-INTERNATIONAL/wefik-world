@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { SafeImage } from '@/components/ui/safe-image';
@@ -11,14 +12,19 @@ import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: 'Agency Product Bundles',
-  description:
-    'Collections of Wefik WordPress themes, plugins and starters packaged together for freelance developers and digital agencies, with commercial licenses.',
-  alternates: {
-    canonical: 'https://www.wefik.world/bundles',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hasBundles = (await getProducts()).some((p) => p.is_bundle);
+  return {
+    title: 'Product Bundles',
+    description:
+      'Collections of Wefik WordPress themes, plugins and starters packaged together for freelance developers and digital agencies, with commercial licenses.',
+    alternates: {
+      canonical: 'https://www.wefik.world/bundles',
+    },
+    // Nothing to find here until a bundle is published
+    ...(hasBundles ? {} : { robots: { index: false, follow: true } }),
+  };
+}
 
 const LINK = 'text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]';
 

@@ -5,7 +5,7 @@ import { MembershipManager } from '@/components/dashboard/membership-manager';
 import { Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'Membership Status — wefik.world',
+  title: 'Membership Status',
 };
 
 export default async function MembershipPage() {

@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'The ThemeForest Alternative for Modern Agencies & Creators',
+  title: 'ThemeForest Alternative: Buy from the Maker',
   description:
-    'Tired of bloated 80MB themes and abandoned plugins on ThemeForest? Discover Wefik.world: single-vendor code, 100/100 speed, lifetime updates, and Indian UPI payments.',
+    'How WEFIK World differs from ThemeForest: one maker instead of thousands of sellers, prices in rupees, and direct support. Plus what we do not sell.',
   alternates: {
     canonical: 'https://www.wefik.world/themeforest-alternative',
   },
@@ -27,13 +27,13 @@ export default function ThemeForestAlternativePage() {
             Marketplace Comparison
           </span>
           <h1 className="text-[36px] sm:text-[52px] leading-[1.05] font-medium text-ink tracking-[-0.035em] mt-2 mb-6">
-            The ThemeForest alternative: why buying direct saves money and headaches
+            ThemeForest or WEFIK World: which one fits?
           </h1>
           <p className="text-slate mb-6 font-normal text-[15px] leading-relaxed">
-            For over a decade, ThemeForest and Envato have dominated the digital theme market. But as Google tightened its Core Web Vitals algorithms, the cracks in the multi-vendor marketplace model became undeniable: 80MB mega-themes packed with 40 third-party plugins, endless visual builder lock-in, recurring 6-month support renewal fees, and authors who vanish when a critical WordPress security patch lands.
+            ThemeForest is a marketplace of independent sellers with a very large choice of themes. WEFIK World is the opposite: a small catalogue where one team makes everything.
           </p>
           <p className="text-slate font-normal text-[15px] leading-relaxed">
-            Wefik.world was created as the direct antithesis to ThemeForest: a single-vendor marketplace where every theme and plugin is engineered in-house, audited for 95+ mobile PageSpeed scores, and backed by lifetime updates and transparent INR pricing.
+            If you need a ready-made theme today, ThemeForest is the better place to look, because we do not have themes on sale yet. If you want plugins, apps and tools from people you can talk to directly, start here.
           </p>
         </div>
 
@@ -53,61 +53,32 @@ export default function ThemeForestAlternativePage() {
             </thead>
             <tbody className="divide-y divide-border text-ink">
               <tr>
-                <td className="py-3.5 pr-4 font-medium">Vendor Architecture</td>
-                <td className="py-3.5 px-4 text-center text-slate">Multi-Vendor (Thousands of independent sellers)</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Single-Vendor (100% In-House Team)</td>
+                <td className="py-3.5 pr-4 font-medium">Who makes the products</td>
+                <td className="py-3.5 px-4 text-center text-slate">Many independent sellers</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">One team, WEFIK</td>
               </tr>
               <tr>
-                <td className="py-3.5 pr-4 font-medium">Code Bloat & PageSpeed</td>
-                <td className="py-3.5 px-4 text-center text-slate">Heavy visual builders, 50-80MB theme archives</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Native Gutenberg, Tailwind CSS, 95+ Score</td>
+                <td className="py-3.5 pr-4 font-medium">What you will find</td>
+                <td className="py-3.5 px-4 text-center text-slate">Mostly website themes and templates</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Plugins, extensions, apps and business tools</td>
               </tr>
               <tr>
-                <td className="py-3.5 pr-4 font-medium">Support Renewal Fees</td>
-                <td className="py-3.5 px-4 text-center text-rose-500 font-medium">6 Months included; paid renewals required</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Lifetime Updates & Ongoing Support</td>
+                <td className="py-3.5 pr-4 font-medium">Size of the catalogue</td>
+                <td className="py-3.5 px-4 text-center text-slate">Very large</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Small</td>
               </tr>
               <tr>
-                <td className="py-3.5 pr-4 font-medium">Currency & Payment Options</td>
-                <td className="py-3.5 px-4 text-center text-slate">USD with credit card forex conversion surcharges</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Direct INR with Instant UPI (GPay/PhonePe)</td>
+                <td className="py-3.5 pr-4 font-medium">Prices</td>
+                <td className="py-3.5 px-4 text-center text-slate">US dollars</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Indian rupees, with UPI</td>
               </tr>
               <tr>
-                <td className="py-3.5 pr-4 font-medium">All-Access Memberships</td>
-                <td className="py-3.5 px-4 text-center text-slate">Separate Elements subscription with limited licenses</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Monthly (₹999) & Lifetime Deal (₹9,999)</td>
-              </tr>
-              <tr>
-                <td className="py-3.5 pr-4 font-medium">Developer Accountability</td>
-                <td className="py-3.5 px-4 text-center text-slate">Envato support disclaims author plugin bugs</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Direct developer communication & fast triage</td>
+                <td className="py-3.5 pr-4 font-medium">Who answers questions</td>
+                <td className="py-3.5 px-4 text-center text-slate">The seller of that item</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">The team that built it</td>
               </tr>
             </tbody>
           </table>
-        </div>
-
-        {/* 4 Reasons Why Agencies Switch */}
-        <div className="space-y-4 mb-12">
-          <div className="cf-card p-6">
-            <h3 className="text-base font-semibold text-ink mb-1">1. Zero Visual Page Builder Lock-In</h3>
-            <p className="text-slate text-[15px] leading-relaxed">
-              ThemeForest themes almost universally require Elementor or WPBakery to function, generating thousands of nested `&lt;div&gt;` tags that slow down Google indexing. Wefik themes utilize native WordPress block patterns and clean semantic HTML for lightning-fast mobile rendering.
-            </p>
-          </div>
-
-          <div className="cf-card p-6">
-            <h3 className="text-base font-semibold text-ink mb-1">2. No Foreign Transaction Surcharges for India</h3>
-            <p className="text-slate text-[15px] leading-relaxed">
-              Indian freelancers and agencies buying from ThemeForest typically pay in USD and suffer an additional 3.5% foreign transaction bank surcharge plus GST discrepancies. Wefik charges in exact Indian Rupees (INR) with native UPI QR code scan checkout.
-            </p>
-          </div>
-
-          <div className="cf-card p-6">
-            <h3 className="text-base font-semibold text-ink mb-1">3. Guaranteed Single-Vendor Accountability</h3>
-            <p className="text-slate text-[15px] leading-relaxed">
-              When a theme author on ThemeForest stops maintaining their product, Envato does not issue refunds after 3 months. At Wefik, our core agency team uses these exact themes on client projects every week, guaranteeing proactive maintenance and immediate updates.
-            </p>
-          </div>
         </div>
 
         {/* Bottom CTA */}
@@ -121,7 +92,7 @@ export default function ThemeForestAlternativePage() {
               Free downloads
             </Link>
             <Link href="/marketplace" className="inline-flex items-center justify-center h-11 px-6 rounded-full border border-[var(--on-primary)]/25 text-[var(--on-primary)] text-sm font-semibold hover:bg-[var(--on-primary)]/5 transition-colors">
-              Browse themes
+              Browse products
             </Link>
           </div>
         </div>

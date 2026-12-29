@@ -6,21 +6,20 @@ import { toSentenceCase } from '@/lib/sentence-case';
 import { ProductCard } from '@/components/marketplace/product-card';
 import { ProductData } from '@/lib/data/products';
 import { ProgrammaticPageData } from '@/lib/seo/programmatic-data';
+import { getPageProducts } from '@/lib/seo/programmatic-pages';
 
 interface ProgrammaticPageViewProps {
   data: ProgrammaticPageData;
   products: ProductData[];
   canonicalUrl: string;
   categoryLabel?: string;
+  parentHub?: { label: string; url: string };
 }
 
-/* Only claims the license and FAQ pages actually make. */
+/* True of every product we list. */
 const KEY_FACTS: [string, string][] = [
-  ['License', 'Single-site or unlimited-site, with commercial rights'],
-  ['Updates', 'Included for purchased products, from your dashboard'],
-  ['Code', 'Full source, no page-builder lock-in'],
-  ['Payments', 'INR via Razorpay: UPI, cards, NetBanking'],
-  ['Support', 'Directly from the Wefik team that wrote it'],
+  ['Maker', 'Every product is built by WEFIK, not third-party sellers'],
+  ['Support', 'Directly from the team that wrote it'],
   ['Try first', 'Free products need no payment details'],
 ];
 
@@ -29,19 +28,10 @@ export function ProgrammaticPageView({
   products,
   canonicalUrl,
   categoryLabel,
+  parentHub = data.parentHub,
 }: ProgrammaticPageViewProps) {
-  const matchingProducts = products.filter((p) => {
-    if (data.freeOnly && !p.is_free) return false;
-    if (data.priceFilterMax && p.price_inr > data.priceFilterMax) return false;
-    if (data.targetCategory) {
-      const pCat = p.category?.slug || '';
-      return pCat === data.targetCategory || (data.targetCategory === 'plugins' && pCat.includes('plugin'));
-    }
-    return true;
-  });
-
-  // Fallback to at least 2 real products from catalog if narrow filter produces <2
-  const displayProducts = matchingProducts.length >= 1 ? matchingProducts : products.slice(0, 3);
+  const displayProducts = getPageProducts(data, products);
+  const isEmpty = displayProducts.length === 0;
 
   const title = toSentenceCase(data.h1);
   const chipClass =
@@ -72,10 +62,10 @@ export function ProgrammaticPageView({
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-sm text-[var(--text-secondary)] flex-wrap">
             <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">Home</Link>
             <span aria-hidden="true">/</span>
-            {data.parentHub ? (
+            {parentHub ? (
               <>
-                <Link href={data.parentHub.url} className="hover:text-[var(--text-primary)] transition-colors">
-                  {data.parentHub.label}
+                <Link href={parentHub.url} className="hover:text-[var(--text-primary)] transition-colors">
+                  {parentHub.label}
                 </Link>
                 <span aria-hidden="true">/</span>
               </>
@@ -96,16 +86,18 @@ export function ProgrammaticPageView({
               {title}
             </h1>
           </div>
-          <p className="mt-8 mx-auto max-w-[68ch] text-[16px] sm:text-[17px] leading-[1.75] text-[var(--text-secondary)]">
-            {data.intro}
-          </p>
+          {!isEmpty && data.intro && (
+            <p className="mt-8 mx-auto max-w-[68ch] text-[16px] sm:text-[17px] leading-[1.75] text-[var(--text-secondary)]">
+              {data.intro}
+            </p>
+          )}
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Key facts — only what the license and FAQ pages actually promise */}
-        <Frame>
-          <dl className="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {!isEmpty && <Frame>
+          <dl className="cells grid-cols-1 md:grid-cols-3">
             {KEY_FACTS.map(([k, v]) => (
               <div key={k} className="p-5 sm:p-6">
                 <dt className="eyebrow text-[var(--text-secondary)]">{k}</dt>
@@ -113,39 +105,7 @@ export function ProgrammaticPageView({
               </div>
             ))}
           </dl>
-        </Frame>
-
-        {/* Comparison table (if applicable) */}
-        {data.competitorComparison && (
-          <section>
-            <div className="text-center mb-8">
-              <p className="eyebrow text-[var(--brand)]">Side by side</p>
-              <h2 className="mt-3 text-[28px] sm:text-[40px] leading-[1.05] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
-                Wefik.world vs. {data.competitorComparison.competitorName}
-              </h2>
-            </div>
-            <div className="cf-table overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--rail)] text-[var(--text-secondary)]">
-                    <th className="py-3.5 px-5 font-medium">What matters</th>
-                    <th className="py-3.5 px-5 font-medium text-center">{data.competitorComparison.competitorName}</th>
-                    <th className="py-3.5 px-5 font-medium text-center text-[var(--brand)]">Wefik.world</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--rail)]">
-                  {data.competitorComparison.comparisonRows.map((row, idx) => (
-                    <tr key={idx}>
-                      <td className="py-3.5 px-5 font-medium text-[var(--text-primary)]">{row.criteria}</td>
-                      <td className="py-3.5 px-5 text-center text-[var(--text-secondary)]">{row.competitor}</td>
-                      <td className="py-3.5 px-5 text-center text-[var(--text-primary)] bg-[var(--brand-soft)]">{row.ourProduct}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+        </Frame>}
 
         {/* Products */}
         <section>
@@ -154,7 +114,7 @@ export function ProgrammaticPageView({
               <h2 className="text-[28px] sm:text-[36px] leading-[1.05] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
                 Products
               </h2>
-              <p className="mt-2 text-[15px] text-[var(--text-secondary)]">From our catalog, with instant downloads.</p>
+              <p className="mt-2 text-[15px] text-[var(--text-secondary)]">From our catalog.</p>
             </div>
             <Button asChild variant="outline" className="h-10 px-5 self-start sm:self-auto">
               <Link href="/marketplace">Open the marketplace</Link>
@@ -200,7 +160,7 @@ export function ProgrammaticPageView({
         </section>
 
         {/* 5. Frequently Asked Questions Section + FAQPage Schema */}
-        {data.faqs && data.faqs.length > 0 && (
+        {!isEmpty && data.faqs && data.faqs.length > 0 && (
           <section className="max-w-4xl mx-auto w-full">
             <div className="text-center mb-8">
               <p className="eyebrow text-[var(--brand)]">Questions</p>
@@ -264,7 +224,7 @@ export function ProgrammaticPageView({
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: data.h1,
+                  name: title,
                   item: canonicalUrl,
                 },
               ],
@@ -273,7 +233,7 @@ export function ProgrammaticPageView({
         />
 
         {/* ItemList JSON-LD for products */}
-        <script
+        {!isEmpty && <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -288,7 +248,7 @@ export function ProgrammaticPageView({
               })),
             }),
           }}
-        />
+        />}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/marketplace/product-card';
@@ -11,10 +11,9 @@ import type { ProductData } from '@/lib/data/products';
 
 const ADVANCED_FILTER_THRESHOLD = 8;
 
-interface MarketplaceClientViewProps {
+interface MarketplaceViewProps {
   initialProducts: ProductData[];
   upcomingProducts: ProductData[];
-  isFallback?: boolean;
 }
 
 function isFuzzyMatch(query: string, target: string): boolean {
@@ -26,13 +25,20 @@ function isFuzzyMatch(query: string, target: string): boolean {
   return queryWords.some((word) => word.length >= 3 && t.includes(word));
 }
 
-export function MarketplaceClientView({
-  initialProducts,
-  upcomingProducts,
-  isFallback = false,
-}: MarketplaceClientViewProps) {
-  const router = useRouter();
+/** Reports the address filters. Kept apart so that only this empty piece is left out of the static HTML. */
+function SearchParamsSync({ onChange }: { onChange: (params: URLSearchParams) => void }) {
   const searchParams = useSearchParams();
+  useEffect(() => {
+    onChange(new URLSearchParams(searchParams?.toString()));
+  }, [searchParams, onChange]);
+  return null;
+}
+
+export function MarketplaceClientView({ initialProducts, upcomingProducts }: MarketplaceViewProps) {
+  const router = useRouter();
+  // null until the address has been read: crawlers and first paint get the full, unfiltered list
+  const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
+  const isFallback = searchParams === null;
 
   const q = isFallback ? '' : searchParams?.get('q')?.trim() || '';
   const category = isFallback ? 'all' : searchParams?.get('category') || 'all';
@@ -250,6 +256,9 @@ export function MarketplaceClientView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[calc(var(--header-height)+1.5rem)] pb-16">
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={setSearchParams} />
+      </Suspense>
       {/* Page Heading */}
       <header className="mb-6">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[var(--text-secondary)] mb-2">

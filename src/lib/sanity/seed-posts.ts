@@ -3,6 +3,8 @@ export interface BlogPost {
   title: string;
   slug: string;
   publishedAt: string;
+  /** Shorter search title for long headlines. */
+  seoTitle?: string;
   excerpt: string;
   author: {
     name: string;
@@ -24,7 +26,7 @@ export const SEED_POSTS: BlogPost[] = [
     slug: 'the-complete-guide-to-choosing-a-wordpress-theme-2026',
     publishedAt: '2026-03-20T08:00:00.000Z',
     excerpt:
-      'A comprehensive 3,000+ word engineering guide on evaluating performance, block architectures, mobile Core Web Vitals, license models, and security before buying a WordPress theme in 2026.',
+      'How to judge performance, block support, Core Web Vitals, licence terms and security before you buy a WordPress theme in 2026.',
     author: {
       name: 'Sahin Ahmed',
       role: 'Head of Engineering at Wefik',
@@ -58,7 +60,7 @@ The modern web demands instant rendering. When mobile visitors hit your site on 
 
 Historically, themes bundled external drag-and-drop builders like Elementor, Divi, or WPBakery. While convenient for drag-and-drop layouts, these builders inject 15 to 30 nested \`<div>\` wrappers for a simple two-column card, query unneeded post types, and bundle multi-megabyte JavaScript files that cripple the mobile CPU during page load.
 
-In 2026, the modern WordPress core offers native **Full Site Editing (FSE)** powered by Gutenberg blocks and \`theme.json\`. Modern production themes—such as [AgencyPro](/products/agencypro) and [RestaurantOS](/products/restaurantos)—ship with pure HTML5 semantics, zero third-party visual builder dependencies, and sub-10KB modular CSS.
+In 2026, the modern WordPress core offers native **Full Site Editing (FSE)** powered by Gutenberg blocks and \`theme.json\`. Well-built modern themes ship with pure HTML5 semantics, zero third-party visual builder dependencies, and sub-10KB modular CSS.
 
 ---
 
@@ -108,7 +110,7 @@ A common question for founders and developers is: *Can I simply use a free theme
 
 While free themes are excellent for personal hobbies, commercial websites have different requirements. Free themes often lack direct technical support, delay critical security updates, and reserve essential features behind aggressive upsell banners in the admin dashboard. 
 
-For commercial enterprises, buying a verified [premium WordPress theme](/wordpress-themes) from a single-vendor marketplace like Wefik World guarantees clean code, dedicated ticket support, and commercial liability protection. Read our full breakdown: [Free vs Premium WordPress Themes](/blog/free-vs-premium-wordpress-themes).
+For commercial enterprises, buying a verified [premium WordPress theme](/wordpress-themes) directly from the people who maintain it gives you clear licence terms and someone to ask when it breaks. Read our full breakdown: [Free vs Premium WordPress Themes](/blog/free-vs-premium-wordpress-themes).
 
 ---
 
@@ -124,7 +126,7 @@ If you don't need a CMS, an [HTML template](/html-templates) might be faster and
 ### 7. Licensing Pitfalls: Single-Site vs Unlimited Agency Models {#licensing-models}
 Marketplaces like ThemeForest traditionally charge $59 for a single-site license, requiring you to repurchase the theme for every new client project. They also gate ongoing updates behind recurring support renewal fees.
 
-At Wefik World, we operate on transparent engineering terms:
+For the plugins and apps on WEFIK World, our terms are:
 * **Single-Site License:** Use on 1 client or commercial production domain with lifetime updates.
 * **Unlimited-Site License:** Deploy on unlimited client websites, making it ideal for digital agencies and freelancers.
 * **All-Access Membership:** Get every theme, plugin, and template in our catalog for a simple flat monthly rate (₹999/mo) or a one-time lifetime deal. See our [Membership Pricing](/pricing).
@@ -162,6 +164,7 @@ Explore our curated catalog of [Premium WordPress Themes](/wordpress-themes) or 
     id: 'cluster-1',
     title: 'Free vs Premium WordPress Themes: The Unfiltered Engineering Comparison',
     slug: 'free-vs-premium-wordpress-themes',
+    seoTitle: 'Free vs Premium WordPress Themes Compared',
     publishedAt: '2026-03-18T10:00:00.000Z',
     excerpt:
       'Should you build your business on a free theme or invest in a commercial license? An architectural breakdown of performance, security, support, and hidden costs.',
@@ -179,7 +182,7 @@ However, for commercial operations, digital agencies, and e-commerce stores, "fr
 
 ### 1. Code Quality & Bloat
 * **Free Themes:** Authors frequently strip essential features from the free version, releasing a bare-bones shell designed solely to market a "Pro" upgrade. To achieve the aesthetic shown in the demo, users must install 5 to 10 additional plugins, slowing down server response times.
-* **Premium Themes:** A true premium theme—such as [AgencyPro](/products/agencypro)—is built as a self-contained, high-performance system with integrated block patterns, clean CSS, and zero promotional upsell notices in your WordPress dashboard.
+* **Premium Themes:** A true premium theme is built as a self-contained, high-performance system with integrated block patterns, clean CSS, and zero promotional upsell notices in your WordPress dashboard.
 
 ### 2. Security & Update Cadence
 Themes in the public repository must adhere to basic WordPress standards upon submission, but volunteer review queues mean security patches can take weeks to review. Free theme creators also frequently abandon projects when they switch careers or find theme maintenance unprofitable.
@@ -196,10 +199,6 @@ Use a free theme if you are running a personal journal, learning web development
         q: 'Are free WordPress themes safe to use for business websites?',
         a: 'Free themes from the official WordPress.org repository are scanned for malicious code, but they may lack ongoing security maintenance. Avoid downloading pirated or "nulled" premium themes from third-party sites, as 90%+ contain backdoors.',
       },
-      {
-        q: 'What is the main benefit of buying a premium theme from Wefik World?',
-        a: 'You get clean, bloat-free Gutenberg code, verified 95+ PageSpeed scores, direct developer support, instant UPI/card payment, and lifetime updates with no forced subscription locks.',
-      },
     ],
   },
 
@@ -208,6 +207,7 @@ Use a free theme if you are running a personal journal, learning web development
     id: 'cluster-2',
     title: 'WordPress Theme vs Template: Key Differences Explained for Beginners and Pros',
     slug: 'wordpress-theme-vs-template',
+    seoTitle: 'WordPress Theme vs Template: The Difference',
     publishedAt: '2026-03-16T11:00:00.000Z',
     excerpt:
       'Are themes and templates the same thing? We clarify the confusion between dynamic WordPress CMS themes, static HTML templates, and page template files.',
@@ -233,7 +233,7 @@ A **WordPress Theme** governs the entire visual presentation, layout hierarchy, 
 When you install a [WordPress theme](/wordpress-themes), you are installing a complete dynamic skin for the WordPress CMS.
 
 ### What is an HTML Template?
-An **HTML Template**—such as our [SaaSPulse Tailwind Starter](/products/saaspulse-tailwind)—is a collection of static files (\`index.html\`, CSS stylesheets, and JavaScript files). It is independent of any CMS:
+An **HTML Template** is a collection of static files (\`index.html\`, CSS stylesheets, and JavaScript files). It is independent of any CMS:
 * It requires manual editing of HTML code to update text or replace images.
 * It can be hosted on simple static servers or CDNs (Cloudflare Pages, Vercel, Netlify) for virtually zero hosting cost.
 * It is ideal for developers building custom web apps with Next.js or React, or businesses wanting a lightweight static landing page.
@@ -263,6 +263,7 @@ To add to the confusion, WordPress themes contain individual **Page Templates** 
     id: 'cluster-3',
     title: 'How to Install a WordPress Theme: 3 Step-by-Step Methods (Dashboard, ZIP, FTP)',
     slug: 'how-to-install-a-wordpress-theme',
+    seoTitle: 'How to Install a WordPress Theme: 3 Methods',
     publishedAt: '2026-03-14T09:30:00.000Z',
     excerpt:
       'A complete guide to installing any WordPress theme safely via the admin dashboard, ZIP upload, and SFTP. Includes common upload error fixes.',
@@ -279,7 +280,7 @@ To add to the confusion, WordPress themes contain individual **Page Templates** 
 Here is the exact step-by-step walkthrough for all 3 installation methods, plus solutions for common upload errors.
 
 ### Method 1: Uploading a Commercial Theme ZIP (Recommended)
-When you purchase a theme from [Wefik World](/wordpress-themes), you receive an installable ZIP archive from your customer dashboard.
+A premium theme normally arrives as an installable ZIP archive from the seller’s customer area.
 1. Log in to your WordPress admin dashboard (\`yourdomain.com/wp-admin\`).
 2. Navigate to **Appearance > Themes**.
 3. Click the **Add New Theme** button at the top, then click **Upload Theme**.
@@ -323,6 +324,7 @@ Explore our bloat-free [WordPress themes](/wordpress-themes) designed for instan
     id: 'cluster-4',
     title: 'How WordPress Themes Impact PageSpeed and Core Web Vitals in 2026',
     slug: 'wordpress-theme-speed-impact',
+    seoTitle: 'How WordPress Themes Affect Page Speed',
     publishedAt: '2026-03-12T14:00:00.000Z',
     excerpt:
       'Why 80% of slow WordPress sites are caused by bloated themes. Technical breakdown of DOM depth, render-blocking stylesheets, and INP optimization.',
@@ -350,7 +352,7 @@ Poorly engineered themes bundle all styling into a monolithic CSS file. When a v
 Google's INP metric evaluates how quickly the page responds to user clicks, taps, and keyboard inputs. Themes loaded with heavy JavaScript libraries (e.g., jQuery, isotope grids, custom smooth-scrolling engines) block the main thread, resulting in sluggish mobile interactions.
 
 ### The Modern Solution: Gutenberg Full-Site Editing
-At Wefik World, our [WordPress themes](/wordpress-themes) are engineered to eliminate these bottlenecks:
+A theme built for speed avoids these bottlenecks:
 * **Selective Style Enqueuing:** Only the CSS required for the active blocks on the current URL is loaded.
 * **Semantic HTML5:** Clean, shallow DOM trees with minimal wrapper markup.
 * **Vanilla JavaScript:** Zero legacy jQuery dependencies. Interactive elements use native browser APIs.
@@ -361,10 +363,6 @@ Before purchasing any theme, test its demo URL against [Google PageSpeed Insight
         q: 'Can a caching plugin fix a slow, poorly coded WordPress theme?',
         a: 'A caching plugin can improve Time to First Byte (TTFB) by serving pre-rendered HTML, but it cannot fix excessive DOM size, render-blocking CSS, or high JavaScript execution times on mobile devices.',
       },
-      {
-        q: 'What Lighthouse score do Wefik World themes achieve out of the box?',
-        a: 'Our production themes consistently achieve 95 to 100 on mobile PageSpeed Insights out of the box with zero external optimization plugins.',
-      },
     ],
   },
 
@@ -373,6 +371,7 @@ Before purchasing any theme, test its demo URL against [Google PageSpeed Insight
     id: 'cluster-5',
     title: 'What Is a WordPress Child Theme and Why You Still Need One in 2026',
     slug: 'what-is-a-wordpress-child-theme',
+    seoTitle: 'What Is a WordPress Child Theme?',
     publishedAt: '2026-03-10T11:15:00.000Z',
     excerpt:
       'Learn how child themes protect your custom CSS and PHP modifications during parent theme updates. Full code examples for style.css and functions.php.',
@@ -396,16 +395,16 @@ A child theme inherits the complete design, layout, and functionality of its **p
 When the parent theme receives an update—whether for security, bug fixes, or new block patterns—only the parent theme files are replaced. Your child theme files remain completely untouched.
 
 ### Minimal Child Theme Structure
-A child theme requires only two files in its folder (e.g., \`/wp-content/themes/agencypro-child/\`):
+A child theme requires only two files in its folder (e.g., \`/wp-content/themes/parent-theme-child/\`):
 
 #### 1. style.css
 \`\`\`css
 /*
- Theme Name:   AgencyPro Child
- Theme URI:    https://www.wefik.world/products/agencypro
- Description:  Custom child theme for AgencyPro
+ Theme Name:   Parent Theme Child
+ Theme URI:    https://example.com/parent-theme
+ Description:  Custom child theme
  Author:       Your Name or Agency
- Template:     agencypro
+ Template:     parent-theme
  Version:      1.0.0
 */
 \`\`\`
@@ -414,8 +413,8 @@ A child theme requires only two files in its folder (e.g., \`/wp-content/themes/
 #### 2. functions.php
 \`\`\`php
 <?php
-add_action( 'wp_enqueue_scripts', 'agencypro_child_enqueue_styles' );
-function agencypro_child_enqueue_styles() {
+add_action( 'wp_enqueue_scripts', 'parent_theme_child_enqueue_styles' );
+function parent_theme_child_enqueue_styles() {
     wp_enqueue_style( 'parent-style', get_template_directory_uri() . '/style.css' );
 }
 \`\`\`
@@ -423,7 +422,7 @@ function agencypro_child_enqueue_styles() {
 ### Do Modern Block Themes Still Need Child Themes?
 Yes. While Full Site Editing (FSE) stores visual changes made in the Site Editor as database records, any custom PHP business logic, third-party webhook listeners, or specialized custom block registrations must reside in a child theme to avoid being overwritten.
 
-All [Wefik World themes](/wordpress-themes) ship with a ready-to-use child theme included in your download package.`,
+Many premium themes include a ready-to-use child theme in the download. Check before you build your own.`,
     faqs: [
       {
         q: 'Does using a child theme slow down my WordPress website?',
@@ -481,7 +480,7 @@ Open the demo on your smartphone. Are hamburger menus smooth? Are touch targets 
 High-quality themes provide clear, step-by-step documentation with screenshots covering installation, pattern setup, child theme activation, and customization hooks.
 
 ### 7. Transparent Indian Payment Options (UPI / Cards)
-For creators and agencies in India, paying in USD on foreign marketplaces often triggers international transaction fees and credit card declines. Marketplaces like [Wefik World](/wordpress-themes) support native Indian Rupees (₹) with native UPI, NetBanking, and Razorpay support.
+For creators and agencies in India, paying in USD on foreign marketplaces often triggers international transaction fees and credit card declines. Sellers who charge in Indian Rupees (₹) and accept UPI or NetBanking avoid both.
 
 Explore our curated catalog of [Premium WordPress Themes](/wordpress-themes) engineered to pass all 7 criteria with flying colors.`,
     faqs: [

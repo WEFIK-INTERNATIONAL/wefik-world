@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { ShieldCheck, Code2, ArrowRight, ExternalLink, Zap, Phone, Mail, Clock, MapPin, Building2, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Wefik.world — The Official Digital Marketplace of Wefik',
+  title: 'About Us: The Team Behind the Products',
   description:
-    'The story of Wefik.world. Built and supported directly by the engineering team at Wefik Agency (wefik.in). Single-vendor themes, plugins, and web templates.',
+    'The story of Wefik.world. Built and supported directly by the engineering team at Wefik Agency (wefik.in). Every product is made by one team.',
   alternates: {
     canonical: 'https://www.wefik.world/about',
   },
@@ -89,7 +89,7 @@ export default function AboutPage() {
           </p>
 
           <p className="text-[var(--muted)] font-normal text-[15px] leading-relaxed">
-            We built Wefik.world to solve this permanently. Every WordPress theme, performance plugin, HTML template, and full-stack starter in this catalog is single-vendor software: conceived, coded, tested, and maintained in-house by the exact same engineers who build client software at Wefik.
+            We built Wefik.world to solve this permanently. Every plugin, extension and app in this catalog comes from one team: designed, built and maintained by the same people who build client software at WEFIK.
           </p>
         </div>
 
@@ -116,20 +116,20 @@ export default function AboutPage() {
             <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
               <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <Zap className="w-4 h-4 text-deep-green" />
-                <span>Production-Tested in the Wild</span>
+                <span>Honest About Status</span>
               </div>
               <p className="leading-relaxed">
-                Our templates and tools are extracted from real commercial client builds. Before a block pattern or caching algorithm lands in our marketplace, it has already been deployed and tested on live high-traffic installations.
+                Many of our products began as tools for our own client work. Each product page shows real screenshots and says whether the product is live, in progress or only planned.
               </p>
             </div>
 
             <div className="cf-card p-5 bg-[var(--surface-2)] space-y-3">
               <div className="flex items-center gap-2 text-[var(--text)] font-semibold text-sm">
                 <Code2 className="w-4 h-4 text-deep-green" />
-                <span>Clean Code &amp; Zero Builder Bloat</span>
+                <span>Changes You Can Undo</span>
               </div>
               <p className="leading-relaxed">
-                We never ship themes wrapped in proprietary visual builders that lock you in or destroy your Core Web Vitals. Everything is built natively with Gutenberg Full Site Editing (FSE), modern CSS, or Tailwind CSS.
+                Our WordPress plugins test their own changes on the live site and put things back when something goes wrong.
               </p>
             </div>
 
@@ -220,9 +220,8 @@ export default function AboutPage() {
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-deep-green mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-semibold text-[var(--text)]">Corporate Registered Office</p>
-                <p>Wefik Agency, West Bengal, India</p>
-                <p className="text-[var(--muted)] text-[15px] leading-relaxed">[FOUNDER: Add exact street address and corporate CIN/GSTIN details]</p>
+                <p className="font-semibold text-[var(--text)]">Office</p>
+                <p>111 A, Dr. G.S. Bose Road, Kolkata 700039, India</p>
               </div>
             </div>
           </div>
@@ -232,7 +231,7 @@ export default function AboutPage() {
         <div className="accent-panel rounded-[20px] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl sm:text-[28px] leading-tight font-medium tracking-[-0.02em]">Explore our products</h2>
-            <p className="mt-2 text-[15px] leading-relaxed opacity-80 max-w-xl">WordPress themes and plugins, HTML starters and developer tools, built by the Wefik team.</p>
+            <p className="mt-2 text-[15px] leading-relaxed opacity-80 max-w-xl">WordPress plugins, apps and developer tools, built by the WEFIK team.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link href="/marketplace" className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-[var(--on-primary)] text-[var(--primary)] text-sm font-semibold hover:opacity-90 transition-opacity">

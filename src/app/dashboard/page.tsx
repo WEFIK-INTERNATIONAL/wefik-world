@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Customer Dashboard — wefik.world',
+  title: 'Customer Dashboard',
 };
 
 interface DashboardRecentOrder {

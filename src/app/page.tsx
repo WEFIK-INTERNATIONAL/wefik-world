@@ -26,6 +26,10 @@ import { UPCOMING_CATALOG } from '@/lib/data/wefik-catalog';
 
 export const revalidate = 3600;
 
+export const metadata = {
+  alternates: { canonical: 'https://www.wefik.world' },
+};
+
 const CATEGORY_LINKS = [
   {
     name: 'WordPress Plugins',
@@ -182,7 +186,7 @@ export default async function HomePage() {
 
           {leadProduct ? (
             <div className="space-y-6">
-              <ProductCard {...leadProduct} layout="horizontal" priority />
+              <ProductCard {...leadProduct} layout="horizontal" />
               {restProducts.length > 0 && (
                 <div
                   className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${

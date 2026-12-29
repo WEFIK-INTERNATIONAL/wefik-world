@@ -5,7 +5,7 @@ import { DownloadList } from '@/components/dashboard/download-list';
 import { Download } from 'lucide-react';
 
 export const metadata = {
-  title: 'My Downloads — wefik.world',
+  title: 'My Downloads',
 };
 
 interface DownloadableProductItem {

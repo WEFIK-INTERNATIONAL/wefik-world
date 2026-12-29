@@ -11,9 +11,9 @@ import { Frame } from '@/components/layout/frame';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Freebies & Lead Magnets — 100% Free Templates',
+  title: 'Free Plugins, Apps & Browser Extensions',
   description:
-    'Claim high-quality free WordPress themes, HTML templates, and code starters by Wefik. Zero payment, instant license keys, full commercial rights.',
+    'Free products made by WEFIK: WordPress plugins, a code snippet extension, an AI video clipper and learning games. No payment details needed.',
   alternates: {
     canonical: 'https://www.wefik.world/freebies',
   },

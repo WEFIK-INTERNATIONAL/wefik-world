@@ -6,7 +6,7 @@ import { ShoppingBag, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Order History & Receipts — wefik.world',
+  title: 'Order History & Receipts',
 };
 
 export default async function PurchasesPage() {

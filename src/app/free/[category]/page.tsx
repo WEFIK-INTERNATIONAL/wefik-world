@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProducts } from '@/lib/data/products';
 import { FREE_HUBS } from '@/lib/seo/programmatic-data';
+import { getPageMetadata } from '@/lib/seo/programmatic-pages';
 import { ProgrammaticPageView } from '@/components/seo/programmatic-page-view';
 
 interface Props {
@@ -24,13 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!data) return {};
 
-  return {
-    title: data.title,
-    description: data.metaDescription,
-    alternates: {
-      canonical: `https://www.wefik.world/free/${category}`,
-    },
-  };
+  return getPageMetadata(data, `/free/${category}`, await getProducts());
 }
 
 export default async function FreeCategoryHubPage({ params }: Props) {
@@ -46,10 +41,8 @@ export default async function FreeCategoryHubPage({ params }: Props) {
 
   return (
     <ProgrammaticPageView
-      data={{
-        ...data,
-        parentHub: { label: 'Freebies', url: '/freebies' },
-      }}
+      data={data}
+      parentHub={{ label: 'Freebies', url: '/freebies' }}
       products={products}
       canonicalUrl={`https://www.wefik.world/free/${category}`}
     />

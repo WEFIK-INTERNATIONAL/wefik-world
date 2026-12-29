@@ -6,7 +6,9 @@ import { Frame } from '@/components/layout/frame';
 import { LiveHealthCheck } from '@/components/status/live-health-check';
 
 export const metadata = {
-  title: 'System Status — wefik.world',
+  title: 'System Status',
+  robots: { index: false, follow: true },
+  alternates: { canonical: 'https://www.wefik.world/status' },
   description:
     'Check whether wefik.world is reachable right now, and find the official status pages of the services it depends on.',
 };

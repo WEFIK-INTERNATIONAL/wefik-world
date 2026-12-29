@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getProducts } from '@/lib/data/products';
+import { CATALOG_CHECKED_AT } from '@/lib/data/wefik-catalog';
 import { SEED_POSTS } from '@/lib/sanity/seed-posts';
 
 export const revalidate = 3600;
@@ -10,9 +11,9 @@ export async function GET() {
   // Real latest lastmod from products
   const products = await getProducts();
   const latestProduct = products.reduce((latest, p) => {
-    const pTime = new Date(p.updated_at || p.created_at || '2026-09-22T00:00:00.000Z').getTime();
+    const pTime = new Date(p.updated_at || p.created_at || CATALOG_CHECKED_AT).getTime();
     return pTime > latest ? pTime : latest;
-  }, new Date('2026-09-22T00:00:00.000Z').getTime());
+  }, new Date(CATALOG_CHECKED_AT).getTime());
   const productLastmod = new Date(latestProduct).toISOString();
 
   // Real latest lastmod from blog posts
@@ -23,8 +24,8 @@ export async function GET() {
   const contentLastmod = new Date(latestPost).toISOString();
 
   // Static pages last real content edit
-  const staticLastmod = '2026-09-27T00:00:00.000Z';
-  const programmaticLastmod = '2026-09-22T00:00:00.000Z';
+  const staticLastmod = '2026-12-30T00:00:00.000Z';
+  const programmaticLastmod = '2026-12-30T00:00:00.000Z';
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

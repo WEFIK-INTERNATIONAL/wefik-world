@@ -133,7 +133,6 @@ export default function ContactPage() {
                       All tickets and inquiries receive a response from our engineering team{' '}
                       <strong className="text-[var(--text)]">within 1 business day</strong>.
                     </p>
-                    <p className="text-[var(--muted)] mt-0.5 text-[15px] leading-relaxed">[FOUNDER: Confirm support response SLA promise]</p>
                   </div>
                 </div>
               </div>
