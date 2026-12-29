@@ -38,7 +38,7 @@ const FACTS = [
 export function HeroLightweight({ products = [] }: HeroLightweightProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const { disableHeavyMotion } = useMotionGates();
-  const freeCount = products.filter((p) => p.is_free || p.price_inr <= 0).length;
+  const freeCount = products.filter((p) => p.is_free).length;
 
   useEffect(() => {
     const el = rootRef.current;
@@ -77,8 +77,8 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
           </h1>
 
           <p data-hero-reveal className="mt-6 max-w-[52ch] text-lg sm:text-xl leading-relaxed opacity-80">
-            WordPress plugins, themes, starters and developer tools from the team behind wefik.in. Start free.
-            License when you&apos;re ready.
+            Plugins, desktop apps, browser extensions and business tools from the team behind wefik.in. Most of
+            them are free to use today.
           </p>
 
           <div data-hero-reveal className="mt-9 flex flex-wrap items-center justify-center gap-3">

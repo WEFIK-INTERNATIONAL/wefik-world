@@ -2,14 +2,14 @@
 # Canonical URL: https://www.wefik.world
 # Standard Reference: https://llmstxt.org
 
-> Wefik World (https://www.wefik.world) is a single-vendor digital product marketplace for web professionals, agencies, and developers, created by Wefik Agency (https://wefik.in). It provides production-ready WordPress themes, WordPress plugins, modern HTML templates, full-stack code snippets, curated bundles, and all-access memberships.
+> Wefik World (https://www.wefik.world) is a single-vendor digital product marketplace for web professionals, agencies, and developers, created by Wefik Agency (https://wefik.in). It is the home of every product WEFIK makes: WordPress plugins, browser extensions, desktop apps and business tools.
 
 ## Mission & Positioning
 - Name: Wefik (company) / Wefik World (marketplace)
 - Tagline: "Real Life Genie of Your Idea"
 - Primary Domain: https://www.wefik.world
 - Parent Company: Wefik Agency (https://wefik.in)
-- What: Single-vendor marketplace for WordPress themes, plugins, HTML templates, code snippets, bundles, memberships.
+- What: Single-vendor marketplace for WEFIK's own software products.
 - Target Audience: Freelancers, digital agencies, web developers, and startup founders.
 - Positioning: Developer-built, performance-focused, you-own-the-code, free + premium.
 - Core Engineering Standard: Built for speed and reliability. Engineered with block-native Gutenberg architectures, semantic HTML5, zero visual page builder bloat, and minimal DOM complexity.
@@ -18,13 +18,27 @@
 - Contact: +91 96096 53522, Mon–Fri 09:00–18:00 IST
 - Email Support: support@wefik.world
 
-## Product Catalog Structure
-- WordPress Themes: Block-native themes designed for agencies, portfolios, SaaS products, and service businesses with zero mandatory third-party builder lock-in.
-- WordPress Plugins: Utility and performance-focused plugins covering asset optimization, login security hardening, lead capture, and structured data.
-- HTML Templates: Semantic, responsive HTML5 templates for landing pages, admin dashboards, and marketing funnels.
-- Code Snippets: Verified developer starters, full-stack snippets, and API integrations with lifetime code access.
-- Curated Bundles: Multi-product packages providing comprehensive starter assets across related categories.
-- Free Products: Free digital products and lead magnets available for direct developer access.
+## Products Available Now
+- KuraCode: Save code from any page in one click, together with the place it came from. https://www.wefik.world/products/kuracode-extension (official: https://kuracode.wefik.world/download)
+- Mimic Manager: The WordPress file manager with an undo button. https://www.wefik.world/products/mimic-manager (official: https://mimicmanager.wefik.world/)
+- WeClip: Turns long videos and live streams into vertical shorts, on your own computer. https://www.wefik.world/products/weclip (official: https://weclip.wefik.in/download/)
+- Site Checkup: Finds weak spots in a WordPress site’s security and fixes them, with undo. https://www.wefik.world/products/site-checkup (official: https://wordpress.org/plugins/genioussonu-site-checkup/)
+- WeDesk: One QR code for your print shop’s counter. Customers scan, you print. https://www.wefik.world/products/wedesk (official: https://wedesk.wefik.in/)
+- Tillivo: Billing, stock and loyalty coins for small shops, even with no internet. https://www.wefik.world/products/tillivo (official: https://tillivo.pages.dev/)
+- WEFIK HRMS: Employees, attendance, leave, payroll and learning for Indian companies. https://www.wefik.world/products/wefik-hrms
+- WeKids: A learning garden for ages 3 to 9. No ads, no accounts, works offline. https://www.wefik.world/products/wekids (official: https://wekids.wefik.in/get.html)
+- WeFu: An AI assistant for your website that hands over to your team when needed. https://www.wefik.world/products/wefu
+
+## In Progress (not available yet)
+- WEBILL: GST invoices, quotations, stock and returns, on your own computer. https://www.wefik.world/products/webill
+- wefikHire: Post once, hire anywhere: a job marketplace, applicant tracker and careers widget. https://www.wefik.world/products/wefikhire
+- WeSchool: A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp. https://www.wefik.world/products/weschool
+- WeRank: Checks whether AI search can read and cite your website, and says what to change. https://www.wefik.world/products/werank
+- WEFIK Dev Docs: A technical reference where every page says when it was checked and against which version. https://www.wefik.world/products/dev-docs (official: https://dev.wefik.in/)
+- ZuEat: QR ordering and a kitchen screen for sit-down restaurants. https://www.wefik.world/products/zueat
+- WeQueue: The waiting room, moved to the customer’s phone. https://www.wefik.world/products/wequeue
+- WeLoyal: Loyalty cards that live in Apple Wallet and Google Wallet. https://www.wefik.world/products/weloyal
+- WeShots: Event photos delivered to the guests who are in them. https://www.wefik.world/products/weshots
 
 ## Licensing & Policies
 - Single License: Commercial rights for 1 production client website with product updates.

@@ -3,6 +3,7 @@
 import React from 'react';
 import { TransitionLink } from '@/components/transitions/transition-link';
 import { SafeImage } from '@/components/ui/safe-image';
+import { ProductLogo } from '@/components/marketplace/product-logo';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
 import { Layout, Plug, Code2, Layers, Package, ArrowUpRight } from 'lucide-react';
 
@@ -23,6 +24,10 @@ export interface ProductCardProps {
   rating_avg?: number;
   rating_count?: number;
   tech_stack?: string[];
+  logo_url?: string;
+  /** Shown in place of the price, e.g. "Live" or "Planned". */
+  price_label?: string;
+  footer_label?: string;
   isWishlisted?: boolean;
   layout?: 'vertical' | 'horizontal';
   priority?: boolean;
@@ -70,6 +75,9 @@ export function ProductCard({
   thumbnail_url,
   category,
   tech_stack = [],
+  logo_url,
+  price_label,
+  footer_label,
   layout = 'vertical',
   priority = false,
   sizes,
@@ -78,8 +86,8 @@ export function ProductCard({
   const showImage = isUsableImageUrl(thumbnail_url);
   const categoryLabel = category?.name || (is_bundle ? 'Bundle' : 'Digital Product');
   const cleanTagline = tagline.trim();
-  const priceText = formatPrice(price_inr, is_free);
-  const isFreeProduct = is_free || price_inr <= 0;
+  const priceText = price_label || formatPrice(price_inr, is_free);
+  const isFreeProduct = !price_label && (is_free || price_inr <= 0);
   const chips = tech_stack.filter(Boolean).slice(0, layout === 'horizontal' ? 4 : 3);
   const isHorizontal = layout === 'horizontal';
   const imageSizes =
@@ -108,10 +116,14 @@ export function ProductCard({
           className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="bg-grid w-full h-full flex flex-col items-start justify-between p-5">
-          <div className="w-11 h-11 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center">
-            <CategoryIcon slug={category?.slug} />
-          </div>
+        <div className="bg-grid w-full h-full flex flex-col items-start justify-end gap-3 p-5">
+          {logo_url ? (
+            <ProductLogo src={logo_url} size={44} />
+          ) : (
+            <div className="w-11 h-11 rounded-[var(--radius-sm)] bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center">
+              <CategoryIcon slug={category?.slug} />
+            </div>
+          )}
           <p className="font-display text-lg font-semibold tracking-tight text-[var(--text-primary)] line-clamp-2">
             {title}
           </p>
@@ -135,13 +147,16 @@ export function ProductCard({
     <div className={`p-5 sm:p-6 flex flex-col flex-1 ${isHorizontal ? 'sm:col-span-5 sm:justify-center' : ''}`}>
       <span className="eyebrow text-[var(--brand)] truncate mb-2">{categoryLabel}</span>
 
+      <div className="flex items-start gap-3 mb-2">
+        {logo_url && showImage && <ProductLogo src={logo_url} size={isHorizontal ? 40 : 32} />}
       <h3
-        className={`font-display font-medium tracking-[-0.02em] text-[var(--text-primary)] leading-[1.15] mb-2 line-clamp-2 ${
+        className={`font-display font-medium tracking-[-0.02em] text-[var(--text-primary)] leading-[1.15] self-center line-clamp-2 ${
           isHorizontal ? 'text-2xl sm:text-[28px]' : 'text-xl'
         }`}
       >
         {title}
       </h3>
+      </div>
 
       {cleanTagline ? (
         <p
@@ -156,7 +171,7 @@ export function ProductCard({
       )}
 
       {chips.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5 mb-5" aria-label="Tech stack">
+        <ul className="flex flex-wrap gap-1.5 mb-5" aria-label="Works with">
           {chips.map((chip) => (
             <li key={chip} className="meta-chip">
               {chip}
@@ -167,10 +182,10 @@ export function ProductCard({
 
       <div className="mt-auto pt-4 border-t border-dashed border-[var(--rail-strong)] flex items-center justify-between gap-2">
         <span className="text-sm font-medium text-[var(--text-secondary)]">
-          {isFreeProduct ? 'Free download' : 'Commercial license'}
+          {footer_label || (isFreeProduct ? 'Free download' : 'Commercial license')}
         </span>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
-          {isFreeProduct ? 'Get it' : 'View'}
+          {isFreeProduct && !footer_label ? 'Get it' : 'View'}
           <ArrowUpRight
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"

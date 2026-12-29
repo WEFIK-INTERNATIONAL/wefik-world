@@ -25,7 +25,7 @@ const aboutJsonLd = {
     description: 'Digital agency specializing in web design, digital products, and full-stack development.',
     sameAs: [
       'https://www.wefik.world',
-      'https://twitter.com/wefik',
+      'https://x.com/wefikindia',
       'https://github.com/WEFIK-INTERNATIONAL',
       'https://linkedin.com/company/wefik',
     ],

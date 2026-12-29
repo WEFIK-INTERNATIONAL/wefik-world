@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getProducts } from '@/lib/data/products';
 import { FreebieClaimCard } from '@/components/marketplace/freebie-claim-card';
 import { FreebieMagnetKit } from '@/components/freebies/freebie-magnet-kit';
+import { ProductCard } from '@/components/marketplace/product-card';
+import { isCatalogOnly } from '@/lib/data/catalog-products';
 import { PageHeader } from '@/components/layout/page-header';
 import { Frame } from '@/components/layout/frame';
 
@@ -26,7 +28,7 @@ export default async function FreebiesPage() {
     <PageHeader
       kicker={`Free downloads · ${freebies.length} available`}
       title={<>Free tools. <span className="marker">No card needed.</span></>}
-      lead="Claim a free product, get a license key and download it straight away. Same code standards as our paid products, with commercial use allowed."
+      lead="Open a product to use or download it. Some also come with a license key you can claim to your account."
     />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-20">
       {/* Freebies Grid */}
@@ -36,9 +38,13 @@ export default async function FreebiesPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {freebies.map((product) => (
-            <FreebieClaimCard key={product.id} product={product} />
-          ))}
+          {freebies.map((product) =>
+            isCatalogOnly(product) ? (
+              <ProductCard key={product.id} {...product} />
+            ) : (
+              <FreebieClaimCard key={product.id} product={product} />
+            )
+          )}
         </div>
       )}
 

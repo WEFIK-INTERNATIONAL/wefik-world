@@ -3,10 +3,15 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { getProductBySlug, getProducts } from '@/lib/data/products';
+import { WEFIK_CATALOG, getCatalogProduct, type WefikProduct } from '@/lib/data/wefik-catalog';
+import type { ProductData } from '@/lib/data/products';
+import { catalogToProductData } from '@/lib/data/catalog-products';
+import { ProductShowcaseView } from '@/components/marketplace/product-showcase-view';
+import type { ProductReview } from '@/components/marketplace/product-reviews';
 import { ProductDetailView } from '@/components/marketplace/product-detail-view';
 import { ProductCard } from '@/components/marketplace/product-card';
 import { PageContainer } from '@/components/layout/page-container';
-import { createClient } from '@/lib/supabase/server';
+import { createStaticClient } from '@/lib/supabase/static';
 
 export const revalidate = 3600;
 
@@ -18,13 +23,46 @@ interface ProductPageProps {
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((p) => ({
-    slug: p.slug,
-  }));
+  const slugs = new Set([...products.map((p) => p.slug), ...WEFIK_CATALOG.map((p) => p.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
+}
+
+/** Catalogue pages stand on their own, so a database outage only hides their reviews. */
+async function getProductRow(slug: string, catalogProduct?: WefikProduct): Promise<ProductData | null> {
+  if (!catalogProduct) return getProductBySlug(slug);
+  try {
+    return await getProductBySlug(slug);
+  } catch {
+    return null;
+  }
+}
+
+async function getApprovedReviews(productId: string): Promise<ProductReview[]> {
+  const { data } = await createStaticClient()
+    .from('reviews')
+    .select('id, rating, review_text, created_at, profile:profiles(full_name)')
+    .eq('product_id', productId)
+    .eq('is_approved', true)
+    .order('created_at', { ascending: false })
+    .limit(20);
+  return (data ?? []) as unknown as ProductReview[];
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const catalogProduct = getCatalogProduct(slug);
+  if (catalogProduct) {
+    const title = `${catalogProduct.name}: ${catalogProduct.category.name} by WEFIK`;
+    const url = `https://www.wefik.world/products/${slug}`;
+    return {
+      title,
+      description: catalogProduct.tagline,
+      alternates: { canonical: url },
+      openGraph: { title, description: catalogProduct.tagline, url, type: 'website' },
+      twitter: { card: 'summary_large_image', title, description: catalogProduct.tagline },
+    };
+  }
+
   const product = await getProductBySlug(slug);
 
   if (!product) {
@@ -67,80 +105,61 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const catalogProduct = getCatalogProduct(slug);
+  const row = await getProductRow(slug, catalogProduct);
+  const product = row ?? (catalogProduct ? catalogToProductData(catalogProduct) : null);
 
   if (!product) {
     notFound();
   }
 
-  // Fetch related products from same category or fallback
-  const allProducts = await getProducts();
-  const relatedProducts = allProducts
-    .filter((p) => p.id !== product.id && p.category?.slug === product.category?.slug)
-    .slice(0, 3);
+  const title = catalogProduct?.name ?? product.title;
+  const category = product.category ?? catalogProduct?.category;
 
-  // Fallback if less than 3 in category
-  const fillProducts =
-    relatedProducts.length < 3
-      ? allProducts.filter((p) => p.id !== product.id).slice(0, 3)
-      : relatedProducts;
+  // Same category first, then anything else
+  const others = (await getProducts()).filter((p) => p.slug !== product.slug);
+  const relatedProducts = [
+    ...others.filter((p) => p.category?.slug === category?.slug),
+    ...others.filter((p) => p.category?.slug !== category?.slug),
+  ].slice(0, 3);
 
-  // Fetch initial reviews for this product from the database
-  const supabase = await createClient();
-  const { data: reviewsData } = await supabase
-    .from('reviews')
-    .select(`
-      id,
-      rating,
-      review_text,
-      created_at,
-      profile:profiles(full_name, email)
-    `)
-    .eq('product_id', product.id)
-    .eq('is_approved', true)
-    .order('created_at', { ascending: false })
-    .limit(20);
-
-  interface ReviewRow {
-    id: string;
-    rating: number;
-    review_text: string | null;
-    created_at: string;
-    profile: { full_name: string | null; email: string } | null;
-  }
-
-  const initialReviews = ((reviewsData || []) as unknown as ReviewRow[]).map((r) => ({
-    id: r.id,
-    rating: r.rating,
-    review_text: r.review_text,
-    created_at: r.created_at,
-    profile: r.profile,
-  }));
+  const initialReviews = row ? await getApprovedReviews(row.id) : [];
 
   // JSON-LD Schemas
-  const images = [product.thumbnail_url, ...(product.gallery_urls || [])].filter(
+  const imagePaths = catalogProduct
+    ? catalogProduct.shots.map((s) => `https://www.wefik.world${s.src}`)
+    : [product.thumbnail_url, ...(product.gallery_urls || [])];
+  const images = imagePaths.filter(
     (u): u is string => Boolean(u && typeof u === 'string' && u.trim() && !u.includes('placeholder'))
   );
   const hasRealReviews = initialReviews.length > 0 && product.rating_count > 0 && product.rating_avg > 0;
 
+  const hasPublishedPrice = !catalogProduct || Boolean(row) || product.is_free;
+
   const productJsonLd = {
     '@context': 'https://schema.org/',
-    '@type': 'Product',
-    name: product.title,
+    '@type': catalogProduct ? 'SoftwareApplication' : 'Product',
+    ...(catalogProduct
+      ? { applicationCategory: catalogProduct.category.name, operatingSystem: catalogProduct.platforms.join(', ') }
+      : { sku: product.id }),
+    name: title,
     ...(images.length > 0 ? { image: images } : {}),
-    description: product.tagline,
-    sku: product.id,
+    description: catalogProduct?.tagline ?? product.tagline,
     brand: {
       '@type': 'Brand',
       name: 'Wefik World',
     },
-    offers: {
-      '@type': 'Offer',
-      url: `https://www.wefik.world/products/${product.slug}`,
-      priceCurrency: 'INR',
-      price: (product.price_inr / 100).toFixed(2),
-      availability: 'https://schema.org/InStock',
-    },
+    ...(hasPublishedPrice
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: `https://www.wefik.world/products/${product.slug}`,
+            priceCurrency: 'INR',
+            price: (product.price_inr / 100).toFixed(2),
+            availability: 'https://schema.org/InStock',
+          },
+        }
+      : {}),
     ...(hasRealReviews
       ? {
           aggregateRating: {
@@ -171,7 +190,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {
         '@type': 'ListItem',
         position: 3,
-        name: product.title,
+        name: title,
         item: `https://www.wefik.world/products/${product.slug}`,
       },
     ],
@@ -195,62 +214,44 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <span className="text-[var(--border)]">/</span>
           <Link href="/marketplace" className="hover:text-[var(--text-primary)] transition-colors">Marketplace</Link>
           <span className="text-[var(--border)]">/</span>
-          {product.category?.name && (
+          {category && (
             <>
               <Link
-                href={`/marketplace?category=${product.category.slug}`}
+                href={`/marketplace?category=${category.slug}`}
                 className="hover:text-[var(--text-primary)] transition-colors hidden sm:inline"
               >
-                {product.category.name}
+                {category.name}
               </Link>
               <span className="text-[var(--border)] hidden sm:inline">/</span>
             </>
           )}
-          <span className="text-[var(--text-primary)] font-semibold truncate max-w-[200px] sm:max-w-md" title={product.title}>
-            {product.title}
+          <span className="text-[var(--text-primary)] font-semibold truncate max-w-[200px] sm:max-w-md" title={title}>
+            {title}
           </span>
         </nav>
 
-        {/* Interactive Client Product View */}
-        <ProductDetailView product={product} initialReviews={initialReviews} />
+        {/* Product story, or the purchase view for products outside the catalogue */}
+        {catalogProduct ? (
+          <ProductShowcaseView product={catalogProduct} row={row} reviews={initialReviews} />
+        ) : (
+          <ProductDetailView product={product} initialReviews={initialReviews} />
+        )}
 
         {/* Related Products Grid */}
         <div className="mt-20 pt-12 border-t border-border space-y-8">
           <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-ink tracking-tight">
-                Related Digital Products
-              </h2>
-              <p className="text-xs text-slate mt-1">
-                More tools and templates designed to complement {product.title}.
-              </p>
-            </div>
+            <h2 className="heading-2 text-[var(--text-primary)]">More from WEFIK</h2>
             <Link
               href="/marketplace"
-              className="text-xs font-bold text-deep-green hover:underline"
+              className="text-[15px] font-semibold text-[var(--brand)] hover:underline"
             >
-              Browse All Products
+              All products
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {fillProducts.map((rel) => (
-              <ProductCard
-                key={rel.id}
-                id={rel.id}
-                title={rel.title}
-                slug={rel.slug}
-                tagline={rel.tagline}
-                price_inr={rel.price_inr}
-                is_free={rel.is_free}
-                is_featured={rel.is_featured}
-                is_bundle={rel.is_bundle}
-                thumbnail_url={rel.thumbnail_url}
-                category={rel.category}
-                rating_avg={rel.rating_avg}
-                rating_count={rel.rating_count}
-                tech_stack={rel.tech_stack}
-              />
+            {relatedProducts.map((related) => (
+              <ProductCard key={related.id} {...related} />
             ))}
           </div>
         </div>

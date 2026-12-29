@@ -144,7 +144,7 @@ const organizationJsonLd = {
   ],
   sameAs: [
     'https://www.wefik.world',
-    'https://twitter.com/wefik',
+    'https://x.com/wefikindia',
     'https://github.com/WEFIK-INTERNATIONAL',
     'https://linkedin.com/company/wefik',
   ],

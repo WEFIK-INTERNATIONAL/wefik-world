@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import { createStaticClient } from '@/lib/supabase/static';
 import { type ProductData } from './fallback-products';
+import { withCatalog } from './catalog-products';
 
 export type { ProductData };
 
@@ -65,6 +66,7 @@ function normalizeProduct(raw: Record<string, unknown>): ProductData {
     rating_count: typeof raw.rating_count === 'number' ? raw.rating_count : 0,
     download_count: typeof raw.download_count === 'number' ? raw.download_count : 0,
     category: normalizedCategory,
+    versions: Array.isArray(raw.versions) ? (raw.versions as ProductData['versions']) : [],
     created_at: raw.created_at ? String(raw.created_at) : undefined,
     updated_at: raw.updated_at ? String(raw.updated_at) : undefined,
     primary_use_case: raw.primary_use_case ? String(raw.primary_use_case) : undefined,
@@ -184,6 +186,7 @@ export async function getProducts(options?: {
       throw err;
     }
   }
+  products = withCatalog(products, options);
   if (options?.categorySlug) {
     return products.filter((p) => p.category?.slug === options.categorySlug);
   }

@@ -1,5 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getProductBySlug } from '@/lib/data/products';
+import { getCatalogProduct } from '@/lib/data/wefik-catalog';
+import { catalogToProductData } from '@/lib/data/catalog-products';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -7,11 +9,14 @@ export const revalidate = 86400;
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const catalogProduct = getCatalogProduct(slug);
+  const product = catalogProduct ? catalogToProductData(catalogProduct) : await getProductBySlug(slug);
 
   const title = product?.title || 'Wefik World Digital Product';
   const tagline = product?.tagline || 'Production-ready code and commercial licensing.';
-  const price = product?.is_free
+  const price = product?.price_label
+    ? product.price_label.toUpperCase()
+    : product?.is_free
     ? 'FREE'
     : `₹${((product?.price_inr || 0) / 100).toLocaleString('en-IN')}`;
 
@@ -98,11 +103,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             width: '100%',
           }}
         >
-          <span>100% Human-Written</span>
-          <span>•</span>
-          <span>Commercial License</span>
-          <span>•</span>
-          <span>Instant Download</span>
+          <span>{[product?.category?.name, ...(product?.tech_stack ?? [])].filter(Boolean).slice(0, 4).join('  •  ')}</span>
         </div>
       </div>
     ),

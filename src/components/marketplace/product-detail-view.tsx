@@ -3,10 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { SafeImage } from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   Star,
-  Check,
   ShoppingBag,
   ShieldCheck,
   Zap,
@@ -31,47 +29,27 @@ import { recordProductView } from '@/lib/recently-viewed';
 import { ProductData } from '@/lib/data/products';
 import { UNLIMITED_LICENSE_MULTIPLIER } from '@/lib/pricing';
 import { toast } from 'sonner';
-import { createClient } from '@/lib/supabase/client';
-import { sanitizeUserFacingError } from '@/lib/sanitize';
 import { FreebieMagnetKit } from '@/components/freebies/freebie-magnet-kit';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
 import { LiveDemoViewer } from './live-demo-viewer';
-import { BeforeAfterSlider } from './before-after-slider';
+import { ProductReviews, type ProductReview } from './product-reviews';
+import { useClaimFree } from '@/hooks/use-claim-free';
 import { RecentlyViewedShelf } from './recently-viewed-shelf';
 
 interface ProductDetailViewProps {
   product: ProductData;
-  initialReviews?: {
-    id: string;
-    rating: number;
-    review_text: string | null;
-    created_at: string;
-    profile?: {
-      full_name: string | null;
-      email: string;
-    } | null;
-  }[];
+  initialReviews?: ProductReview[];
 }
 
 export function ProductDetailView({ product, initialReviews = [] }: ProductDetailViewProps) {
-  const router = useRouter();
   const { addItem } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { isInCompare, toggleCompare } = useCompare();
 
   const [selectedLicense, setSelectedLicense] = useState<CartLicenseType>('single');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [claimLoading, setClaimLoading] = useState(false);
+  const { claim: handleClaimFree, loading: claimLoading } = useClaimFree(product);
   const [isDemoOpen, setIsDemoOpen] = useState(false);
-
-  // Review Form State
-  const [reviews, setReviews] = useState(initialReviews);
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewTitle, setReviewTitle] = useState('');
-  const [reviewComment, setReviewComment] = useState('');
-  const [reviewSubmitting, setReviewSubmitting] = useState(false);
-
-  const supabase = createClient();
 
   useEffect(() => {
     recordProductView(product);
@@ -101,111 +79,10 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
     toast.success(`Added ${product.title} to cart`);
   };
 
-  const handleClaimFree = async () => {
-    setClaimLoading(true);
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
-    if (!session) {
-      toast.error('Please sign in to claim this free product', {
-        action: {
-          label: 'Sign In',
-          onClick: () => router.push(`/login?redirect=/products/${product.slug}`),
-        },
-      });
-      setClaimLoading(false);
-      return;
-    }
-
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/claim-free`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ product_id: product.id }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Claim failed');
-      }
-
-      toast.success('Product claimed successfully! You now have a free license key.');
-      router.push('/dashboard/licenses');
-    } catch (err: unknown) {
-      const msg = sanitizeUserFacingError(err, 'Unable to claim free product. Please try again.');
-      toast.error(msg);
-    } finally {
-      setClaimLoading(false);
-    }
-  };
-
-  const handleReviewSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
-    if (!session) {
-      toast.error('Please sign in to post a review', {
-        action: {
-          label: 'Sign In',
-          onClick: () => router.push(`/login?redirect=/products/${product.slug}`),
-        },
-      });
-      return;
-    }
-
-    setReviewSubmitting(true);
-    try {
-      const { error } = await supabase.from('reviews').insert({
-        product_id: product.id,
-        user_id: session.user.id,
-        rating: reviewRating,
-        review_text: `${reviewTitle.trim()}: ${reviewComment.trim()}`,
-      });
-
-      if (error) throw error;
-
-      toast.success('Thank you! Your verified review has been submitted.');
-      setReviews((prev) => [
-        {
-          id: 'temp-' + Date.now(),
-          rating: reviewRating,
-          review_text: `${reviewTitle}: ${reviewComment}`,
-          created_at: new Date().toISOString(),
-          profile: {
-            full_name: session.user.user_metadata?.full_name || 'Customer',
-            email: session.user.email || '',
-          },
-        },
-        ...prev,
-      ]);
-      setReviewTitle('');
-      setReviewComment('');
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to submit review';
-      toast.error(msg);
-    } finally {
-      setReviewSubmitting(false);
-    }
-  };
-
   const saved = isWishlisted(product.id);
   const compared = isInCompare(product.id);
 
-  // Versions history list
-  const versionsList = product.versions || [
-    {
-      version: 'v1.0.0',
-      changelog: 'Initial marketplace release. FSE block templates, clean PHP 8.2 architecture, semantic styling.',
-      is_latest: true,
-      created_at: '2026-09-20',
-    },
-  ];
+  const versionsList = product.versions ?? [];
 
   return (
     <div className="space-y-16">
@@ -264,24 +141,8 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
             </div>
           )}
 
-          {/* Compatibility & Tech Stack Badges */}
-          <div className="pt-2 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate font-semibold">Compatibility:</span>
-              <span className="text-xs bg-soft text-ink font-medium px-2.5 py-1 rounded-lg border border-border flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-lime" />
-                WordPress 6.4+ (FSE)
-              </span>
-              <span className="text-xs bg-soft text-ink font-medium px-2.5 py-1 rounded-lg border border-border flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-lime" />
-                PHP 8.1–8.3 Strict
-              </span>
-              <span className="text-xs bg-soft text-ink font-medium px-2.5 py-1 rounded-lg border border-border flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-lime" />
-                Chrome / Safari / Firefox
-              </span>
-            </div>
-
+          {/* Tech stack */}
+          <div className="pt-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-slate font-semibold">Tech Stack:</span>
               {product.tech_stack.map((tech) => (
@@ -309,7 +170,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                     </Badge>
                   )}
                   {product.is_free ? (
-                    <Badge className="bg-lime text-[var(--on-primary)] font-semibold text-xs">FREE LEAD MAGNET</Badge>
+                    <Badge className="bg-lime text-[var(--on-primary)] font-semibold text-xs">FREE</Badge>
                   ) : (
                     <Badge className="bg-[var(--primary)] text-[var(--on-primary)] font-bold text-xs">COMMERCIAL READY</Badge>
                   )}
@@ -551,36 +412,10 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
         <FreebieMagnetKit productTitle={product.title} productSlug={product.slug} />
       )}
 
-      {/* Before / After Visual Showcase for Themes */}
-      {gallery.length >= 2 && (
-        <section className="cf-card space-y-4 p-8 sm:p-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
-            <div>
-              <h2 className="text-xl font-semibold text-ink tracking-tight">
-                Visual Transformation & Layout Comparison
-              </h2>
-              <p className="text-xs text-slate mt-0.5">
-                Drag the slider handle to inspect how {product.title} transforms raw WordPress output into a high-converting agency storefront.
-              </p>
-            </div>
-            <Badge variant="outline" className="text-xs border-lime/60 text-deep-green w-fit">
-              Interactive Slider
-            </Badge>
-          </div>
-
-          <BeforeAfterSlider
-            beforeImage={gallery[0]}
-            afterImage={gallery[1]}
-            beforeLabel="Standard WP Baseline"
-            afterLabel={`${product.title} FSE`}
-          />
-        </section>
-      )}
-
       {/* Middle Grid: Detailed Description & Version Changelog Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Markdown Description (8 cols) */}
-        <div className="cf-card lg:col-span-8 p-8 sm:p-10 space-y-6">
+        <div className={`cf-card p-8 sm:p-10 space-y-6 ${versionsList.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
           <h2 className="text-xl font-semibold text-ink tracking-tight pb-3 border-b border-border">
             Product Documentation & Highlights
           </h2>
@@ -588,6 +423,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
         </div>
 
         {/* Changelog & Version Timeline (4 cols) */}
+        {versionsList.length > 0 && (
         <div className="cf-card lg:col-span-4 p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-border">
             <h3 className="text-base font-semibold text-ink flex items-center gap-2">
@@ -621,107 +457,10 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
             ))}
           </div>
         </div>
+        )}
       </div>
 
-      {/* Verified Reviews Section */}
-      <div className="cf-card p-8 sm:p-10 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold text-ink tracking-tight">
-              Customer Reviews ({reviews.length})
-            </h2>
-            <p className="text-xs text-slate mt-0.5">
-              Verified feedback from agencies and freelancers using {product.title}.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-sm font-bold text-ink">
-            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-            <span>{product.rating_avg.toFixed(1)} / 5.0 Average Rating</span>
-          </div>
-        </div>
-
-        {/* Existing Reviews List */}
-        <div className="space-y-4 divide-y divide-border">
-          {reviews.length === 0 ? (
-            <p className="text-xs text-slate py-4">No reviews yet. Be the first to review this product!</p>
-          ) : (
-            reviews.map((r) => (
-              <div key={r.id} className="pt-4 first:pt-0 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-ink">
-                      {r.profile?.full_name || 'Verified Buyer'}
-                    </span>
-                    <span className="px-1.5 py-0.5 text-[9px] bg-lime/30 text-deep-green font-bold rounded">
-                      Verified Purchase
-                    </span>
-                  </div>
-                  <div className="flex text-amber-400">
-                    {[...Array(r.rating)].map((_, i) => (
-                      <Star key={i} className="w-3 h-3 fill-current" />
-                    ))}
-                  </div>
-                </div>
-                {r.review_text && <p className="text-xs font-semibold text-ink">{r.review_text}</p>}
-                <p className="text-xs text-slate leading-relaxed">{r.review_text}</p>
-              </div>
-            ))
-          )}
-        </div>
-
-        {/* Submit Review Form */}
-        <div className="pt-6 border-t border-border space-y-4">
-          <h3 className="text-sm font-semibold text-ink">Leave a Verified Review</h3>
-          <form onSubmit={handleReviewSubmit} className="space-y-3 max-w-xl">
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-slate font-medium">Your Rating:</span>
-              <div className="flex gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    onClick={() => setReviewRating(star)}
-                    className="p-1 text-amber-400 hover:scale-110 transition-transform"
-                  >
-                    <Star
-                      className={`w-4 h-4 ${
-                        star <= reviewRating ? 'fill-amber-400' : 'text-slate-300'
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <input
-              type="text"
-              placeholder="Review title (e.g. Excellent code structure and fast loading)"
-              value={reviewTitle}
-              onChange={(e) => setReviewTitle(e.target.value)}
-              required
-              className="w-full px-3 py-2 text-xs bg-soft border border-border rounded-xl text-ink placeholder:text-slate focus:outline-none focus:ring-1 focus:ring-lime"
-            />
-
-            <textarea
-              placeholder="Write your review here..."
-              rows={3}
-              value={reviewComment}
-              onChange={(e) => setReviewComment(e.target.value)}
-              required
-              className="w-full px-3 py-2 text-xs bg-soft border border-border rounded-xl text-ink placeholder:text-slate focus:outline-none focus:ring-1 focus:ring-lime"
-            />
-
-            <Button
-              type="submit"
-              disabled={reviewSubmitting}
-              className="bg-[var(--surface-inverted)] hover:opacity-90 text-[var(--text-inverted)] text-xs h-9 px-4 rounded-xl font-semibold"
-            >
-              {reviewSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : null}
-              Submit Review
-            </Button>
-          </form>
-        </div>
-      </div>
+      <ProductReviews product={product} reviews={initialReviews} />
 
       {/* Recently Viewed Shelf */}
       <RecentlyViewedShelf currentProductId={product.id} />

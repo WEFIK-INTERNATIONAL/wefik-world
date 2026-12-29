@@ -44,7 +44,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [products, setProducts] = useState<Array<{ id: string; title: string; slug: string; tagline: string; price_inr: number; is_free: boolean }>>([]);
+  const [products, setProducts] = useState<Array<{ id: string; title: string; slug: string; tagline: string; price_inr: number; is_free: boolean; status?: string }>>([]);
   const productsLoadedRef = useRef(false);
   const { setIsOpen: setCartOpen } = useCart();
   const { navigate } = usePageTransition();
@@ -116,8 +116,20 @@ export function CommandPalette() {
       .order('is_featured', { ascending: false })
       .limit(20)
       .then(({ data }) => {
-        if (data) setProducts(data);
+        if (data) setProducts((prev) => [...prev, ...data.filter((d) => !prev.some((p) => p.slug === d.slug))]);
       });
+    import('@/lib/data/wefik-catalog').then(({ WEFIK_CATALOG, STAGE_LABEL }) => {
+      const entries = WEFIK_CATALOG.map((p) => ({
+        id: `catalog:${p.slug}`,
+        title: p.name,
+        slug: p.slug,
+        tagline: p.tagline,
+        price_inr: 0,
+        is_free: p.price === 'free',
+        status: p.stage === 'live' && p.price === 'free' ? undefined : STAGE_LABEL[p.stage],
+      }));
+      setProducts((prev) => [...entries, ...prev.filter((p) => !entries.some((e) => e.slug === p.slug))]);
+    });
   }, [open]);
 
   // Debounced product filtering
@@ -195,7 +207,7 @@ export function CommandPalette() {
                       icon={Package}
                       label={p.title}
                       hint={p.tagline}
-                      meta={p.is_free ? 'Free' : `₹${Math.round(p.price_inr / 100).toLocaleString('en-IN')}`}
+                      meta={p.status ? p.status : p.is_free ? 'Free' : `₹${Math.round(p.price_inr / 100).toLocaleString('en-IN')}`}
                       onSelect={() => handleSelect(() => navigate(`/products/${p.slug}`))}
                     />
                   ))}

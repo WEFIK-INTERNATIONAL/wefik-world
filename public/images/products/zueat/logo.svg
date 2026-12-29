@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ZuEat logo">
+  <title>ZuEat</title>
+  <defs>
+    <linearGradient id="zueat-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="77" fill="url(#zueat-bg)"/>
+  <!-- Fork, a plate with a bold "Z", and a knife -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 70V100M54 70V100M66 70V100M42 100Q42 114 54 114Q66 114 66 100M54 114V188" stroke-width="8"/>
+    <circle cx="128" cy="128" r="54" stroke-width="10"/>
+  </g>
+  <path d="M106 104H150V117L123 141H150V154H106V141L133 117H106Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M206 188V68Q222 82 222 120Q222 134 206 136" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

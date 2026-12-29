@@ -6,10 +6,10 @@ import {
   Download,
   KeyRound,
   RefreshCw,
-  Layout,
   Plug,
-  Code2,
-  Layers,
+  Store,
+  Puzzle,
+  Clapperboard,
   Check,
   X,
 } from 'lucide-react';
@@ -19,34 +19,37 @@ import { HeroLightweight } from '@/components/hero/hero-lightweight';
 import { PageContainer } from '@/components/layout/page-container';
 import { Frame } from '@/components/layout/frame';
 import { EdgeLines } from '@/components/layout/site-rails';
+import { ClientQuotes } from '@/components/home/client-quotes';
 import { getProducts } from '@/lib/data/products';
+import { catalogToProductData } from '@/lib/data/catalog-products';
+import { UPCOMING_CATALOG } from '@/lib/data/wefik-catalog';
 
 export const revalidate = 3600;
 
 const CATEGORY_LINKS = [
   {
-    name: 'WordPress Themes',
-    href: '/marketplace?category=wordpress-themes',
-    blurb: 'Block themes for full-site editing.',
-    icon: Layout,
-  },
-  {
     name: 'WordPress Plugins',
     href: '/marketplace?category=wordpress-plugins',
-    blurb: 'Single-purpose plugins that do one job well.',
+    blurb: 'Security and file management, with undo.',
     icon: Plug,
   },
   {
-    name: 'HTML & Next.js Starters',
-    href: '/marketplace?category=templates-starters',
-    blurb: 'Clean starting points for new client builds.',
-    icon: Code2,
+    name: 'Business Apps',
+    href: '/marketplace?category=business-apps',
+    blurb: 'Billing, print jobs, HR and support.',
+    icon: Store,
   },
   {
-    name: 'Bundles',
-    href: '/bundles',
-    blurb: 'Related products packaged together.',
-    icon: Layers,
+    name: 'Browser Extensions',
+    href: '/marketplace?category=browser-extensions',
+    blurb: 'Save code from any page.',
+    icon: Puzzle,
+  },
+  {
+    name: 'Desktop & Kids',
+    href: '/marketplace',
+    blurb: 'Video clips for creators, games for children.',
+    icon: Clapperboard,
   },
 ] as const;
 
@@ -157,7 +160,7 @@ function SectionHeading({ kicker, title, body }: { kicker?: string; title: React
 }
 
 export default async function HomePage() {
-  const allProducts = await getProducts({ limit: 12 });
+  const allProducts = await getProducts();
   const ordered = [...allProducts].sort((a, b) => Number(b.is_featured) - Number(a.is_featured));
   const [leadProduct, ...restProducts] = ordered;
 
@@ -174,7 +177,7 @@ export default async function HomePage() {
           <SectionHeading
             kicker="The catalog"
             title="Everything we've shipped so far"
-            body="Each product started as something we needed on a real client project."
+            body="Each one opens a page with real screenshots, what it does and a link to use it today."
           />
 
           {leadProduct ? (
@@ -228,7 +231,35 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 3. COMPARISON — typical marketplace vs Wefik World */}
+      {/* 3. IN PROGRESS — honest about what is not out yet */}
+      <section id="in-progress" className="section">
+        <PageContainer>
+          <SectionHeading
+            kicker="In the workshop"
+            title="What we're making next"
+            body="Some are close to release and some are still plans. Each page says exactly where it stands."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {UPCOMING_CATALOG.map((product) => (
+              <ProductCard key={product.slug} {...catalogToProductData(product)} />
+            ))}
+          </div>
+        </PageContainer>
+      </section>
+
+      {/* 4. CLIENT WORDS — about agency work, never shown as product reviews */}
+      <section id="clients" className="section">
+        <PageContainer>
+          <SectionHeading
+            kicker="From our agency clients"
+            title="The team behind these products"
+            body="WEFIK also builds websites and software for clients. This is what they say about working with us."
+          />
+          <ClientQuotes />
+        </PageContainer>
+      </section>
+
+      {/* 5. COMPARISON — typical marketplace vs Wefik World */}
       <section className="section">
         <PageContainer>
           <SectionHeading
@@ -274,7 +305,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 4. HOW IT WORKS */}
+      {/* 6. HOW IT WORKS */}
       <section className="section">
         <PageContainer>
           <SectionHeading kicker="How it works" title="Try first. Pay only if it earns its place." />
@@ -295,7 +326,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 5. WAYS TO PAY — plan table */}
+      {/* 7. WAYS TO PAY — plan table */}
       <section className="section">
         <PageContainer>
           <SectionHeading
@@ -355,7 +386,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 6. FAQ */}
+      {/* 8. FAQ */}
       <section className="section">
         <PageContainer size="narrow">
           <SectionHeading kicker="Questions" title="Before you download" />
@@ -407,7 +438,7 @@ export default async function HomePage() {
         />
       </section>
 
-      {/* 7. FINAL CTA — accent panel */}
+      {/* 9. FINAL CTA — accent panel */}
       <section className="relative px-2 sm:px-3 py-2 sm:py-3 mb-6">
         <EdgeLines />
         <div className="accent-panel rounded-[20px] sm:rounded-[28px] px-5 py-16 sm:px-6 sm:py-32 text-center">

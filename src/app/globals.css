@@ -44,6 +44,7 @@
   --node: #CFC6BA;
   --glow: rgba(163, 230, 53, 0.25);
   --shadow-card: 0 1px 0 rgba(25, 24, 23, 0.03);
+  --logo-tile: #FFFFFF; /* product marks are drawn for white, in both themes */
 }
 
 .dark {
@@ -623,4 +624,33 @@ details > summary::-webkit-details-marker {
 }
 .footer-wordmark-glow {
   background: radial-gradient(50% 60% at 50% 100%, var(--glow), transparent 70%);
+}
+
+/* ============================================
+   Product brand colours, sampled from each product's own site.
+   Set data-product="<slug>" on a wrapper, then use --product / --on-product.
+   Products without a brand yet fall back to the Wefik lime.
+   ============================================ */
+:root {
+  --product: var(--primary);
+  --on-product: var(--on-primary);
+}
+[data-product="kuracode-extension"] { --product: #0BE088; --on-product: #06140E; }
+[data-product="mimic-manager"] { --product: #FFB21B; --on-product: #1A1206; }
+[data-product="weclip"] { --product: #6C35F5; --on-product: #FFFFFF; }
+[data-product="site-checkup"] { --product: #2563EB; --on-product: #FFFFFF; }
+[data-product="wedesk"] { --product: #FFD42A; --on-product: #17181C; }
+[data-product="tillivo"] { --product: #702BC5; --on-product: #FFFFFF; }
+[data-product="wefik-hrms"] { --product: #F2571A; --on-product: #121110; }
+[data-product="wekids"] { --product: #38A560; --on-product: #06180D; }
+[data-product="wefu"] { --product: #0F766E; --on-product: #FFFFFF; }
+[data-product="webill"] { --product: #2563EB; --on-product: #FFFFFF; }
+[data-product="wefikhire"] { --product: #3F5C10; --on-product: #FFFFFF; }
+[data-product="weschool"] { --product: #143A30; --on-product: #FFFFFF; }
+[data-product="dev-docs"] { --product: #0B63CE; --on-product: #FFFFFF; }
+[data-product="zueat"] { --product: #EA580C; --on-product: #160800; }
+
+.product-panel {
+  background: var(--product);
+  color: var(--on-product);
 }

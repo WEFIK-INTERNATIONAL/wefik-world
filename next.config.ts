@@ -75,6 +75,12 @@ const nextConfig: NextConfig = {
         destination: "/terms",
         permanent: true,
       },
+      // The slugs used on wefik.in/products
+      {
+        source: "/products/kuracode",
+        destination: "/products/kuracode-extension",
+        permanent: false,
+      },
       {
         source: "/privacy-policy",
         destination: "/privacy",

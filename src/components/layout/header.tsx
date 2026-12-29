@@ -160,9 +160,12 @@ export function Header() {
         <span aria-hidden="true" className="rail-h pointer-events-none absolute bottom-0 inset-x-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4 lg:gap-6">
           {/* ═══ LEFT: Logo lockup ═══ */}
-          <TransitionLink href="/" className="flex items-center group shrink-0">
-            <Logo size="md" showWordmark={true} />
-          </TransitionLink>
+          {/* Equal-width sides keep the menu still when the right side changes size */}
+          <div className="flex shrink-0 lg:flex-1">
+            <TransitionLink href="/" className="flex items-center group shrink-0">
+              <Logo size="md" showWordmark={true} />
+            </TransitionLink>
+          </div>
 
           {/* ═══ CENTRE: Navigation (lg+) ═══ */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
@@ -186,7 +189,7 @@ export function Header() {
           </nav>
 
           {/* ═══ RIGHT: Search · Cart · Account ═══ */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-end gap-2 shrink-0 lg:flex-1">
             {pathname === '/marketplace' ? (
               /* On /marketplace, collapse to an icon that focuses the page search (single search scope) */
               <button

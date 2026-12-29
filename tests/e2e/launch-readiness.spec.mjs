@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/marketplace', '/login'];
+const ROUTES = [
+  '/',
+  '/marketplace',
+  '/login',
+  '/freebies',
+  '/products/kuracode-extension',
+  '/products/wekids',
+  '/products/wefik-hrms',
+  '/products/wequeue',
+];
 
 test.describe('Launch-Readiness E2E & Accessibility', () => {
   test('Security headers and /api/health are clean', async ({ request }) => {

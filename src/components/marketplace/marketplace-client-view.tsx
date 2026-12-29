@@ -13,6 +13,7 @@ const ADVANCED_FILTER_THRESHOLD = 8;
 
 interface MarketplaceClientViewProps {
   initialProducts: ProductData[];
+  upcomingProducts: ProductData[];
   isFallback?: boolean;
 }
 
@@ -27,6 +28,7 @@ function isFuzzyMatch(query: string, target: string): boolean {
 
 export function MarketplaceClientView({
   initialProducts,
+  upcomingProducts,
   isFallback = false,
 }: MarketplaceClientViewProps) {
   const router = useRouter();
@@ -168,7 +170,7 @@ export function MarketplaceClientView({
 
     if (showAdvancedFilters) {
       if (type === 'free' && !p.is_free) return false;
-      if (type === 'paid' && p.is_free) return false;
+      if (type === 'paid' && (p.is_free || p.price_label)) return false;
       if (type === 'bundle' && !p.is_bundle) return false;
 
       if (tech !== 'all') {
@@ -179,7 +181,7 @@ export function MarketplaceClientView({
       }
 
       if (priceRange === 'free' && !p.is_free) return false;
-      if (priceRange === 'under-1000' && (p.price_inr > 100000 || p.is_free)) return false;
+      if (priceRange === 'under-1000' && (p.price_inr > 100000 || p.is_free || p.price_label)) return false;
       if (priceRange === '1000-3000' && (p.price_inr < 100000 || p.price_inr > 300000)) return false;
       if (priceRange === 'above-3000' && p.price_inr <= 300000) return false;
     }
@@ -736,6 +738,9 @@ export function MarketplaceClientView({
               rating_avg={product.rating_avg}
               rating_count={product.rating_count}
               tech_stack={product.tech_stack}
+              logo_url={product.logo_url}
+              price_label={product.price_label}
+              footer_label={product.footer_label}
             />
           ))}
         </div>
@@ -764,6 +769,22 @@ export function MarketplaceClientView({
             );
           })}
         </nav>
+      )}
+
+      {activeFilters.length === 0 && currentPage === totalPages && (
+        <section aria-labelledby="upcoming-heading" className="mt-20">
+          <h2 id="upcoming-heading" className="heading-2 text-[var(--text-primary)]">
+            In progress
+          </h2>
+          <p className="mt-2 text-base text-[var(--text-secondary)]">
+            Not available yet. Each page says how far along it is.
+          </p>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {upcomingProducts.map((product) => (
+              <ProductCard key={product.id} {...product} />
+            ))}
+          </div>
+        </section>
       )}
 
       <RecentlyViewedShelf />

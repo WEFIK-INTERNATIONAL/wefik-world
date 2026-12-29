@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">WeKids</title>
+  <defs>
+    <rect id="wk-big" x="56" y="64" width="276" height="276" rx="62"/>
+    <rect id="wk-small" x="300" y="282" width="150" height="150" rx="36"/>
+    <mask id="wk-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <use href="#wk-small" transform="rotate(9 375 357)" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+      <use href="#wk-small" transform="translate(0 12) rotate(9 375 357)" fill="#000" stroke="#000" stroke-width="24" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#wk-gap)">
+    <use href="#wk-big" transform="translate(0 14) rotate(-7 194 202)" fill="#1F4FA8"/>
+    <g transform="rotate(-7 194 202)">
+      <use href="#wk-big" fill="#2E6BD4"/>
+      <path d="M108 142 L148 268 L194 178 L240 268 L280 142" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <use href="#wk-small" transform="translate(0 12) rotate(9 375 357)" fill="#C87A0A"/>
+  <g transform="rotate(9 375 357)">
+    <use href="#wk-small" fill="#F2A122"/>
+    <path d="M375.0 314.0 L386.8 342.8 L417.8 345.1 L394.0 365.2 L401.5 395.4 L375.0 379.0 L348.5 395.4 L356.0 365.2 L332.2 345.1 L363.2 342.8 Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+</svg>

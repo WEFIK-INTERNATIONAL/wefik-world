@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getProducts } from '@/lib/data/products';
+import { catalogToProductData } from '@/lib/data/catalog-products';
+import { UPCOMING_CATALOG } from '@/lib/data/wefik-catalog';
 
 export const revalidate = 3600;
 
@@ -14,7 +16,7 @@ function escapeXml(unsafe: string): string {
 
 export async function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.wefik.world';
-  const products = await getProducts();
+  const products = [...(await getProducts()), ...UPCOMING_CATALOG.map(catalogToProductData)];
 
   // Sort products by updated_at descending
   const sorted = [...products].sort((a, b) => {
@@ -30,11 +32,13 @@ export async function GET() {
 
       // B3: Real product images (CDN / absolute URL, no placeholders)
       const images: string[] = [];
-      if (p.thumbnail_url && p.thumbnail_url.startsWith('http') && !p.thumbnail_url.includes('placeholder')) {
-        images.push(p.thumbnail_url);
+      const absolute = (url: string) => (url.startsWith('/') ? `${baseUrl}${url}` : url);
+      const thumbnail = absolute(p.thumbnail_url || '');
+      if (thumbnail.startsWith('http') && !thumbnail.includes('placeholder')) {
+        images.push(thumbnail);
       }
       if (Array.isArray(p.gallery_urls)) {
-        p.gallery_urls.forEach((url) => {
+        p.gallery_urls.map(absolute).forEach((url) => {
           if (url && url.startsWith('http') && !url.includes('placeholder') && !images.includes(url)) {
             images.push(url);
           }

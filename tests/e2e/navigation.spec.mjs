@@ -5,7 +5,7 @@ const KEY_LINKS = [
   { name: 'Header Bundles', selector: 'header nav a[href="/bundles"]', expectedUrl: /\/bundles/ },
   { name: 'Header Freebies', selector: 'header nav a[href="/freebies"]', expectedUrl: /\/freebies/ },
   { name: 'Hero CTA', selector: 'main a[href="/marketplace"]', expectedUrl: /\/marketplace/ },
-  { name: 'Hero Category', selector: 'main a[href="/marketplace?category=wordpress-themes"]', expectedUrl: /\/marketplace\?category=wordpress-themes/ },
+  { name: 'Home category', selector: 'main a[href="/marketplace?category=wordpress-plugins"]', expectedUrl: /\/marketplace\?category=wordpress-plugins/ },
   { name: 'Footer License', selector: 'footer a[href="/license"]', expectedUrl: /\/license/ },
 ];
 

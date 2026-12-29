@@ -14,9 +14,9 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Marketplace',
     links: [
       { label: 'All products', href: '/marketplace' },
-      { label: 'WordPress themes', href: '/wordpress-themes' },
+      { label: 'In progress', href: '/#in-progress' },
       { label: 'WordPress plugins', href: '/wordpress-plugins' },
-      { label: 'HTML templates', href: '/html-templates' },
+      { label: 'Business apps', href: '/marketplace?category=business-apps' },
       { label: 'Bundles', href: '/bundles' },
       { label: 'Free downloads', href: '/freebies' },
     ],
@@ -55,9 +55,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ];
 
 const SOCIAL: FooterLink[] = [
-  { label: 'X / Twitter', href: 'https://twitter.com/wefik', external: true },
+  { label: 'X', href: 'https://x.com/wefikindia', external: true },
+  { label: 'Instagram', href: 'https://www.instagram.com/wefik.in/', external: true },
   { label: 'GitHub', href: 'https://github.com/WEFIK-INTERNATIONAL', external: true },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/wefik', external: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/wefik/', external: true },
 ];
 
 function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {

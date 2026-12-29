@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="WeFu logo">
+  <title>WeFu</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="1" stop-color="#0c0c0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#a3e635" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a3e635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="77" fill="url(#bg)"/>
+  <rect width="256" height="256" rx="77" fill="url(#glow)"/>
+  <!-- The WeFu chatbot mascot, as on the site's chat launcher -->
+  <g transform="translate(128 134) scale(5.4) translate(-16 -14)" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round">
+    <rect x="4" y="4" width="24" height="24" rx="8" fill="#a3e635" fill-opacity="0.2"/>
+    <path d="M16 4V1"/>
+    <circle cx="16" cy="1" r="1.5" fill="#a3e635" stroke="none"/>
+    <circle cx="11" cy="14" r="2.5" fill="#a3e635" stroke="none"/>
+    <circle cx="21" cy="14" r="2.5" fill="#a3e635" stroke="none"/>
+    <circle cx="12" cy="13" r="0.75" fill="#ffffff" stroke="none"/>
+    <circle cx="22" cy="13" r="0.75" fill="#ffffff" stroke="none"/>
+    <path d="M12 20C13 21.5 19 21.5 20 20"/>
+  </g>
+</svg>

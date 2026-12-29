@@ -32,6 +32,12 @@ export interface ProductData {
   primary_use_case?: string;
   seo_title?: string;
   seo_description?: string;
+  /** Square product mark shown on cards. */
+  logo_url?: string;
+  /** Replaces the price tag on cards, for products that publish no price or are not out yet. */
+  price_label?: string;
+  /** Replaces "Free download" / "Commercial license" on cards. */
+  footer_label?: string;
 }
 
 /**

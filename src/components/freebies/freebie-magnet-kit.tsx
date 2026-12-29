@@ -140,7 +140,7 @@ export function FreebieMagnetKit({ productTitle, productSlug }: FreebieMagnetKit
             />
           </div>
 
-          <pre className="text-xs font-mono text-slate bg-soft p-2.5 rounded-xl overflow-x-auto w-full border border-border/60">
+          <pre tabIndex={0} className="text-xs font-mono text-slate bg-soft p-2.5 rounded-xl overflow-x-auto w-full border border-border/60">
             {badgeHtml}
           </pre>
         </div>
