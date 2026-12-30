@@ -26,7 +26,6 @@ const aboutJsonLd = {
     sameAs: [
       'https://www.wefik.world',
       'https://x.com/wefikindia',
-      'https://github.com/WEFIK-INTERNATIONAL',
       'https://linkedin.com/company/wefik',
     ],
     contactPoint: {

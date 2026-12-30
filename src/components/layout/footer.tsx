@@ -59,7 +59,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 const SOCIAL: FooterLink[] = [
   { label: 'X', href: 'https://x.com/wefikindia', external: true },
   { label: 'Instagram', href: 'https://www.instagram.com/wefik.in/', external: true },
-  { label: 'GitHub', href: 'https://github.com/WEFIK-INTERNATIONAL', external: true },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/wefik/', external: true },
 ];
 

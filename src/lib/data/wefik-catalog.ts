@@ -260,7 +260,6 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     primaryLink: { label: 'Install from WordPress.org', href: 'https://wordpress.org/plugins/genioussonu-site-checkup/' },
     links: [
       { label: 'Download the ZIP', href: 'https://downloads.wordpress.org/plugin/genioussonu-site-checkup.zip' },
-      { label: 'Source on GitHub', href: 'https://github.com/GeniousSonu/Site-Checkup-Pro' },
     ],
     problem:
       'Agencies keep WordPress security steps in a spreadsheet that gets skipped on deadline week. The big security suites do the work, but can break a site with no way back.',
@@ -632,7 +631,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     logo: logo('dev-docs'),
     shots: [shot('dev-docs', 1, 'WEFIK Dev Docs home page listing its domains and coverage', 'dev.wefik.in')],
     primaryLink: { label: 'Open Dev Docs', href: 'https://dev.wefik.in/' },
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/WEFIK-INTERNATIONAL/Dev-Wefik-Docs' }],
+    links: [],
     problem: 'Documentation ages quietly. A page can look authoritative and describe a version from years ago.',
     approach:
       'Every Dev Docs page carries its sources, the date it was last checked and the version it was checked against. Gaps in coverage are shown rather than hidden.',
