@@ -60,7 +60,7 @@ export function Logo({
   return (
     <div className={`inline-flex items-center gap-2.5 group select-none ${className}`}>
       <div
-        className={`${config.box} bg-[var(--surface-inverted)] border border-[var(--border)] flex items-center justify-center shadow-xs group-hover:border-[var(--brand)] transition-colors duration-200`}
+        className={`${config.box} bg-[var(--brand-tile)] border border-[var(--border)] flex items-center justify-center shadow-xs group-hover:border-[var(--brand)] transition-colors duration-200`}
       >
         {svgMark}
       </div>

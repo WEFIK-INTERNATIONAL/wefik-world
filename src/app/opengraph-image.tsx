@@ -1,4 +1,6 @@
 import { ImageResponse } from 'next/og';
+import { BRAND_HEX } from '@/lib/brand';
+import { OgLogo } from '@/components/brand/og-logo';
 
 export const alt = 'WEFIK World: every product by WEFIK';
 export const size = { width: 1200, height: 630 };
@@ -9,7 +11,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: '#202124',
+          background: BRAND_HEX.night,
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -20,32 +22,12 @@ export default async function Image() {
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '16px',
-              background: '#4F741B',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#A3E635',
-              fontSize: '32px',
-              fontWeight: 900,
-            }}
-          >
-            W
-          </div>
-          <span style={{ color: '#FFFFFF', fontSize: '36px', fontWeight: 800 }}>
-            wefik<span style={{ color: '#4F741B' }}>.world</span>
-          </span>
-        </div>
+        <OgLogo size={64} />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <span
             style={{
-              color: '#A3E635',
+              color: BRAND_HEX.lime,
               fontSize: '20px',
               fontWeight: 700,
               textTransform: 'uppercase',

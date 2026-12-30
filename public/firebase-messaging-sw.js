@@ -23,8 +23,8 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification?.title || 'Wefik World Notification';
   const notificationOptions = {
     body: payload.notification?.body || 'New product update or order confirmation.',
-    icon: '/favicon.ico',
-    badge: '/favicon.ico',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/badge-96.png',
     data: {
       url: payload.data?.url || '/dashboard'
     }

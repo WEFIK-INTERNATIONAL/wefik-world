@@ -24,6 +24,7 @@ export async function GET() {
     { loc: `${baseUrl}/about`, priority: '0.7', changefreq: 'monthly', lastmod: staticLastmod },
     { loc: `${baseUrl}/contact`, priority: '0.7', changefreq: 'monthly', lastmod: staticLastmod },
     { loc: `${baseUrl}/faqs`, priority: '0.7', changefreq: 'weekly', lastmod: staticLastmod },
+    { loc: `${baseUrl}/brand-assets`, priority: '0.5', changefreq: 'monthly', lastmod: staticLastmod },
     // Legal & Policy Pages (sane lower priority, single /delivery, no /status)
     { loc: `${baseUrl}/terms`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
     { loc: `${baseUrl}/privacy`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },

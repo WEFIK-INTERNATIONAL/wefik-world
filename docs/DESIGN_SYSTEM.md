@@ -108,8 +108,8 @@ import { Logo } from '@/components/brand/logo';
 
 ### Rules & Placement Discipline
 - **Vector Fidelity**: SVG path `M4 6L8 18L12 9L16 18L20 6` with `strokeWidth="2.5"` and lime accent dot `circle cx="12" cy="5" r="1.5"`.
-- **Theme Awareness**: Adapts automatically with `dark:bg-[#141714]` and `text-[var(--text)]`.
-- **Favicon & OG**: Derived directly from `public/logo.svg`. The default Next.js triangle favicon is strictly banned.
+- **Theme Awareness**: The tile behind the W uses `--brand-tile`, which is dark in both themes. Never put the lime W on a light tile.
+- **Icons & downloads**: Every favicon, app icon, logo file and banner is drawn by `node scripts/generate-brand-assets.mjs`. Never edit them by hand. Social images use `<OgLogo />`. Public downloads are on `/brand-assets`.
 
 ---
 

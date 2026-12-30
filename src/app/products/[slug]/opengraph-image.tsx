@@ -1,4 +1,6 @@
 import { ImageResponse } from 'next/og';
+import { BRAND_HEX } from '@/lib/brand';
+import { OgLogo } from '@/components/brand/og-logo';
 import { getProductBySlug } from '@/lib/data/products';
 import { getCatalogProduct } from '@/lib/data/wefik-catalog';
 import { catalogToProductData } from '@/lib/data/catalog-products';
@@ -24,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     (
       <div
         style={{
-          background: '#202124',
+          background: BRAND_HEX.night,
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -36,31 +38,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              style={{
-                width: '48px',
-                height: '48px',
-                borderRadius: '12px',
-                background: '#4F741B',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#A3E635',
-                fontSize: '28px',
-                fontWeight: 900,
-              }}
-            >
-              W
-            </div>
-            <span style={{ color: '#FFFFFF', fontSize: '30px', fontWeight: 800 }}>
-              wefik<span style={{ color: '#4F741B' }}>.world</span>
-            </span>
-          </div>
+          <OgLogo size={52} />
 
           <div
             style={{
-              background: '#4F741B',
+              background: BRAND_HEX.green,
               color: '#FFFFFF',
               padding: '10px 24px',
               borderRadius: '14px',
@@ -95,7 +77,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             display: 'flex',
             alignItems: 'center',
             gap: '24px',
-            color: '#A3E635',
+            color: BRAND_HEX.lime,
             fontSize: '18px',
             fontWeight: 700,
             borderTop: '1px solid #333',

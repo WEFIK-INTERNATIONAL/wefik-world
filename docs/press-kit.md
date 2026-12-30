@@ -25,23 +25,14 @@ Use this exact description for business directories, press releases, podcast app
 
 ---
 
-## 3. Brand Identity & Color Tokens
-* **Brand Mark:** Minimalist geometric infinity-W monogram.
-* **Primary Deep Green:** `#0F3A22` (rgb: 15, 58, 34)
-* **Accent Lime:** `#84CC16` (rgb: 132, 204, 22)
-* **Background Soft:** `#F7F9F6`
-* **Text Ink:** `#0A0D0B`
-* **Typography:** `Inter` / `Outfit` (sans-serif) + `JetBrains Mono` for technical code.
+## 3. Logos, colours and type
+All of it, with downloads and usage rules, is on [wefik.world/brand-assets](https://www.wefik.world/brand-assets).
+* Full kit: `https://www.wefik.world/brand/wefik-world-brand-kit.zip`
+* Freebie partner badge: `https://www.wefik.world/badges/free-from-wefik.svg`
+* The files are drawn by `scripts/generate-brand-assets.mjs`; the page's data is `src/lib/brand.ts`.
 
 ---
 
-## 4. Logo Assets
-* Scalable SVG Vector Mark: `/logo.svg`
-* Freebie Partner Badge: `https://wefik.world/badges/free-from-wefik.svg`
-* OpenGraph Social Preview: `https://wefik.world/opengraph-image` (1200x630)
-
----
-
-## 5. Executive Team
+## 4. Executive Team
 * **Sahin Ahmed** — Founder & Head of Engineering
 * **Rohan Sen** — Lead WordPress Architect

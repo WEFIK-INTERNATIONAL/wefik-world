@@ -56,3 +56,10 @@ supabase/.temp/
 
 # Paid template downloads: upload to private storage, never commit
 /dist-templates
+
+# Android signing and build output
+/android/*.keystore
+/android/*.jks
+/android/keystore.properties
+/android/app/build
+/android/.gradle

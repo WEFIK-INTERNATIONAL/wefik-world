@@ -11,6 +11,7 @@ const ROUTES = [
   '/products/wefik-hrms',
   '/products/wequeue',
   '/bundles',
+  '/brand-assets',
   '/html-templates',
   '/products/forge-gym-template',
   '/products/local-business-bundle',

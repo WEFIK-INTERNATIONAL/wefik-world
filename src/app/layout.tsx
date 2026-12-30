@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PostHogProvider } from "@/components/providers/posthog-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { BRAND_HEX } from "@/lib/brand";
 import { CartProvider } from "@/lib/cart-context";
 import { WishlistProvider } from "@/lib/wishlist-context";
 import { CompareProvider } from "@/lib/compare-context";
@@ -58,11 +59,17 @@ const monoFont = JetBrains_Mono({
   preload: false,
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: BRAND_HEX.cream },
+    { media: "(prefers-color-scheme: dark)", color: BRAND_HEX.night },
+  ],
+};
+
 export const metadata: Metadata = {
-  icons: {
-    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
-    apple: "/logo.svg",
-  },
+  // Icons and the manifest come from favicon.ico, icon.svg, apple-icon.png and manifest.ts in this folder
+  applicationName: "WEFIK World",
+  appleWebApp: { title: "WEFIK World", statusBarStyle: "default" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.wefik.world"),
   // No canonical here: every page would inherit the home page's and drop out of search.
   title: {
@@ -112,7 +119,7 @@ const organizationJsonLd = {
   '@id': 'https://www.wefik.in/#organization',
   name: 'WEFIK',
   url: 'https://www.wefik.in/',
-  logo: 'https://www.wefik.world/icon.svg',
+  logo: 'https://www.wefik.world/icons/icon-512.png',
   description:
     'WEFIK is a digital agency and product studio in Kolkata, India. It builds websites and software for clients and publishes its own products on WEFIK World.',
   telephone: '+91 96096 53522',
@@ -178,7 +185,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="light dark" />
-        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
         {/* Anti-flash theme & preloader skip flag before paint */}
         <Script
           id="theme-and-preloader-init"
