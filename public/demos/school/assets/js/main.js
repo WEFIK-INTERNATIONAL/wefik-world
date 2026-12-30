@@ -122,7 +122,7 @@
           if (!response.ok) throw new Error('Request failed');
           form.reset();
           say('Thank you. We will reply soon.');
-        } catch (error) {
+        } catch {
           say('That did not send. Please call us instead.', true);
         } finally {
           button.disabled = false;
