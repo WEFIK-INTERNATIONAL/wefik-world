@@ -60,7 +60,10 @@ test('a saved cart, wishlist and viewing history survive a reload without breaki
     localStorage.setItem('wefik_compare_items_v1', JSON.stringify([product]));
   });
   await page.goto('/marketplace');
-  await page.getByRole('button', { name: 'Shopping cart' }).click();
+  // The count appears once the page is interactive and the saved cart has been read
+  const cartButton = page.getByRole('button', { name: 'Shopping cart' });
+  await expect(cartButton).toHaveText('1');
+  await cartButton.click();
   await expect(page.getByRole('dialog').getByText('Saved item')).toBeVisible();
   expect(errors).toEqual([]);
 });
