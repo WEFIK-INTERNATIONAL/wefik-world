@@ -99,16 +99,16 @@ import { Logo } from '@/components/brand/logo';
 ```
 
 ### Logo Sizes & Touch Geometry
-| Size Preset | Icon Box | SVG Mark | Wordmark Text Size | Clearspace Zone |
-| :--- | :--- | :--- | :--- | :--- |
-| `sm` | `w-7 h-7` (28px) | 20 × 20 px | `text-base` | Minimum 12px padding around mark |
-| `md` (Default)| `w-9 h-9` (36px) | 22 × 22 px | `text-xl` | Minimum 16px padding around mark |
-| `lg` | `w-11 h-11` (44px) | 28 × 28 px | `text-2xl` | Minimum 20px padding around mark |
-| `xl` | `w-14 h-14` (56px) | 36 × 36 px | `text-3xl` | Minimum 24px padding around mark |
+| Size Preset | Mark width | Wordmark Text Size |
+| :--- | :--- | :--- |
+| `sm` | 28px | `text-base` |
+| `md` (Default) | 36px | `text-xl` |
+| `lg` | 44px | `text-2xl` |
+| `xl` | 58px | `text-3xl` |
 
 ### Rules & Placement Discipline
-- **Vector Fidelity**: SVG path `M4 6L8 18L12 9L16 18L20 6` with `strokeWidth="2.5"` and lime accent dot `circle cx="12" cy="5" r="1.5"`.
-- **Theme Awareness**: The tile behind the W uses `--brand-tile`, which is dark in both themes. Never put the lime W on a light tile.
+- **Vector Fidelity**: The mark is the W with the corner arrow, stored once in `src/lib/brand-mark.json` (redrawn from `LOGO.svg`). The older W with a dot is retired.
+- **Theme Awareness**: The mark has no tile. Its colours are `--mark-body` and `--mark-arrow`, brighter in dark mode.
 - **Icons & downloads**: Every favicon, app icon, logo file and banner is drawn by `node scripts/generate-brand-assets.mjs`. Never edit them by hand. Social images use `<OgLogo />`. Public downloads are on `/brand-assets`.
 
 ---

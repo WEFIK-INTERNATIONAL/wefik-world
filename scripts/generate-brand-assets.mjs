@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Draws every WEFIK World icon, logo and banner from one definition of the mark.
+ * Draws every WEFIK World icon, logo and banner from the mark in src/lib/brand-mark.json.
  *
  *   node scripts/generate-brand-assets.mjs
  *
@@ -20,25 +20,32 @@ const LIME = '#A3E635';
 const GREEN = '#3F6212';
 const INK = '#191817';
 const NIGHT = '#151413';
-const TILE = '#161514';
 const CREAM = '#FBF8F3';
+const COLOURS = {
+  original: { body: '#2C6029', arrow: '#88D006' },
+  onDark: { body: '#4FA548', arrow: LIME }, // the original green is too dark to see on black
+  night: { body: '#0E1208', arrow: '#0E1208' },
+  black: { body: INK, arrow: INK },
+  white: { body: '#FFFFFF', arrow: '#FFFFFF' },
+};
+const MARK = JSON.parse(fs.readFileSync('src/lib/brand-mark.json', 'utf8'));
 const TEXT = JSON.parse(fs.readFileSync('scripts/brand-outlines.json', 'utf8'));
 
 const svg = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>\n`;
 const n = (v) => Number(v.toFixed(3));
 
-/** The W and its dot, `width` wide, centred on cx, cy. In its own 24-unit grid it spans 18.5 × 15.75 around (12, 11.375). */
-function mark(cx, cy, width, color, stroke = 2.5) {
-  const s = width / (16 + stroke);
-  return `<g transform="translate(${n(cx - 12 * s)} ${n(cy - 11.375 * s)}) scale(${n(s)})"><path d="M4 6L8 18L12 9L16 18L20 6" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="5" r="${stroke * 0.6}" fill="${color}"/></g>`;
+/** The W with the corner arrow, `width` wide, centred on cx, cy. 'simple' has no gaps between the blocks. */
+function mark(cx, cy, width, { body, arrow }, shape = 'full') {
+  const k = width / MARK.width;
+  const x = cx - (MARK.x + MARK.width / 2) * k;
+  const y = cy - (MARK.y + MARK.height / 2) * k;
+  return `<g transform="translate(${n(x)} ${n(y)}) scale(${n(k)})"><path fill="${body}" d="${MARK[shape].body}"/><path fill="${arrow}" d="${MARK[shape].arrow}"/></g>`;
 }
+const markHeight = (width) => (width * MARK.height) / MARK.width;
 const text = (t, x, y, size, color) =>
   `<path transform="translate(${n(x)} ${n(y)}) scale(${n(size / 1000)})" fill="${color}" d="${t.d}"/>`;
 const textWidth = (t, size) => (t.width * size) / 1000;
-const tile = (x, y, size, { fill = TILE, border = '', radius = 0.24 } = {}) =>
-  `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${n(size * radius)}" fill="${fill}"${border ? ` stroke="${border}" stroke-width="${n(size / 40)}"` : ''}/>`;
-
 /** wefik.world, starting at x on the baseline y. */
 function wordmark(x, y, size, main, accent) {
   return text(TEXT.wefik, x, y, size, main) + text(TEXT.world, x + textWidth(TEXT.wefik, size) - size * 0.025, y, size, accent);
@@ -46,17 +53,17 @@ function wordmark(x, y, size, main, accent) {
 const wordmarkWidth = (size) => textWidth(TEXT.wefik, size) - size * 0.025 + textWidth(TEXT.world, size);
 
 const TONES = {
-  dark: { main: INK, accent: GREEN, tile: { fill: TILE } }, // dark artwork, for light backgrounds
-  light: { main: CREAM, accent: LIME, tile: { fill: '#211F1D', border: '#423D38' } }, // for dark backgrounds
-  onLime: { main: '#0E1208', accent: '#0E1208', tile: { fill: '#0E1208' } },
+  dark: { main: INK, accent: GREEN, mark: COLOURS.original }, // dark artwork, for light backgrounds
+  light: { main: CREAM, accent: LIME, mark: COLOURS.onDark }, // for dark backgrounds
+  onLime: { main: '#0E1208', accent: '#0E1208', mark: COLOURS.night },
 };
 
-/** Tile and wordmark side by side, `h` tall, top-left at x, y. */
+/** Mark and name side by side, `h` tall, top-left at x, y. */
 function lockup(x, y, h, tone) {
-  const size = h * 0.72;
-  return tile(x, y, h, tone.tile) + mark(x + h / 2, y + h / 2, h * 0.52, LIME) + wordmark(x + h * 1.26, y + h * 0.735, size, tone.main, tone.accent);
+  const width = h * 1.3;
+  return mark(x + width / 2, y + h / 2, width, tone.mark) + wordmark(x + width + h * 0.32, y + h * 0.75, h * 0.74, tone.main, tone.accent);
 }
-const lockupWidth = (h) => h * 1.26 + wordmarkWidth(h * 0.72);
+const lockupWidth = (h) => h * 1.62 + wordmarkWidth(h * 0.74);
 
 const png = (source, width) => sharp(Buffer.from(source), { density: 300 }).resize({ width }).png({ compressionLevel: 9 }).toBuffer();
 const write = (file, data) => {
@@ -84,16 +91,18 @@ function ico(images) {
 }
 
 /* ── Icons ─────────────────────────────────────────────────────────── */
-const icon = svg(512, 512, tile(0, 0, 512) + mark(256, 256, 330, LIME, 2.7));
-const tiny = svg(512, 512, tile(0, 0, 512, { radius: 0.2 }) + mark(256, 256, 400, LIME, 3)); // 16 to 32px: bigger, heavier W
-const fullBleed = (width) => svg(512, 512, `<rect width="512" height="512" fill="${TILE}"/>` + mark(256, 256, width, LIME, 2.7));
-const maskable = fullBleed(250); // stays inside the circle Android may crop to
-const monochrome = svg(512, 512, mark(256, 256, 250, '#FFFFFF', 2.7));
-const badge = svg(96, 96, mark(48, 48, 84, '#FFFFFF', 3));
+const tile = `<rect x="4" y="4" width="504" height="504" rx="118" fill="${CREAM}" stroke="#E4DDD3" stroke-width="8"/>`;
+const icon = svg(512, 512, tile + mark(260, 252, 372, COLOURS.original));
+// 16 to 32px: no gaps, no border, bigger mark
+const tiny = svg(512, 512, `<rect width="512" height="512" rx="96" fill="${CREAM}"/>` + mark(256, 254, 450, COLOURS.original, 'simple'));
+const fullBleed = (width) => svg(512, 512, `<rect width="512" height="512" fill="${CREAM}"/>` + mark(256, 252, width, COLOURS.original));
+const maskable = fullBleed(290); // stays inside the circle Android may crop to
+const monochrome = svg(512, 512, mark(256, 256, 290, COLOURS.white));
+const badge = svg(96, 96, mark(48, 48, 90, COLOURS.white, 'simple'));
 
-write('src/app/icon.svg', icon);
+write('src/app/icon.svg', tiny); // browsers draw this one in tabs, at 16 to 32px
 write('public/logo.svg', icon);
-write('src/app/apple-icon.png', await png(fullBleed(310), 180));
+write('src/app/apple-icon.png', await png(fullBleed(370), 180));
 const favicon = ico(
   await Promise.all([16, 32, 48, 256].map(async (size) => ({ size, data: await png(size < 48 ? tiny : icon, size) })))
 );
@@ -105,14 +114,14 @@ for (const size of [192, 512]) {
   write(`public/icons/monochrome-${size}.png`, await png(monochrome, size));
 }
 write('public/icons/badge-96.png', await png(badge, 96));
-write('public/icons/play-store-512.png', await png(fullBleed(310), 512)); // Google Play rounds the corners itself
+write('public/icons/play-store-512.png', await png(fullBleed(370), 512)); // Google Play rounds the corners itself
 
 for (const [name, glyph] of Object.entries({ marketplace: 'store', templates: 'layout-template', freebies: 'gift', library: 'library' })) {
   const { __iconData } = await import(path.resolve(`node_modules/lucide-react/dist/esm/icons/${glyph}.mjs`));
   const shapes = __iconData.node
     .map(([tag, { key: _key, ...attrs }]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`)
     .join('');
-  const art = `<circle cx="48" cy="48" r="48" fill="${TILE}"/><g transform="translate(24 24) scale(2)" fill="none" stroke="${LIME}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${shapes}</g>`;
+  const art = `<circle cx="48" cy="48" r="48" fill="${CREAM}"/><g transform="translate(24 24) scale(2)" fill="none" stroke="${COLOURS.original.body}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${shapes}</g>`;
   write(`public/icons/shortcut-${name}.png`, await png(svg(96, 96, art), 96));
 }
 
@@ -126,18 +135,18 @@ const save = async (name, source, width) => {
 
 for (const tone of ['dark', 'light']) {
   const t = TONES[tone];
-  const pad = 4; // room for the tile's border
-  await save(`wefik-world-logo-horizontal-${tone}`, svg(Math.ceil(lockupWidth(160)) + pad * 2, 160 + pad * 2, lockup(pad, pad, 160, t)), 2048);
+  const pad = 4;
+  await save(`wefik-world-logo-horizontal-${tone}`, svg(Math.ceil(lockupWidth(160)) + pad * 2, 168, lockup(pad, pad, 160, t)), 2048);
 
   const w = Math.ceil(wordmarkWidth(120)) + pad * 2;
-  const stacked = tile(w / 2 - 110, pad, 220, t.tile) + mark(w / 2, 114, 220 * 0.52, LIME) + wordmark(pad, 350, 120, t.main, t.accent);
+  const stacked = mark(w / 2, pad + markHeight(290) / 2, 290, t.mark) + wordmark(pad, 350, 120, t.main, t.accent);
   await save(`wefik-world-logo-stacked-${tone}`, svg(w, 362, stacked), 1024);
 
   const word = svg(Math.ceil(wordmarkWidth(200)) + 8, 168, wordmark(4, 156, 200, t.main, t.accent));
   await save(`wefik-world-wordmark-${tone}`, word, 2048);
 }
-for (const [name, color] of Object.entries({ lime: LIME, black: INK, white: '#FFFFFF' })) {
-  await save(`wefik-world-mark-${name}`, svg(512, 440, mark(256, 220, 500, color)), 1024);
+for (const [name, colours] of Object.entries({ dark: COLOURS.original, light: COLOURS.onDark, black: COLOURS.black, white: COLOURS.white })) {
+  await save(`wefik-world-mark-${name}`, svg(MARK.width, MARK.height, mark(MARK.width / 2, MARK.height / 2, MARK.width, colours)), 1024);
 }
 await save('wefik-world-app-icon', icon, 1024);
 write(`${brand}/wefik-world-favicon.ico`, favicon);
@@ -167,7 +176,7 @@ for (const look of ['dark', 'light', 'lime']) {
 write(`${brand}/wefik-world-header-1500x500.png`, await png(banner(1500, 500, 130, TEXT.tagline, LOOKS.dark), 1500));
 write(`${brand}/wefik-world-play-feature-1024x500.png`, await png(banner(1024, 500, 120, TEXT.tagline, LOOKS.lime), 1024));
 write(`${brand}/wefik-world-profile-1080x1080.png`,
-  await png(svg(1080, 1080, `<rect width="1080" height="1080" fill="${NIGHT}"/>${dots(1080, 1080, CREAM, 0.16)}${mark(540, 540, 500, LIME)}`), 1080));
+  await png(svg(1080, 1080, `<rect width="1080" height="1080" fill="${NIGHT}"/>${dots(1080, 1080, CREAM, 0.16)}${mark(540, 540, 620, COLOURS.onDark)}`), 1080));
 
 /* ── Downloads ─────────────────────────────────────────────────────── */
 write(`${brand}/README.txt`, `WEFIK WORLD BRAND KIT

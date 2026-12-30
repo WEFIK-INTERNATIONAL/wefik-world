@@ -4,12 +4,12 @@ import React, { Suspense, useState, useEffect, useRef, useCallback, useMemo } fr
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/marketplace/product-card';
-import { Search, PackageX, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronDown, PackageX, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RecentlyViewedShelf } from '@/components/marketplace/recently-viewed-shelf';
 import type { ProductData } from '@/lib/data/products';
 
-const ADVANCED_FILTER_THRESHOLD = 8;
+const PRICE_LABELS: Record<string, string> = { free: 'Free', paid: 'Paid' };
 
 interface MarketplaceViewProps {
   initialProducts: ProductData[];
@@ -34,6 +34,27 @@ function SearchParamsSync({ onChange }: { onChange: (params: URLSearchParams) =>
   return null;
 }
 
+function FilterSelect({ label, value, onChange, children }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full h-11 appearance-none pl-4 pr-10 bg-[var(--surface)] border border-[var(--rail-strong)] rounded-full text-sm font-medium text-[var(--text-primary)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--brand)]"
+      >
+        {children}
+      </select>
+      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-secondary)] pointer-events-none" aria-hidden="true" />
+    </div>
+  );
+}
+
 export function MarketplaceClientView({ initialProducts, upcomingProducts }: MarketplaceViewProps) {
   const router = useRouter();
   // null until the address has been read: crawlers and first paint get the full, unfiltered list
@@ -42,12 +63,12 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
 
   const q = isFallback ? '' : searchParams?.get('q')?.trim() || '';
   const category = isFallback ? 'all' : searchParams?.get('category') || 'all';
-  const type = isFallback ? 'all' : searchParams?.get('type') || 'all';
   const sort = isFallback ? 'featured' : searchParams?.get('sort') || 'featured';
-  const tech = isFallback ? 'all' : searchParams?.get('tech') || 'all';
-  const priceRange = isFallback ? 'all' : searchParams?.get('price') || 'all';
+  // Older links used ?type=free
+  const priceParam = searchParams?.get('price') || searchParams?.get('type') || '';
+  const price = priceParam in PRICE_LABELS ? priceParam : 'all';
   const currentPage = isFallback ? 1 : Math.max(1, parseInt(searchParams?.get('page') || '1', 10));
-  const itemsPerPage = 12;
+  const itemsPerPage = 24;
 
   const [searchInput, setSearchInput] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
@@ -55,12 +76,7 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
     setPrevQ(q);
     setSearchInput(q);
   }
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const filterButtonRef = useRef<HTMLButtonElement>(null);
-
-  const showAdvancedFilters = initialProducts.length > ADVANCED_FILTER_THRESHOLD;
 
   const updateUrlParams = useCallback(
     (updates: Record<string, string | null>) => {
@@ -72,6 +88,7 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
           params.set(key, value);
         }
       });
+      if ('price' in updates) params.delete('type');
       // Reset to page 1 when filters/search change unless page itself is being updated
       if (!('page' in updates)) {
         params.delete('page');
@@ -94,67 +111,18 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
     return () => clearTimeout(timer);
   }, [searchInput, q, isFallback, updateUrlParams]);
 
-  // Drawer focus trap & Escape to close
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const prevFocused = document.activeElement as HTMLElement | null;
-    const drawerEl = drawerRef.current;
-
-    const focusables = drawerEl?.querySelectorAll<HTMLElement>(
-      'button, [href], input, select, [tabindex]:not([tabindex="-1"])'
-    );
-    focusables?.[0]?.focus();
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setDrawerOpen(false);
-        return;
-      }
-      if (e.key === 'Tab' && focusables && focusables.length > 0) {
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      prevFocused?.focus?.();
-    };
-  }, [drawerOpen]);
-
-  // Build real categories & platforms from products in data only
-  const realCategories = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const p of initialProducts) {
-      if (p.category?.slug && p.category?.name) {
-        map.set(p.category.slug, p.category.name);
-      }
+  // Categories that hold products, biggest first
+  const categories = useMemo(() => {
+    const map = new Map<string, { slug: string; label: string; count: number }>();
+    for (const { category: c } of initialProducts) {
+      if (!c?.slug || !c.name) continue;
+      const entry = map.get(c.slug) ?? { slug: c.slug, label: c.name, count: 0 };
+      entry.count += 1;
+      map.set(c.slug, entry);
     }
-    return Array.from(map.entries()).map(([slug, label]) => ({ slug, label }));
+    return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   }, [initialProducts]);
-
-  const realPlatforms = useMemo(() => {
-    const set = new Set<string>();
-    for (const p of initialProducts) {
-      if (Array.isArray(p.tech_stack)) {
-        for (const t of p.tech_stack) {
-          if (typeof t === 'string' && t.trim()) {
-            set.add(t.trim());
-          }
-        }
-      }
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [initialProducts]);
+  const hasRatings = initialProducts.some((p) => p.rating_count > 0);
 
   // Strict filtering
   const qLower = q.toLowerCase();
@@ -174,23 +142,8 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
       return false;
     }
 
-    if (showAdvancedFilters) {
-      if (type === 'free' && !p.is_free) return false;
-      if (type === 'paid' && (p.is_free || p.price_label)) return false;
-      if (type === 'bundle' && !p.is_bundle) return false;
-
-      if (tech !== 'all') {
-        const hasTech =
-          Array.isArray(p.tech_stack) &&
-          p.tech_stack.some((t) => t.toLowerCase() === tech.toLowerCase());
-        if (!hasTech) return false;
-      }
-
-      if (priceRange === 'free' && !p.is_free) return false;
-      if (priceRange === 'under-1000' && (p.price_inr > 100000 || p.is_free || p.price_label)) return false;
-      if (priceRange === '1000-3000' && (p.price_inr < 100000 || p.price_inr > 300000)) return false;
-      if (priceRange === 'above-3000' && p.price_inr <= 300000) return false;
-    }
+    if (price === 'free' && !p.is_free) return false;
+    if (price === 'paid' && (p.is_free || p.price_label)) return false;
 
     return true;
   });
@@ -232,20 +185,11 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
 
   // Active filters list for chips & count badge
   const activeFilters: { key: string; label: string }[] = [];
-  if (q) activeFilters.push({ key: 'q', label: `Search: "${q}"` });
+  if (q) activeFilters.push({ key: 'q', label: `“${q}”` });
   if (category !== 'all') {
-    const catName = realCategories.find((c) => c.slug === category)?.label || category;
-    activeFilters.push({ key: 'category', label: `Category: ${catName}` });
+    activeFilters.push({ key: 'category', label: categories.find((c) => c.slug === category)?.label || category });
   }
-  if (showAdvancedFilters && type !== 'all') {
-    activeFilters.push({ key: 'type', label: `Type: ${type}` });
-  }
-  if (showAdvancedFilters && tech !== 'all') {
-    activeFilters.push({ key: 'tech', label: `Platform: ${tech}` });
-  }
-  if (showAdvancedFilters && priceRange !== 'all') {
-    activeFilters.push({ key: 'price', label: `Price: ${priceRange}` });
-  }
+  if (price !== 'all') activeFilters.push({ key: 'price', label: PRICE_LABELS[price] });
 
   const clearAllFilters = () => {
     setSearchInput('');
@@ -284,16 +228,15 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
         </p>
       </header>
 
-      {/* Search & Filter Controls */}
-      <section aria-label="Search and filters" className="cf-card !bg-[var(--surface)] p-4 sm:p-5 mb-8 space-y-4">
-        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          {/* Single Source of Truth Search Input */}
+      <section aria-label="Search and filters" className="mb-8">
+        <div className="flex flex-col md:flex-row gap-3 md:items-center">
           <form
+            role="search"
             onSubmit={(e) => {
               e.preventDefault();
               updateUrlParams({ q: searchInput.trim() || null });
             }}
-            className="relative w-full md:max-w-md"
+            className="relative flex-1"
           >
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-secondary)] pointer-events-none" aria-hidden="true" />
             <input
@@ -316,7 +259,7 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
               }}
               placeholder="Search products"
               aria-label="Search products"
-              className="w-full pl-10 pr-9 py-2.5 bg-[var(--bg)] border border-[var(--rail-strong)] rounded-full text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]"
+              className="w-full h-11 pl-10 pr-10 bg-[var(--surface)] border border-[var(--rail-strong)] rounded-full text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]"
             />
             {searchInput && (
               <button
@@ -334,328 +277,49 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
             )}
           </form>
 
-          {/* Right Controls: Mobile Filters Button + Desktop Dropdowns */}
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Mobile Filters Drawer Trigger */}
-            <button
-              ref={filterButtonRef}
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label={`Open filters${activeFilters.length > 0 ? ` (${activeFilters.length} active)` : ''}`}
-              className="md:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-[var(--bg)] border border-[var(--rail-strong)] rounded-full text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-              <span>Filters</span>
-              {activeFilters.length > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--brand)] text-[var(--text-on-brand)] text-xs font-bold inline-flex items-center justify-center">
-                  {activeFilters.length}
-                </span>
-              )}
-            </button>
-
-            {/* Desktop Advanced Filters (> 8 products) */}
-            {showAdvancedFilters && (
-              <>
-                <div className="hidden md:flex items-center gap-2">
-                  <label htmlFor="filter-price" className="text-sm font-medium text-[var(--text-secondary)]">
-                    Price
-                  </label>
-                  <select
-                    id="filter-price"
-                    value={priceRange}
-                    onChange={(e) => updateUrlParams({ price: e.target.value })}
-                    className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
-                  >
-                    <option value="all">All prices</option>
-                    <option value="free">Free</option>
-                    <option value="under-1000">Under ₹1,000</option>
-                    <option value="1000-3000">₹1,000 – ₹3,000</option>
-                    <option value="above-3000">Above ₹3,000</option>
-                  </select>
-                </div>
-
-                <div className="hidden md:flex items-center gap-2">
-                  <label htmlFor="filter-type" className="text-sm font-medium text-[var(--text-secondary)]">
-                    Type
-                  </label>
-                  <select
-                    id="filter-type"
-                    value={type}
-                    onChange={(e) => updateUrlParams({ type: e.target.value })}
-                    className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
-                  >
-                    <option value="all">All types</option>
-                    <option value="paid">Paid</option>
-                    <option value="free">Free</option>
-                    <option value="bundle">Bundle</option>
-                  </select>
-                </div>
-              </>
-            )}
-
-            {/* Sort Control (Always visible) */}
-            <div className="flex items-center gap-2">
-              <label htmlFor="filter-sort" className="text-sm font-medium text-[var(--text-secondary)]">
-                Sort
-              </label>
-              <select
-                id="filter-sort"
-                value={sort}
-                onChange={(e) => updateUrlParams({ sort: e.target.value })}
-                className="bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2 text-[var(--text-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--brand)] cursor-pointer"
-              >
-                <option value="featured">Sort: Featured</option>
-                <option value="price-low">Sort: Price low to high</option>
-                <option value="price-high">Sort: Price high to low</option>
-                <option value="rating">Sort: Highest rated</option>
-              </select>
-            </div>
+          <div className="grid grid-cols-2 gap-3 md:flex">
+            <FilterSelect label="Price" value={price} onChange={(value) => updateUrlParams({ price: value })}>
+              <option value="all">Any price</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+            </FilterSelect>
+            <FilterSelect label="Sort by" value={sort} onChange={(value) => updateUrlParams({ sort: value })}>
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              {hasRatings && <option value="rating">Highest rated</option>}
+            </FilterSelect>
           </div>
         </div>
 
-        {/* Category Chips (Only shown if > 1 real category exists) */}
-        {realCategories.length > 1 && (
-          <div className="hidden md:block pt-2 border-t border-[var(--border)] space-y-2">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Category
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => updateUrlParams({ category: null })}
-                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                  category === 'all'
-                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
-                }`}
-              >
-                All categories
-              </button>
-              {realCategories.map((cat) => {
-                const isActive = category === cat.slug;
-                return (
-                  <button
-                    key={cat.slug}
-                    type="button"
-                    onClick={() => updateUrlParams({ category: isActive ? null : cat.slug })}
-                    className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Platform / Technology Chips (Only when > 8 products and platforms exist) */}
-        {showAdvancedFilters && realPlatforms.length > 0 && (
-          <div className="hidden md:block pt-2 border-t border-[var(--border)] space-y-2">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Platform
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => updateUrlParams({ tech: null })}
-                className={`px-3 py-1 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                  tech === 'all'
-                    ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                    : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
-                }`}
-              >
-                All platforms
-              </button>
-              {realPlatforms.map((platform) => {
-                const isActive = tech.toLowerCase() === platform.toLowerCase();
-                return (
-                  <button
-                    key={platform}
-                    type="button"
-                    onClick={() => updateUrlParams({ tech: isActive ? null : platform })}
-                    className={`px-3 py-1 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[var(--brand)] text-[var(--text-on-brand)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--rail-strong)]'
-                    }`}
-                  >
-                    {platform}
-                  </button>
-                );
-              })}
-            </div>
+        {categories.length > 1 && (
+          <div
+            role="group"
+            aria-label="Category"
+            className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-6 overflow-x-auto border-b border-[var(--border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {[{ slug: 'all', label: 'All', count }, ...categories].map((cat) => {
+              const isActive = category === cat.slug;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => updateUrlParams({ category: cat.slug })}
+                  className={`shrink-0 -mb-px h-11 inline-flex items-center gap-1.5 border-b-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand)] ${
+                    isActive
+                      ? 'border-[var(--brand)] text-[var(--text-primary)]'
+                      : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {cat.label}
+                  <span className="text-xs font-normal tabular-nums text-[var(--text-secondary)]">{cat.count}</span>
+                </button>
+              );
+            })}
           </div>
         )}
       </section>
-
-      {/* Mobile Filter Drawer */}
-      {drawerOpen && (
-        <div
-          className="fixed inset-0 z-50 md:hidden bg-black/50 backdrop-blur-xs flex items-end"
-          onClick={() => setDrawerOpen(false)}
-        >
-          <div
-            ref={drawerRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Filter products"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-h-[85vh] overflow-y-auto bg-[var(--surface)] border-t border-[var(--border)] rounded-t-2xl p-5 space-y-5 shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 className="text-base font-bold text-[var(--text-primary)]">Filters</h2>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="Close filters"
-                className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {realCategories.length > 1 && (
-              <div className="space-y-2">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Category
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => updateUrlParams({ category: null })}
-                    className={`px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer ${
-                      category === 'all'
-                        ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                        : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
-                    }`}
-                  >
-                    All categories
-                  </button>
-                  {realCategories.map((cat) => {
-                    const isActive = category === cat.slug;
-                    return (
-                      <button
-                        key={cat.slug}
-                        type="button"
-                        onClick={() => updateUrlParams({ category: isActive ? null : cat.slug })}
-                        className={`px-3 py-1.5 rounded-full text-sm font-medium cursor-pointer ${
-                          isActive
-                            ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
-                        }`}
-                      >
-                        {cat.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {showAdvancedFilters && (
-              <>
-                <div className="space-y-1.5">
-                  <label htmlFor="mobile-filter-price" className="block text-sm font-medium text-[var(--text-secondary)]">
-                    Price
-                  </label>
-                  <select
-                    id="mobile-filter-price"
-                    value={priceRange}
-                    onChange={(e) => updateUrlParams({ price: e.target.value })}
-                    className="w-full bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2.5 text-[var(--text-primary)]"
-                  >
-                    <option value="all">All prices</option>
-                    <option value="free">Free</option>
-                    <option value="under-1000">Under ₹1,000</option>
-                    <option value="1000-3000">₹1,000 – ₹3,000</option>
-                    <option value="above-3000">Above ₹3,000</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="mobile-filter-type" className="block text-sm font-medium text-[var(--text-secondary)]">
-                    Type
-                  </label>
-                  <select
-                    id="mobile-filter-type"
-                    value={type}
-                    onChange={(e) => updateUrlParams({ type: e.target.value })}
-                    className="w-full bg-[var(--bg)] border border-[var(--rail-strong)] text-sm rounded-full px-3 py-2.5 text-[var(--text-primary)]"
-                  >
-                    <option value="all">All types</option>
-                    <option value="paid">Paid</option>
-                    <option value="free">Free</option>
-                    <option value="bundle">Bundle</option>
-                  </select>
-                </div>
-
-                {realPlatforms.length > 0 && (
-                  <div className="space-y-2">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                      Platform
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => updateUrlParams({ tech: null })}
-                        className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${
-                          tech === 'all'
-                            ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                            : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
-                        }`}
-                      >
-                        All platforms
-                      </button>
-                      {realPlatforms.map((platform) => {
-                        const isActive = tech.toLowerCase() === platform.toLowerCase();
-                        return (
-                          <button
-                            key={platform}
-                            type="button"
-                            onClick={() => updateUrlParams({ tech: isActive ? null : platform })}
-                            className={`px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${
-                              isActive
-                                ? 'bg-[var(--brand)] text-[var(--text-on-brand)]'
-                                : 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--rail-strong)]'
-                            }`}
-                          >
-                            {platform}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-
-            <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  clearAllFilters();
-                  setDrawerOpen(false);
-                }}
-                className="flex-1 text-sm"
-              >
-                Clear all
-              </Button>
-              <Button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="flex-1 text-sm"
-              >
-                Apply
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Typo-Tolerance Notice */}
       {isTypoFallback && (
@@ -688,7 +352,7 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
                 updateUrlParams({ [f.key]: null });
               }}
               aria-label={`Remove ${f.label}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--text-primary)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
             >
               <span>{f.label}</span>
               <X className="w-3.5 h-3.5 text-[var(--text-secondary)]" aria-hidden="true" />

@@ -22,7 +22,7 @@ export default async function Image() {
           fontFamily: 'sans-serif',
         }}
       >
-        <OgLogo size={64} />
+        <OgLogo size={84} />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <span

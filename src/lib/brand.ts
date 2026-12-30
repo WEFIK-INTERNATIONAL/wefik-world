@@ -11,7 +11,9 @@ export const BRAND_HEX = {
   green: '#3F6212',
   ink: '#191817',
   night: '#151413',
-  tile: '#161514',
+  forest: '#2C6029',
+  leaf: '#88D006',
+  fern: '#4FA548',
   cream: '#FBF8F3',
 } as const;
 
@@ -51,51 +53,50 @@ export const ASSET_GROUPS: BrandAssetGroup[] = [
   {
     id: 'logo',
     title: 'Primary logo',
-    note: 'The icon and the name together. Use this wherever there is room.',
+    note: 'The mark and the name together. Use this wherever there is room.',
     assets: [
       {
-        id: 'logo-dark', name: 'Horizontal, dark', use: 'For light backgrounds', tone: 'light', width: 839, height: 168,
-        alt: 'WEFIK World logo: a lime W on a black tile beside the name wefik.world in black and green',
+        id: 'logo-dark', name: 'Horizontal, dark', use: 'For light backgrounds', tone: 'light', width: 915, height: 168,
+        alt: 'WEFIK World logo: a W of dark green blocks with a lime arrow at its corner, beside the name wefik.world',
         preview: `${FILE}logo-horizontal-dark.svg`, files: both('logo-horizontal-dark'),
       },
       {
-        id: 'logo-light', name: 'Horizontal, light', use: 'For dark backgrounds', tone: 'dark', width: 839, height: 168,
-        alt: 'WEFIK World logo: a lime W on a dark tile beside the name wefik.world in cream and lime',
+        id: 'logo-light', name: 'Horizontal, light', use: 'For dark backgrounds', tone: 'dark', width: 915, height: 168,
+        alt: 'WEFIK World logo: a W of green blocks with a lime arrow at its corner, beside the name wefik.world in cream and lime',
         preview: `${FILE}logo-horizontal-light.svg`, files: both('logo-horizontal-light'),
       },
       {
         id: 'logo-stacked-dark', name: 'Stacked, dark', use: 'Narrow or square spaces', tone: 'light', width: 664, height: 362,
-        alt: 'WEFIK World logo stacked, with the W tile above the name, for light backgrounds',
+        alt: 'WEFIK World logo stacked, with the W and arrow above the name, for light backgrounds',
         preview: `${FILE}logo-stacked-dark.svg`, files: both('logo-stacked-dark'),
       },
       {
         id: 'logo-stacked-light', name: 'Stacked, light', use: 'Narrow spaces on dark', tone: 'dark', width: 664, height: 362,
-        alt: 'WEFIK World logo stacked, with the W tile above the name, for dark backgrounds',
+        alt: 'WEFIK World logo stacked, with the W and arrow above the name, for dark backgrounds',
         preview: `${FILE}logo-stacked-light.svg`, files: both('logo-stacked-light'),
       },
     ],
   },
   {
     id: 'mark',
-    title: 'The W mark',
-    note: 'The W on its own, for avatars, app icons and places too small for the full logo.',
+    title: 'The mark',
+    note: 'The W with the corner arrow, for avatars, app icons and places too small for the full logo.',
     assets: [
       {
-        id: 'app-icon', name: 'App icon', use: 'The default. Works on any background', tone: 'light', width: 512, height: 512,
-        alt: 'WEFIK World app icon: a lime W with a dot above it on a black rounded tile',
-        preview: `${FILE}app-icon.svg`, files: [...both('app-icon'), { label: 'ICO', href: `${FILE}favicon.ico` }],
+        id: 'mark-dark', name: 'Mark, original', use: 'The default, for light backgrounds', tone: 'light', width: 770, height: 560,
+        alt: 'WEFIK World mark: a W of dark green blocks with a lime arrow rising from its corner', preview: `${FILE}mark-dark.svg`, files: both('mark-dark'),
       },
       {
-        id: 'mark-lime', name: 'Mark, lime', use: 'For dark backgrounds', tone: 'dark', width: 512, height: 440,
-        alt: 'WEFIK World W mark in lime', preview: `${FILE}mark-lime.svg`, files: both('mark-lime'),
+        id: 'mark-light', name: 'Mark, light', use: 'For dark backgrounds', tone: 'dark', width: 770, height: 560,
+        alt: 'WEFIK World mark in brighter greens for dark backgrounds', preview: `${FILE}mark-light.svg`, files: both('mark-light'),
       },
       {
-        id: 'mark-black', name: 'Mark, black', use: 'One colour, on light', tone: 'light', width: 512, height: 440,
-        alt: 'WEFIK World W mark in black', preview: `${FILE}mark-black.svg`, files: both('mark-black'),
+        id: 'mark-black', name: 'Mark, black', use: 'One colour, on light', tone: 'light', width: 770, height: 560,
+        alt: 'WEFIK World mark in black', preview: `${FILE}mark-black.svg`, files: both('mark-black'),
       },
       {
-        id: 'mark-white', name: 'Mark, white', use: 'One colour, on dark', tone: 'dark', width: 512, height: 440,
-        alt: 'WEFIK World W mark in white', preview: `${FILE}mark-white.svg`, files: both('mark-white'),
+        id: 'mark-white', name: 'Mark, white', use: 'One colour, on dark', tone: 'dark', width: 770, height: 560,
+        alt: 'WEFIK World mark in white', preview: `${FILE}mark-white.svg`, files: both('mark-white'),
       },
     ],
   },
@@ -111,6 +112,22 @@ export const ASSET_GROUPS: BrandAssetGroup[] = [
       {
         id: 'wordmark-light', name: 'Wordmark, light', use: 'For dark backgrounds', tone: 'dark', width: 1101, height: 168,
         alt: 'The name wefik.world in cream and lime', preview: `${FILE}wordmark-light.svg`, files: both('wordmark-light'),
+      },
+    ],
+  },
+  {
+    id: 'app-icon',
+    title: 'App icon',
+    note: 'The mark on a cream tile. It keeps its shape on any background.',
+    assets: [
+      {
+        id: 'app-icon-light', name: 'App icon', use: 'App stores, favicons and avatars', tone: 'light', width: 512, height: 512,
+        alt: 'WEFIK World app icon: the green W and lime arrow on a cream rounded tile',
+        preview: `${FILE}app-icon.svg`, files: [...both('app-icon'), { label: 'ICO', href: `${FILE}favicon.ico` }],
+      },
+      {
+        id: 'app-icon-dark', name: 'App icon on dark', use: 'The same file, shown on a dark background', tone: 'dark', width: 512, height: 512,
+        alt: 'WEFIK World app icon on a dark background', preview: `${FILE}app-icon.svg`, files: both('app-icon'),
       },
     ],
   },
@@ -137,7 +154,7 @@ export const ASSET_GROUPS: BrandAssetGroup[] = [
       },
       {
         id: 'profile', name: 'Profile picture', use: '1080 × 1080. Safe to crop to a circle', tone: 'dark', opaque: true, width: 1080, height: 1080,
-        alt: 'WEFIK World profile picture: the lime W on a dark background',
+        alt: 'WEFIK World profile picture: the green W and lime arrow on a dark background',
         preview: `${FILE}profile-1080x1080.png`, files: [{ label: 'PNG', href: `${FILE}profile-1080x1080.png` }],
       },
     ],
@@ -152,9 +169,10 @@ export const PRODUCT_LOGOS = WEFIK_CATALOG.filter((p) => p.logo && p.category.sl
   .map((p) => ({ slug: p.slug, name: p.name, href: p.logo as string }));
 
 export const BRAND_COLOURS = [
-  { id: 'lime', name: 'WEFIK Lime', role: 'The W, main buttons and accent panels', hex: BRAND_HEX.lime },
-  { id: 'green', name: 'Deep Green', role: 'The accent on light backgrounds, where lime is too pale to read', hex: BRAND_HEX.green },
-  { id: 'ink', name: 'Ink', role: 'Text and the one-colour mark', hex: BRAND_HEX.ink },
+  { id: 'lime', name: 'WEFIK Lime', role: 'Main buttons and accent panels', hex: BRAND_HEX.lime },
+  { id: 'leaf', name: 'Leaf', role: 'The arrow in the logo', hex: BRAND_HEX.leaf },
+  { id: 'forest', name: 'Forest', role: 'The blocks in the logo', hex: BRAND_HEX.forest },
+  { id: 'green', name: 'Deep Green', role: 'Links and accents on light backgrounds', hex: BRAND_HEX.green },
   { id: 'night', name: 'Night', role: 'Dark background', hex: BRAND_HEX.night },
   { id: 'cream', name: 'Cream', role: 'Light background, and text on dark', hex: BRAND_HEX.cream },
 ].map((c) => ({ ...c, ...colourCodes(c.hex) }));
@@ -198,7 +216,7 @@ export const TYPEFACES = [
 export const BRAND_RULES = {
   do: [
     'Use the SVG where you can. It stays sharp at every size.',
-    'Leave clear space around the logo of at least half the height of the tile.',
+    'Leave clear space around the logo of at least half the height of the mark.',
     'Keep the full logo at least 24px tall on screen, or 8mm in print.',
     'Use dark artwork on light backgrounds and light artwork on dark ones.',
     'Write the name as WEFIK World. The web address is wefik.world, in lowercase.',
@@ -206,7 +224,7 @@ export const BRAND_RULES = {
   dont: [
     'Recolour the logo, or add a gradient, shadow, outline or glow.',
     'Stretch, squash or rotate it.',
-    'Put the lime mark on white or cream. Use the app icon or the black mark there.',
+    'Put the original dark green mark on black. Use the light version there.',
     'Set the name again in another font.',
     'Use the logo to suggest that WEFIK endorses you or partners with you, unless we have agreed in writing.',
   ],

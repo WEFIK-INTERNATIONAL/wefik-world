@@ -67,3 +67,26 @@ test('a saved cart, wishlist and viewing history survive a reload without breaki
   await expect(page.getByRole('dialog').getByText('Saved item')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('marketplace filters by category and price, and keeps them in the address', async ({ page }) => {
+  await page.goto('/marketplace');
+  const cards = page.locator('main a.cf-card');
+  const category = page.getByRole('group', { name: 'Category' });
+  const templates = category.getByRole('button', { name: /^Website Templates/ });
+  await expect(async () => {
+    await templates.click();
+    await expect(page).toHaveURL(/category=html-templates/, { timeout: 500 });
+  }).toPass();
+  await expect(templates).toHaveAttribute('aria-pressed', 'true');
+  await expect(cards).toHaveCount(4);
+
+  await page.getByLabel('Price').selectOption('free');
+  await expect(page).toHaveURL(/price=free/);
+  await expect(cards).toHaveCount(1);
+
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await expect(page).toHaveURL(/\/marketplace$/);
+  await expect(category.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
+});

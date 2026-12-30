@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import MARK from '@/lib/brand-mark.json';
 
 export interface LogoProps {
   size?: number | 'sm' | 'md' | 'lg' | 'xl';
@@ -10,16 +11,18 @@ export interface LogoProps {
   markOnly?: boolean;
 }
 
+/** Width of the mark in pixels, and the size of the name beside it. */
 const SIZE_MAP = {
-  sm: { icon: 20, box: 'w-7 h-7 rounded-lg', text: 'text-base' },
-  md: { icon: 22, box: 'w-9 h-9 rounded-xl', text: 'text-xl' },
-  lg: { icon: 28, box: 'w-11 h-11 rounded-xl', text: 'text-2xl' },
-  xl: { icon: 36, box: 'w-14 h-14 rounded-2xl', text: 'text-3xl' },
+  sm: { mark: 28, text: 'text-base' },
+  md: { mark: 36, text: 'text-xl' },
+  lg: { mark: 44, text: 'text-2xl' },
+  xl: { mark: 58, text: 'text-3xl' },
 };
 
 /**
  * Single source of truth for the Wefik logo.
- * Renders theme-aware vector SVG brand mark with optional wordmark.
+ * The W with the corner arrow, and optionally the name. The shapes live in
+ * src/lib/brand-mark.json; the colours follow the theme through --mark-body and --mark-arrow.
  */
 export function Logo({
   size = 'md',
@@ -30,26 +33,20 @@ export function Logo({
 }: LogoProps) {
   const isPreset = typeof size === 'string' && size in SIZE_MAP;
   const config = isPreset ? SIZE_MAP[size as keyof typeof SIZE_MAP] : SIZE_MAP.md;
-  const iconPixel = typeof size === 'number' ? size : config.icon;
+  const width = typeof size === 'number' ? size : config.mark;
 
   const svgMark = (
     <svg
-      width={iconPixel}
-      height={iconPixel}
-      viewBox="0 0 24 24"
-      fill="none"
+      width={width}
+      height={Math.round((width * MARK.height) / MARK.width)}
+      viewBox={`${MARK.x} ${MARK.y} ${MARK.width} ${MARK.height}`}
       xmlns="http://www.w3.org/2000/svg"
-      className="text-lime shrink-0 transition-transform duration-300 group-hover:scale-105"
-      aria-label="Wefik Logo Mark"
+      className="shrink-0"
+      {...(showWordmark && !markOnly ? { 'aria-hidden': true } : { role: 'img', 'aria-label': 'WEFIK World' })}
     >
-      <path
-        d="M4 6L8 18L12 9L16 18L20 6"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="5" r="1.5" fill="currentColor" />
+      {/* Below 24px the gaps between the blocks blur, so the plain version is drawn */}
+      <path d={MARK[width < 24 ? 'simple' : 'full'].body} fill="var(--mark-body)" />
+      <path d={MARK[width < 24 ? 'simple' : 'full'].arrow} fill="var(--mark-arrow)" />
     </svg>
   );
 
@@ -58,12 +55,8 @@ export function Logo({
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 group select-none ${className}`}>
-      <div
-        className={`${config.box} bg-[var(--brand-tile)] border border-[var(--border)] flex items-center justify-center shadow-xs group-hover:border-[var(--brand)] transition-colors duration-200`}
-      >
-        {svgMark}
-      </div>
+    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+      {svgMark}
       {showWordmark && (
         <span className={`font-display font-bold tracking-tight text-[var(--text)] ${config.text} ${wordmarkClassName}`}>
           wefik<span className="text-[var(--accent)]">.world</span>

@@ -38,7 +38,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <OgLogo size={52} />
+          <OgLogo size={70} />
 
           <div
             style={{

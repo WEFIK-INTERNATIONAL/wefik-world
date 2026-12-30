@@ -44,7 +44,8 @@
   --node: #CFC6BA;
   --glow: rgba(163, 230, 53, 0.25);
   --shadow-card: 0 1px 0 rgba(25, 24, 23, 0.03);
-  --brand-tile: #161514; /* behind the lime W: dark in both themes */
+  --mark-body: #2C6029; /* the logo's blocks and arrow */
+  --mark-arrow: #88D006;
   --logo-tile: #FFFFFF; /* product marks are drawn for white, in both themes */
   --logo-tile-dark: #151413; /* behind light artwork, in both themes */
 }
@@ -56,7 +57,8 @@
   --surface-elevated: #211F1D;
   --surface-2: #24221F;
   --surface-inverted: #FBF8F3;
-  --brand-tile: #211F1D;
+  --mark-body: #4FA548; /* the original green is too dark to see here */
+  --mark-arrow: #A3E635;
   --text: #FBF8F3;
   --text-primary: #FBF8F3;
   --text-secondary: #B8AFA6;

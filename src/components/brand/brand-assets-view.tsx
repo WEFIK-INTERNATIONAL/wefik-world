@@ -187,7 +187,7 @@ export function BrandAssetsView() {
 
       <Section id="colours" title="Colours" note="Select any code to copy it. CMYK is a plain conversion, so ask your printer for a proof.">
         <Frame className="cf-tray">
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {BRAND_COLOURS.map((colour) => (
               <li key={colour.id} className="cf-card overflow-hidden flex flex-col">
                 <button
