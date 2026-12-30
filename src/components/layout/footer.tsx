@@ -16,6 +16,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'All products', href: '/marketplace' },
       { label: 'In progress', href: '/#in-progress' },
       { label: 'WordPress plugins', href: '/wordpress-plugins' },
+      { label: 'Website templates', href: '/html-templates' },
       { label: 'Business apps', href: '/marketplace?category=business-apps' },
       { label: 'Bundles', href: '/bundles' },
       { label: 'Free downloads', href: '/freebies' },

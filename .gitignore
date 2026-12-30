@@ -53,3 +53,6 @@ test-results/
 
 .audit-private/
 supabase/.temp/
+
+# Paid template downloads: upload to private storage, never commit
+/dist-templates

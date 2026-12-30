@@ -5,6 +5,7 @@ Configured in `next.config.ts` (`headers()`).
 ## Headers Applied
 - `Content-Security-Policy-Report-Only`: Non-blocking report-only mode for initial rollout.
 - `X-Frame-Options: DENY` + `frame-ancestors 'none'`: Prevents clickjacking.
+  - Exception: `/demos/*` (website template demos) uses `SAMEORIGIN` and `frame-ancestors 'self'`, because the live preview shows them in a frame. They are static files with no accounts or data, and carry `X-Robots-Tag: noindex`.
 - `X-Content-Type-Options: nosniff`: Prevents MIME sniffing.
 - `Referrer-Policy: strict-origin-when-cross-origin`: Limits referrer leakage on cross-origin requests.
 - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`: Disables unused browser hardware/tracking APIs.

@@ -38,7 +38,8 @@ const FACTS = [
 export function HeroLightweight({ products = [] }: HeroLightweightProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const { disableHeavyMotion } = useMotionGates();
-  const freeCount = products.filter((p) => p.is_free).length;
+  const live = products.filter((p) => p.on_sale !== false);
+  const freeCount = live.filter((p) => p.is_free).length;
 
   useEffect(() => {
     const el = rootRef.current;
@@ -67,8 +68,8 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
             className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[var(--on-primary)]/10 text-[13px] font-medium"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--on-primary)]" />
-            {products.length > 0
-              ? `${products.length} product${products.length === 1 ? '' : 's'} live${freeCount > 0 ? ` · ${freeCount} free` : ''}`
+            {live.length > 0
+              ? `${live.length} product${live.length === 1 ? '' : 's'} live${freeCount > 0 ? ` · ${freeCount} free` : ''}`
               : 'From the Wefik agency'}
           </p>
 
@@ -77,7 +78,7 @@ export function HeroLightweight({ products = [] }: HeroLightweightProps) {
           </h1>
 
           <p data-hero-reveal className="mt-6 max-w-[52ch] text-lg sm:text-xl leading-relaxed opacity-80">
-            Plugins, desktop apps, browser extensions and business tools from the team behind wefik.in. Most of
+            Plugins, apps, website templates and business tools from the team behind wefik.in. Most of
             them are free to use today.
           </p>
 

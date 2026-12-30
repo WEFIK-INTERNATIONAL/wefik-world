@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and free trial | Forge Strength Club</title>
+  <meta name="description" content="Book a free trial session, find our address and see opening hours.">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Forge <span>Strength Club</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="memberships.html">Memberships</a></li>
+          <li><a href="coaches.html">Coaches</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="btn btn-hot" href="contact.html#trial">Book a free trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <h1>Try it free</h1>
+      <p class="lead">Leave your details and we will call to agree a time. Or walk in when the doors are open.</p>
+    </section>
+
+    <section class="wrap split even" id="trial" style="padding-bottom:clamp(4rem,9vw,8rem)">
+      <form data-form data-mailto="hello@example.com" data-subject="Free trial request">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="Name" type="text" required autocomplete="name" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="Phone" type="tel" required autocomplete="tel" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" required autocomplete="email" aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="goal">I would like to</label>
+            <select id="goal" name="I would like to" required>
+              <option value="">Choose one</option>
+              <option>Try a class</option>
+              <option>Look around</option>
+              <option>Ask about personal sessions</option>
+            </select>
+            <p class="field-error" id="goal-error"></p>
+          </div>
+          <div class="field wide">
+            <label for="msg">Anything we should know? (optional)</label>
+            <textarea id="msg" name="Anything we should know?" aria-describedby="msg-error"></textarea>
+            <p class="field-error" id="msg-error"></p>
+          </div>
+        </div>
+        <button class="btn btn-hot" type="submit">Request a free trial</button>
+        <p class="form-status" role="status" data-form-status></p>
+      </form>
+      <div>
+        <h2 style="font-size:2.25rem">Find us</h2>
+        <p style="margin-top:1rem">12 Foundry Lane, Your City<br><a href="tel:+910000000000">+91 00000 00000</a></p>
+        <p class="status" data-hours='{"0":["08:00","14:00"],"1":["05:30","22:00"],"2":["05:30","22:00"],"3":["05:30","22:00"],"4":["05:30","22:00"],"5":["05:30","22:00"],"6":["07:00","20:00"]}'>Opening hours</p>
+        <table class="hours"><caption class="sr">Opening hours</caption><tbody><tr data-day="1"><th scope="row">Monday</th><td>05:30 to 22:00</td></tr><tr data-day="2"><th scope="row">Tuesday</th><td>05:30 to 22:00</td></tr><tr data-day="3"><th scope="row">Wednesday</th><td>05:30 to 22:00</td></tr><tr data-day="4"><th scope="row">Thursday</th><td>05:30 to 22:00</td></tr><tr data-day="5"><th scope="row">Friday</th><td>05:30 to 22:00</td></tr><tr data-day="6"><th scope="row">Saturday</th><td>07:00 to 20:00</td></tr><tr data-day="0"><th scope="row">Sunday</th><td>08:00 to 14:00</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <p class="footer-big">See you on the floor.</p>
+      <a class="btn btn-hot" href="contact.html#trial">Book a free trial</a>
+    </div>
+    <div class="wrap footer-cols">
+      <address>
+        <strong>Forge Strength Club</strong><br>
+        12 Foundry Lane, Your City<br>
+        <a href="tel:+910000000000">+91 00000 00000</a><br>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </address>
+      <div>
+        <strong>Hours</strong><br>
+        Monday to Friday, 05:30 to 22:00<br>
+        Saturday, 07:00 to 20:00<br>
+        Sunday, 08:00 to 14:00
+      </div>
+      <ul>
+        <li><a href="classes.html">Class timetable</a></li>
+        <li><a href="memberships.html">Prices</a></li>
+        <li><a href="coaches.html">Coaches</a></li>
+        <li><a href="contact.html">Find us</a></li>
+      </ul>
+    </div>
+    <p class="wrap footer-legal">© <span data-year>2026</span> Forge Strength Club</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

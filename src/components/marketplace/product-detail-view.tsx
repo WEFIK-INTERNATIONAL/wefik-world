@@ -103,6 +103,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
             />
 
             {/* Live Demo Viewer overlay button */}
+            {product.demo_url && (
             <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2">
               <Button
                 onClick={() => setIsDemoOpen(true)}
@@ -112,6 +113,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 <span>Live Demo (Desktop/Tablet/Mobile)</span>
               </Button>
             </div>
+            )}
           </div>
 
           {/* Thumbnail Gallery Row */}
@@ -382,6 +384,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 </Button>
               )}
 
+              {product.demo_url && (
               <Button
                 variant="outline"
                 onClick={() => setIsDemoOpen(true)}
@@ -390,6 +393,7 @@ export function ProductDetailView({ product, initialReviews = [] }: ProductDetai
                 <Eye className="w-3.5 h-3.5 text-lime" />
                 <span>Open Live Demo in Device Frames</span>
               </Button>
+              )}
             </div>
 
             {/* Security Guarantee */}

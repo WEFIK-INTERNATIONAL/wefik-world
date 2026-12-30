@@ -83,8 +83,30 @@ export const CATEGORY_HUBS: Record<string, ProgrammaticPageData> = {
   },
   "html-templates": {
     slug: 'html-templates',
-    title: 'HTML Templates',
-    h1: 'HTML templates',
+    title: 'HTML Website Templates for Local Business',
+    h1: 'HTML website templates for real businesses',
+    metaDescription:
+      'HTML website templates for gyms, schools, clinics and cafes. Plain HTML, CSS and JavaScript, with a live preview of every page and one free template.',
+    intro:
+      'Each template is built for one kind of business, because a gym and a clinic need different things on the first screen. Preview every page, then change the text, colours and photos. No framework and no monthly fee.',
+    faqs: [
+      {
+        q: 'What do I need to use a template?',
+        a: 'A code editor and any web host. The templates are plain HTML, CSS and JavaScript, so there is nothing to install or build.',
+      },
+      {
+        q: 'Do the contact forms work?',
+        a: 'Yes. They open the visitor’s email app with the message filled in, or send to a form service or your own server if you add its address.',
+      },
+      {
+        q: 'Are photos included?',
+        a: 'No. The templates use drawings as placeholders, and the README shows where to put your own photos.',
+      },
+      {
+        q: 'Can I use a template for a client?',
+        a: 'Yes. A single-site license covers one live website, yours or a client’s. An unlimited-site license covers any number.',
+      },
+    ],
     siblingLinks: [
       {
         label: 'WordPress Themes',
@@ -310,8 +332,12 @@ export const FREE_HUBS: Record<string, ProgrammaticPageData> = {
   },
   "free-html-templates": {
     slug: 'html-templates',
-    title: 'Free HTML Templates',
-    h1: 'Free HTML Templates',
+    title: 'Free HTML Website Template for Cafes',
+    h1: 'Free HTML website template',
+    metaDescription:
+      'Download Crumb, a free one-page HTML website template for cafes and bakeries, with a menu, opening hours and a booking form. No sign-up needed.',
+    intro:
+      'Crumb is a complete one-page site for a cafe or bakery. It is free for personal and commercial websites, with no sign-up and no link back required.',
     targetCategory: 'html-templates',
     freeOnly: true,
   },

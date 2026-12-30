@@ -38,6 +38,10 @@ export interface ProductData {
   price_label?: string;
   /** Replaces "Free download" / "Commercial license" on cards. */
   footer_label?: string;
+  /** The verb on the card: Install, Download, Open, Buy... */
+  action_label?: string;
+  /** False for a paid product that cannot be bought yet. */
+  on_sale?: boolean;
 }
 
 /**

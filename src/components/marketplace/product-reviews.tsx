@@ -19,12 +19,13 @@ export interface ProductReview {
 interface ProductReviewsProps {
   product: { id: string; slug: string; title: string; rating_avg: number; rating_count: number };
   reviews: ProductReview[];
+  canPost?: boolean;
 }
 
 const FIELD_CLASS =
   'w-full px-4 py-2.5 text-[15px] bg-[var(--surface)] border border-[var(--rail-strong)] rounded-[8px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]';
 
-export function ProductReviews({ product, reviews }: ProductReviewsProps) {
+export function ProductReviews({ product, reviews, canPost = true }: ProductReviewsProps) {
   const router = useRouter();
   const [rating, setRating] = useState(0);
   const [title, setTitle] = useState('');
@@ -120,7 +121,7 @@ export function ProductReviews({ product, reviews }: ProductReviewsProps) {
         </ul>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-8 pt-8 border-t border-[var(--border)] space-y-4 max-w-xl">
+      {canPost && <form onSubmit={handleSubmit} className="mt-8 pt-8 border-t border-[var(--border)] space-y-4 max-w-xl">
         <h3 className="text-[17px] font-semibold text-[var(--text-primary)]">Write a review</h3>
         <fieldset>
           <legend className="text-sm text-[var(--text-secondary)]">Your rating</legend>
@@ -169,7 +170,7 @@ export function ProductReviews({ product, reviews }: ProductReviewsProps) {
           {submitting && <Loader2 className="animate-spin" />}
           Submit review
         </Button>
-      </form>
+      </form>}
     </section>
   );
 }

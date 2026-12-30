@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our doctors | Tend Clinic</title>
+  <meta name="description" content="The doctors at Tend Clinic and the days they work.">
+  <meta name="theme-color" content="#F4F8F5">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/images/favicon.svg" alt="" width="36" height="36"> Tend Clinic</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="doctors.html" aria-current="page">Doctors</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn" href="appointments.html">Request an appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head"><div class="wrap"><h1>Our doctors</h1><p class="lead">A small team, so you will usually see the same face.</p></div></section>
+    <section class="section"><div class="wrap">
+      <div class="chips" role="group" aria-label="Filter doctors" data-filter-group="#doctors"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="family" aria-pressed="false">Family medicine</button><button type="button" data-filter="children" aria-pressed="false">Children</button><button type="button" data-filter="women" aria-pressed="false">Women’s health</button></div>
+      <ul class="doctors" id="doctors">
+        <li class="doctor" data-tags="family"><div class="photo"><svg viewBox="0 0 160 200" role="img" aria-label="Illustration. Replace with a photo of the doctor."><rect width="160" height="200" fill="#BFE3CF"/><circle cx="80" cy="78" r="30" fill="#12463F"/><path d="M22 200c0-48 26-74 58-74s58 26 58 74z" fill="#12463F"/><path d="M64 128l16 24 16-24" fill="none" stroke="#BFE3CF" stroke-width="5"/></svg></div><div><h2 style="font-size:1.625rem">Dr. First Last</h2><p><strong>Family medicine</strong></p><p class="muted">Monday to Thursday</p><p>Use this space for the doctor’s qualifications and registration number, which patients can check.</p></div></li>
+        <li class="doctor" data-tags="children"><div class="photo"><svg viewBox="0 0 160 200" role="img" aria-label="Illustration. Replace with a photo of the doctor."><rect width="160" height="200" fill="#F0A58C"/><circle cx="80" cy="78" r="30" fill="#12302C"/><path d="M22 200c0-48 26-74 58-74s58 26 58 74z" fill="#12463F"/><path d="M64 128l16 24 16-24" fill="none" stroke="#F0A58C" stroke-width="5"/></svg></div><div><h2 style="font-size:1.625rem">Dr. First Last</h2><p><strong>Children’s health</strong></p><p class="muted">Tuesday, Wednesday, Friday</p><p>Say what they are good at explaining, and the languages they speak.</p></div></li>
+        <li class="doctor" data-tags="family"><div class="photo"><svg viewBox="0 0 160 200" role="img" aria-label="Illustration. Replace with a photo of the doctor."><rect width="160" height="200" fill="#12463F"/><circle cx="80" cy="78" r="30" fill="#BFE3CF"/><path d="M22 200c0-48 26-74 58-74s58 26 58 74z" fill="#BFE3CF"/><path d="M64 128l16 24 16-24" fill="none" stroke="#12463F" stroke-width="5"/></svg></div><div><h2 style="font-size:1.625rem">Dr. First Last</h2><p><strong>Diabetes and blood pressure</strong></p><p class="muted">Monday, Wednesday, Saturday</p><p>One honest line about how they work is worth more than a long list.</p></div></li>
+        <li class="doctor" data-tags="women"><div class="photo"><svg viewBox="0 0 160 200" role="img" aria-label="Illustration. Replace with a photo of the doctor."><rect width="160" height="200" fill="#E0C9BE"/><circle cx="80" cy="78" r="30" fill="#7A3B28"/><path d="M22 200c0-48 26-74 58-74s58 26 58 74z" fill="#7A3B28"/><path d="M64 128l16 24 16-24" fill="none" stroke="#E0C9BE" stroke-width="5"/></svg></div><div><h2 style="font-size:1.625rem">Dr. First Last</h2><p><strong>Women’s health</strong></p><p class="muted">Thursday, Friday</p><p>Mention if patients can ask for a chaperone or a longer visit.</p></div></li>
+      </ul>
+      <p style="margin-top:2.5rem"><a class="btn" href="appointments.html">Request an appointment</a></p>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-cols">
+      <div><p class="footer-line">In an emergency, call your local ambulance number. Do not use this website.</p></div>
+      <address><strong>Tend Clinic</strong><br>27 Station Road, Your City<br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="mailto:care@example.com">care@example.com</a></address>
+      <div><strong>Open</strong><br>Monday to Friday, 08:00 to 20:00<br>Saturday, 09:00 to 14:00<br>Closed on Sunday</div>
+      <ul><li><a href="services.html">Services and fees</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="appointments.html">Appointments</a></li><li><a href="contact.html">Find us</a></li></ul>
+    </div>
+    <p class="wrap footer-legal">© <span data-year>2026</span> Tend Clinic. The information here is general and does not replace seeing a doctor.</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

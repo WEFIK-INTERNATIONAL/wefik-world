@@ -16,15 +16,23 @@ const WishlistContext = createContext<WishlistContextType | undefined>(undefined
 const WISHLIST_STORAGE_KEY = 'wefik_wishlist_ids_v1';
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
-  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
-    if (typeof window === "undefined") return [];
-    try {
-      const stored = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
-      return stored ? (JSON.parse(stored) as string[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  // Starts empty on the server and in the first browser render, so the two match
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        const stored = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+        if (stored) {
+          const saved = JSON.parse(stored) as string[];
+          setWishlistIds((current) => Array.from(new Set([...saved, ...current])));
+        }
+      } catch {
+        // Unreadable or blocked storage: carry on with an empty list
+      }
+    });
+  }, []);
+
   const supabase = createClient();
 
   useEffect(() => {

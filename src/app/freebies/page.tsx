@@ -1,10 +1,9 @@
 import React from 'react';
-import Link from 'next/link';
 import { getProducts } from '@/lib/data/products';
 import { FreebieClaimCard } from '@/components/marketplace/freebie-claim-card';
 import { FreebieMagnetKit } from '@/components/freebies/freebie-magnet-kit';
 import { ProductCard } from '@/components/marketplace/product-card';
-import { isCatalogOnly } from '@/lib/data/catalog-products';
+import { isStoreDelivered } from '@/lib/data/catalog-products';
 import { PageHeader } from '@/components/layout/page-header';
 import { Frame } from '@/components/layout/frame';
 
@@ -28,7 +27,7 @@ export default async function FreebiesPage() {
     <PageHeader
       kicker={`Free downloads · ${freebies.length} available`}
       title={<>Free tools. <span className="marker">No card needed.</span></>}
-      lead="Open a product to use or download it. Some also come with a license key you can claim to your account."
+      lead="Install it, download it or open it in your browser. Each card says which."
     />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-20">
       {/* Freebies Grid */}
@@ -39,10 +38,10 @@ export default async function FreebiesPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {freebies.map((product) =>
-            isCatalogOnly(product) ? (
-              <ProductCard key={product.id} {...product} />
-            ) : (
+            isStoreDelivered(product) && !product.demo_url ? (
               <FreebieClaimCard key={product.id} product={product} />
+            ) : (
+              <ProductCard key={product.id} {...product} />
             )
           )}
         </div>
@@ -66,12 +65,8 @@ export default async function FreebiesPage() {
             .
           </p>
           <p>
-            Each claim creates a license key (<code className="font-mono text-[15px]">WFK-XXXX</code>) with commercial
-            usage rights under our{' '}
-            <Link href="/license" className="text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--brand)]">
-              license agreement
-            </Link>
-            . Use them on client projects, learn from the code, and ship with confidence.
+            Each product keeps its own license, shown on its page. The plugins are open source under the GPL, and the
+            free website template can be used on as many sites as you like, client work included.
           </p>
         </div>
       </div>
@@ -80,9 +75,9 @@ export default async function FreebiesPage() {
       <Frame>
       <ol className="cells grid-cols-1 md:grid-cols-3">
         {[
-          { n: '01', t: 'Claim it', d: 'Sign in with email or Google and press "Claim free license".' },
-          { n: '02', t: 'Get your key', d: 'A WFK license key is added to your account straight away.' },
-          { n: '03', t: 'Download and build', d: 'Download the files any time from your dashboard, with commercial use allowed.' },
+          { n: '01', t: 'Pick one', d: 'Every page shows real screenshots and says what the product runs on.' },
+          { n: '02', t: 'Follow three steps', d: 'Each product lists how to install, download or open it. No account needed.' },
+          { n: '03', t: 'Use it for real work', d: 'Personal or client projects. Write to us if something does not work.' },
         ].map((step) => (
           <li key={step.n} className="p-8 sm:p-10">
             <span className="font-mono text-sm text-[var(--text-secondary)]">{step.n}</span>

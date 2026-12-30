@@ -10,6 +10,14 @@ const ROUTES = [
   '/products/wekids',
   '/products/wefik-hrms',
   '/products/wequeue',
+  '/bundles',
+  '/html-templates',
+  '/products/forge-gym-template',
+  '/products/local-business-bundle',
+  '/demos/gym/index.html',
+  '/demos/school/admissions.html',
+  '/demos/clinic/appointments.html',
+  '/demos/cafe/index.html',
 ];
 
 test.describe('Launch-Readiness E2E & Accessibility', () => {

@@ -18,26 +18,33 @@
 - Email Support: support@wefik.world
 
 ## Products Available Now
-- [KuraCode](https://www.wefik.world/products/kuracode-extension): Save code from any page in one click, together with the place it came from. (official: https://kuracode.wefik.world/download)
-- [Mimic Manager](https://www.wefik.world/products/mimic-manager): The WordPress file manager with an undo button. (official: https://mimicmanager.wefik.world/)
-- [WeClip](https://www.wefik.world/products/weclip): Turns long videos and live streams into vertical shorts, on your own computer. (official: https://weclip.wefik.in/download/)
-- [Site Checkup](https://www.wefik.world/products/site-checkup): Finds weak spots in a WordPress site’s security and fixes them, with undo. (official: https://wordpress.org/plugins/genioussonu-site-checkup/)
-- [WeDesk](https://www.wefik.world/products/wedesk): One QR code for your print shop’s counter. Customers scan, you print. (official: https://wedesk.wefik.in/)
-- [Tillivo](https://www.wefik.world/products/tillivo): Billing, stock and loyalty coins for small shops, even with no internet. (official: https://tillivo.pages.dev/)
-- [WEFIK HRMS](https://www.wefik.world/products/wefik-hrms): Employees, attendance, leave, payroll and learning for Indian companies.
-- [WeKids](https://www.wefik.world/products/wekids): A learning garden for ages 3 to 9. No ads, no accounts, works offline. (official: https://wekids.wefik.in/get.html)
-- [WeFu](https://www.wefik.world/products/wefu): An AI assistant for your website that hands over to your team when needed.
+- [KuraCode](https://www.wefik.world/products/kuracode-extension): Save code from any page in one click, with its source. KuraCode is a free, offline snippet library for Chrome, Edge and Firefox, with optional sync. (official: https://kuracode.wefik.world/download)
+- [Mimic Manager](https://www.wefik.world/products/mimic-manager): Edit, move and delete WordPress files without FTP. If a PHP change breaks your site, Mimic Manager puts the old version back by itself. Free plugin. (official: https://mimicmanager.wefik.world/demo/mimic-manager.zip)
+- [WeClip](https://www.wefik.world/products/weclip): Turn long videos, streams and podcasts into Shorts, Reels and TikToks. WeClip finds the best moments and adds captions, free, on your own computer. (official: https://weclip.wefik.in/download/#windows)
+- [Site Checkup](https://www.wefik.world/products/site-checkup): Audit WordPress security with 65 checks, preview and undo every fix, and print a report for your client. Free on WordPress.org. (official: https://wordpress.org/plugins/genioussonu-site-checkup/)
+- [WeDesk](https://www.wefik.world/products/wedesk): Put one QR code on your print shop’s counter. Customers send files from their phone with no app, and every job lands in one list. (official: https://wedesk.wefik.in/)
+- [Tillivo](https://www.wefik.world/products/tillivo): Billing, stock and loyalty coins for small Indian shops. Scan with your phone, send bills on WhatsApp and keep working with no internet. (official: https://tillivo.pages.dev/)
+- [WEFIK HRMS](https://www.wefik.world/products/wefik-hrms): Employees, attendance, leave, payroll and learning in one system, with PF, ESI and PT built in and a portal for every employee.
+- [WeKids](https://www.wefik.world/products/wekids): 51 free learning games in five languages for children aged 3 to 9. No ads, no accounts, works offline, and progress stays on your device. (official: https://wekids.wefik.in/?play)
+- [WeFu](https://www.wefik.world/products/wefu): An AI assistant that answers website visitors from your own business information, at any hour, and hands over to your team when needed.
+- [Forge](https://www.wefik.world/products/forge-gym-template): A five-page gym website template with a filterable class timetable, monthly and yearly prices and a free trial form. Plain HTML, CSS and JavaScript. Price: INR 999, on sale soon.
+- [Meadow](https://www.wefik.world/products/meadow-school-template): A cheerful five-page school website template with admissions steps, a fees table, a filterable calendar and a visit form. Plain HTML, CSS and JavaScript. Price: INR 999, on sale soon.
+- [Tend](https://www.wefik.world/products/tend-clinic-template): A calm five-page clinic website template with services and fees, doctor profiles, opening hours and an appointment form. Plain HTML, CSS, JavaScript. Price: INR 999, on sale soon.
+- [Crumb](https://www.wefik.world/products/crumb-cafe-template): A free one-page cafe website template with a filterable menu, opening hours and a table booking form. Plain HTML, CSS and JavaScript, ready to edit.
+- [Local Business Bundle](https://www.wefik.world/products/local-business-bundle): Three HTML website templates in one bundle: Forge for gyms, Meadow for schools and Tend for clinics. Fifteen pages, one payment, no subscription. Price: INR 2499, on sale soon.
 
 ## In Progress (not available yet)
-- [WEBILL](https://www.wefik.world/products/webill): GST invoices, quotations, stock and returns, on your own computer.
-- [wefikHire](https://www.wefik.world/products/wefikhire): Post once, hire anywhere: a job marketplace, applicant tracker and careers widget.
-- [WeSchool](https://www.wefik.world/products/weschool): A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp.
-- [WeRank](https://www.wefik.world/products/werank): Checks whether AI search can read and cite your website, and says what to change.
-- [WEFIK Dev Docs](https://www.wefik.world/products/dev-docs): A technical reference where every page says when it was checked and against which version. (official: https://dev.wefik.in/)
-- [ZuEat](https://www.wefik.world/products/zueat): QR ordering and a kitchen screen for sit-down restaurants.
-- [WeQueue](https://www.wefik.world/products/wequeue): The waiting room, moved to the customer’s phone.
-- [WeLoyal](https://www.wefik.world/products/weloyal): Loyalty cards that live in Apple Wallet and Google Wallet.
-- [WeShots](https://www.wefik.world/products/weshots): Event photos delivered to the guests who are in them.
+- [WEBILL](https://www.wefik.world/products/webill): GST invoices, quotations, stock and returns on your own computer, with your data kept there. In progress: the public download is not open yet.
+- [wefikHire](https://www.wefik.world/products/wefikhire): Post a job once and show it on a job board, your careers page and your own website, with one applicant pipeline. In progress, not yet public.
+- [WeSchool](https://www.wefik.world/products/weschool): When a teacher marks a child absent, WeSchool asks the parents about it on WhatsApp within minutes. Built and waiting for a pilot school.
+- [WeRank](https://www.wefik.world/products/werank): WeRank checks whether AI assistants can read and cite your website, and says what to change. In progress, with no public app yet.
+- [WEFIK Dev Docs](https://www.wefik.world/products/dev-docs): A free technical reference where every page says when it was checked and against which version. The first pages are being written. (official: https://dev.wefik.in/)
+- [ZuEat](https://www.wefik.world/products/zueat): QR ordering, a kitchen screen and split bills for sit-down restaurants, planned to keep working when the internet drops. Not built yet.
+- [WeQueue](https://www.wefik.world/products/wequeue): Let customers join a queue from a QR code and watch their place move. Planned for clinics, salons, barbershops and labs. Not built yet.
+- [WeLoyal](https://www.wefik.world/products/weloyal): Shop loyalty cards that live in Apple Wallet and Google Wallet, with no app to install. Planned for cafes, salons and gyms. Not built yet.
+- [WeShots](https://www.wefik.world/products/weshots): Branded event galleries that help guests find their own photos, only if they opt in. Planned, and waiting on a privacy review.
+- [Site Checkup Agency](https://www.wefik.world/products/site-checkup-agency): A planned Pro add-on for Site Checkup: one dashboard for all client sites, automatic vulnerability alerts and reports with your own logo. Not out yet.
+- [Agency Pack](https://www.wefik.world/products/agency-pack): A planned bundle for web agencies: all three business website templates plus the Site Checkup Agency add-on for WordPress. Not on sale yet.
 
 ## Licensing & Policies
 - Single License: Commercial rights for 1 production client website with product updates.

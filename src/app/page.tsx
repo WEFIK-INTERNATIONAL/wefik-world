@@ -9,7 +9,7 @@ import {
   Plug,
   Store,
   Puzzle,
-  Clapperboard,
+  LayoutTemplate,
   Check,
   X,
 } from 'lucide-react';
@@ -50,30 +50,30 @@ const CATEGORY_LINKS = [
     icon: Puzzle,
   },
   {
-    name: 'Desktop & Kids',
-    href: '/marketplace',
-    blurb: 'Video clips for creators, games for children.',
-    icon: Clapperboard,
+    name: 'Website Templates',
+    href: '/html-templates',
+    blurb: 'Gym, school, clinic and cafe sites.',
+    icon: LayoutTemplate,
   },
 ] as const;
 
 const STEPS = [
   {
     n: '01',
-    title: 'Try it free',
-    body: 'Free products need no payment details. Create an account, claim it and run the code on your own machine.',
+    title: 'Try it first',
+    body: 'Free products install or open straight away. Paid templates have a live preview of every page.',
     icon: Download,
   },
   {
     n: '02',
-    title: 'License for client work',
-    body: 'Single-site or unlimited-site licenses with full commercial rights. Pay in INR with UPI, cards or NetBanking.',
+    title: 'Buy a license',
+    body: 'Choose one site or unlimited sites for paid products. Pay in rupees with UPI, cards or NetBanking.',
     icon: KeyRound,
   },
   {
     n: '03',
     title: 'Keep it updated',
-    body: 'Download the latest version any time from your dashboard. Updates are included for purchased products.',
+    body: 'Purchased files stay in your dashboard, with updates included. Plugins and apps update the way they always do.',
     icon: RefreshCw,
   },
 ] as const;
@@ -97,7 +97,7 @@ const FAQS = [
   },
   {
     q: 'Are the free products really free?',
-    a: 'Yes. Free products can be claimed without payment details. You get a license key, lifetime access and the same code standards as paid products.',
+    a: 'Yes. There is no trial and no card. Plugins install from WordPress or a ZIP, apps download from their own site, and the free website template is a direct download.',
   },
   {
     q: 'How do I get updates?',
@@ -126,7 +126,7 @@ const PLANS = [
     for: 'for trying things out',
     price: '₹0',
     unit: '',
-    points: ['Free products, no card needed', 'License key on claim', 'Commercial use allowed'],
+    points: ['Free products, no card needed', 'No account needed', 'Client work allowed'],
     href: '/freebies',
     cta: 'See free products',
   },
@@ -165,7 +165,8 @@ function SectionHeading({ kicker, title, body }: { kicker?: string; title: React
 
 export default async function HomePage() {
   const allProducts = await getProducts();
-  const ordered = [...allProducts].sort((a, b) => Number(b.is_featured) - Number(a.is_featured));
+  const templates = allProducts.filter((p) => p.category?.slug === 'html-templates' || p.is_bundle);
+  const ordered = allProducts.filter((p) => !templates.includes(p)).sort((a, b) => Number(b.is_featured) - Number(a.is_featured));
   const [leadProduct, ...restProducts] = ordered;
 
   return (
@@ -235,7 +236,32 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 3. IN PROGRESS — honest about what is not out yet */}
+      {/* 3. WEBSITE TEMPLATES */}
+      <section id="templates" className="section">
+        <PageContainer>
+          <SectionHeading
+            kicker="Website templates"
+            title="A finished website for your next client"
+            body="Plain HTML, CSS and JavaScript. Click through every page in the live preview before you decide."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {templates
+              .filter((p) => !p.is_bundle)
+              .map((product) => (
+                <ProductCard key={product.id} {...product} sizes="(max-width: 768px) 100vw, 50vw" />
+              ))}
+          </div>
+          <div className="mt-6 grid gap-6">
+            {templates
+              .filter((p) => p.is_bundle)
+              .map((product) => (
+                <ProductCard key={product.id} {...product} layout="horizontal" />
+              ))}
+          </div>
+        </PageContainer>
+      </section>
+
+      {/* 4. IN PROGRESS — honest about what is not out yet */}
       <section id="in-progress" className="section">
         <PageContainer>
           <SectionHeading
@@ -251,7 +277,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 4. CLIENT WORDS — about agency work, never shown as product reviews */}
+      {/* 5. CLIENT WORDS — about agency work, never shown as product reviews */}
       <section id="clients" className="section">
         <PageContainer>
           <SectionHeading
@@ -263,7 +289,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 5. COMPARISON — typical marketplace vs Wefik World */}
+      {/* 6. COMPARISON — typical marketplace vs Wefik World */}
       <section className="section">
         <PageContainer>
           <SectionHeading
@@ -309,7 +335,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 6. HOW IT WORKS */}
+      {/* 7. HOW IT WORKS */}
       <section className="section">
         <PageContainer>
           <SectionHeading kicker="How it works" title="Try first. Pay only if it earns its place." />
@@ -330,7 +356,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 7. WAYS TO PAY — plan table */}
+      {/* 8. WAYS TO PAY — plan table */}
       <section className="section">
         <PageContainer>
           <SectionHeading
@@ -390,7 +416,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 8. FAQ */}
+      {/* 9. FAQ */}
       <section className="section">
         <PageContainer size="narrow">
           <SectionHeading kicker="Questions" title="Before you download" />
@@ -442,7 +468,7 @@ export default async function HomePage() {
         />
       </section>
 
-      {/* 9. FINAL CTA — accent panel */}
+      {/* 10. FINAL CTA — accent panel */}
       <section className="relative px-2 sm:px-3 py-2 sm:py-3 mb-6">
         <EdgeLines />
         <div className="accent-panel rounded-[20px] sm:rounded-[28px] px-5 py-16 sm:px-6 sm:py-32 text-center">

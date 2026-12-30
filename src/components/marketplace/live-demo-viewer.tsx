@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ProductData } from '@/lib/data/products';
+import React, { useEffect, useState } from 'react';
 import {
   Monitor,
   Tablet,
   Smartphone,
   ExternalLink,
-  ShoppingBag,
   RotateCcw,
   X,
   Maximize2,
@@ -16,40 +14,34 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { useCart } from '@/lib/cart-context';
-import { toast } from 'sonner';
 
 type DeviceMode = 'desktop' | 'tablet' | 'mobile';
 
 interface LiveDemoViewerProps {
-  product: ProductData;
+  product: { title: string; demo_url?: string; category?: { name: string } | null };
+  /** Optional button at the right end of the bar. */
+  action?: React.ReactNode;
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps) {
+export function LiveDemoViewer({ product, action, isOpen, onClose }: LiveDemoViewerProps) {
   const [device, setDevice] = useState<DeviceMode>('desktop');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
-  const { addItem } = useCart();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const demoUrl = product.demo_url || '';
-
-  const handleAddToCart = () => {
-    addItem({
-      productId: product.id,
-      title: product.title,
-      slug: product.slug,
-      thumbnailUrl: product.thumbnail_url,
-      licenseType: 'single',
-      singlePricePaise: product.price_inr,
-      unlimitedPricePaise: Math.round((product.price_inr * 2.5) / 100) * 100,
-      isFree: product.is_free,
-    });
-    toast.success(`Added ${product.title} to cart`);
-  };
 
   const handleReload = () => {
     setIframeKey((prev) => prev + 1);
@@ -96,7 +88,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
               )}
             </div>
             <p className="text-xs text-[var(--text-secondary)] hidden sm:block">
-              Interactive Live Demo Sandbox
+              Click around, every page works
             </p>
           </div>
         </div>
@@ -147,8 +139,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
           {/* Simulated URL pill */}
           <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--rail-strong)] text-xs text-[var(--text-secondary)] font-mono">
             <Lock className="w-3 h-3 text-lime" />
-            <span className="text-[var(--text-primary)]">demo.wefik.world</span>
-            <span>/{product.slug}</span>
+            <span className="text-[var(--text-primary)] truncate max-w-[22rem]">{demoUrl.replace(/^https?:\/\//, '')}</span>
           </div>
 
           <button
@@ -184,18 +175,7 @@ export function LiveDemoViewer({ product, isOpen, onClose }: LiveDemoViewerProps
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
 
-          <Button
-            size="sm"
-            onClick={handleAddToCart}
-            className="h-9 px-4 rounded-xl bg-lime hover:bg-lime/90 text-[var(--on-primary)] font-semibold text-xs flex items-center gap-1.5 shadow-md"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>
-              {product.is_free
-                ? 'Claim Free'
-                : `Get — ₹${(product.price_inr / 100).toLocaleString('en-IN')}`}
-            </span>
-          </Button>
+          {action}
         </div>
       </header>
 

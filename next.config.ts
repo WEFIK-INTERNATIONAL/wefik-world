@@ -127,6 +127,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Template demos are framed by our own live preview and are not pages to find in search
+        source: "/demos/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: cspReportOnly.replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+          },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
 };

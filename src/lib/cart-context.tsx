@@ -33,27 +33,35 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 const CART_STORAGE_KEY = 'wefik_cart_v1';
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const stored = window.localStorage.getItem(CART_STORAGE_KEY);
-      return stored ? (JSON.parse(stored) as CartItem[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  // Starts empty on the server and in the first browser render, so the two match
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Save to local storage
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    queueMicrotask(() => {
       try {
-        window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-      } catch (e) {
-        console.error('Failed to save cart to storage', e);
+        const stored = window.localStorage.getItem(CART_STORAGE_KEY);
+        // Anything added before this ran stays in the cart
+        if (stored) {
+          const saved = JSON.parse(stored) as CartItem[];
+          setItems((current) => [...saved.filter((s) => !current.some((c) => c.productId === s.productId)), ...current]);
+        }
+      } catch {
+        // Unreadable or blocked storage: carry on with an empty cart
       }
+      setIsLoaded(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return; // never overwrite a saved cart before it has been read
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {
+      console.error('Failed to save cart to storage', e);
     }
-  }, [items]);
+  }, [items, isLoaded]);
 
   const addItem = (item: Omit<CartItem, 'pricePaise'> & { pricePaise?: number }) => {
     setItems((prev) => {

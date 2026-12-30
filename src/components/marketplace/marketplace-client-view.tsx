@@ -750,6 +750,7 @@ export function MarketplaceClientView({ initialProducts, upcomingProducts }: Mar
               logo_url={product.logo_url}
               price_label={product.price_label}
               footer_label={product.footer_label}
+              action_label={product.action_label}
             />
           ))}
         </div>

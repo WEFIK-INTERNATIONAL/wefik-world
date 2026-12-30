@@ -13,7 +13,9 @@ const read = (path: string) => fs.readFileSync(path, 'utf8');
 test('only landing pages with real products are indexable', () => {
   assert.deepEqual(getIndexablePagePaths(products).sort(), [
     '/collections/essential-wordpress-plugins-for-agencies',
+    '/free/html-templates',
     '/free/wordpress-plugins',
+    '/html-templates',
     '/wordpress-plugins',
     '/wordpress-plugins/for-security',
   ]);

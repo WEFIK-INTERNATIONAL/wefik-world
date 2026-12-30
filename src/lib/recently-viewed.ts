@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ProductData } from '@/lib/data/products';
 
 const RECENTLY_VIEWED_KEY = 'wefik_recently_viewed_v1';
@@ -20,21 +20,19 @@ export function recordProductView(product: ProductData) {
 }
 
 export function useRecentlyViewed(excludeProductId?: string) {
-  const [items] = useState<ProductData[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const raw = window.localStorage.getItem(RECENTLY_VIEWED_KEY);
-      if (raw) {
-        const parsed: ProductData[] = JSON.parse(raw);
-        return excludeProductId
-          ? parsed.filter((item) => item.id !== excludeProductId)
-          : parsed;
-      }
-      return [];
-    } catch {
-      return [];
-    }
-  });
+  // Empty on the server and in the first browser render, so the two match
+  const [items, setItems] = useState<ProductData[]>([]);
 
-  return items;
+  useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(RECENTLY_VIEWED_KEY);
+        if (raw) setItems(JSON.parse(raw) as ProductData[]);
+      } catch {
+        // Unreadable or blocked storage: show nothing
+      }
+    });
+  }, []);
+
+  return items.filter((item) => item.id !== excludeProductId);
 }

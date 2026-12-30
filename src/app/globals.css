@@ -649,6 +649,11 @@ details > summary::-webkit-details-marker {
 [data-product="weschool"] { --product: #143A30; --on-product: #FFFFFF; }
 [data-product="dev-docs"] { --product: #0B63CE; --on-product: #FFFFFF; }
 [data-product="zueat"] { --product: #EA580C; --on-product: #160800; }
+[data-product="forge-gym-template"] { --product: #FF4A1C; --on-product: #15130F; }
+[data-product="meadow-school-template"] { --product: #1F4BD8; --on-product: #FFFFFF; }
+[data-product="tend-clinic-template"] { --product: #12463F; --on-product: #F4F8F5; }
+[data-product="crumb-cafe-template"] { --product: #FFD9E0; --on-product: #4B1023; }
+[data-product="site-checkup-agency"] { --product: #2563EB; --on-product: #FFFFFF; }
 
 .product-panel {
   background: var(--product);

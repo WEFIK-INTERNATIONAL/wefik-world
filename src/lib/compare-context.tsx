@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ProductData } from '@/lib/data/products';
 import { toast } from 'sonner';
 
@@ -21,15 +21,19 @@ const COMPARE_STORAGE_KEY = 'wefik_compare_items_v1';
 const MAX_COMPARE_ITEMS = 3;
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
-  const [compareItems, setCompareItems] = useState<ProductData[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const stored = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      return stored ? (JSON.parse(stored) as ProductData[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  // Starts empty on the server and in the first browser render, so the two match
+  const [compareItems, setCompareItems] = useState<ProductData[]>([]);
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        const stored = window.localStorage.getItem(COMPARE_STORAGE_KEY);
+        if (stored) setCompareItems(JSON.parse(stored) as ProductData[]);
+      } catch {
+        // Unreadable or blocked storage: carry on with an empty list
+      }
+    });
+  }, []);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
 
   const saveItems = (items: ProductData[]) => {

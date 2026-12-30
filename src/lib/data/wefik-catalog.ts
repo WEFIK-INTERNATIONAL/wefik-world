@@ -12,7 +12,7 @@
  */
 
 /** When the facts below were last checked. Update it with them: the sitemap uses it as the last-changed date. */
-export const CATALOG_CHECKED_AT = '2026-12-29T00:00:00.000Z';
+export const CATALOG_CHECKED_AT = '2026-12-30T00:00:00.000Z';
 
 export type ProductStage = 'live' | 'building' | 'planned';
 
@@ -35,7 +35,25 @@ export interface WefikProduct {
   stage: ProductStage;
   /** Short plain statement of what a visitor can do today. */
   stageNote: string;
-  price: 'free' | 'unlisted';
+  price: 'free' | 'unlisted' | 'paid';
+  /** In paise, for paid products. The database price wins as soon as the product has a row. */
+  priceInr?: number;
+  /**
+   * Set only when the files come from this shop, after a purchase or a free
+   * claim. Everything else is downloaded, installed or opened on its own site,
+   * so it must never show "Claim license".
+   */
+  delivery?: 'store';
+  /** What the card says: the verb for the button and a short note beside it. */
+  action: { verb: 'Install' | 'Download' | 'Open' | 'Play' | 'Buy' | 'Enquire' | 'View'; note: string };
+  /** How to get going, in order. */
+  steps?: string[];
+  /** Page to show in the live preview. */
+  demoUrl?: string;
+  /** What is inside the download. */
+  contents?: string[];
+  /** Slugs of the products in a bundle. */
+  includes?: string[];
   tagline: string;
   /** Search title, without the site name. About 45 characters. */
   seoTitle: string;
@@ -61,6 +79,8 @@ const CATEGORY = {
   business: { name: 'Business Apps', slug: 'business-apps' },
   kids: { name: 'Learning & Kids', slug: 'learning-kids' },
   developer: { name: 'Developer Tools', slug: 'developer-tools' },
+  templates: { name: 'Website Templates', slug: 'html-templates' },
+  bundles: { name: 'Bundles', slug: 'bundles' },
 } as const;
 
 const logo = (slug: string, file = 'logo.svg') => `/images/products/${slug}/${file}`;
@@ -78,8 +98,15 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     name: 'KuraCode',
     category: CATEGORY.browser,
     stage: 'live',
-    stageNote: 'Free to install. Pro features are free during early access.',
+    stageNote: 'Free. The web app needs no installing. Pro features are free during early access.',
     price: 'free',
+    action: { verb: 'Install', note: 'Free extension' },
+    steps: [
+      'Download the file for Chrome, Edge or Firefox. KuraCode is not in the browser stores yet, so this takes a few more clicks.',
+      'In Chrome or Edge, unpack it, open the extensions page and switch on Developer mode.',
+      'Press Load unpacked, choose the folder, then pin KuraCode.',
+      'In Firefox, load the file as a temporary add-on. Firefox removes it when it closes; your snippets come back when you load it again.',
+    ],
     tagline: 'Save code from any page in one click, together with the place it came from.',
     seoTitle: 'KuraCode: Browser Extension for Code Snippets',
     seoDescription:
@@ -91,9 +118,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
       shot('kuracode-extension', 2, 'KuraCode library with a saved Python snippet, its tags and its source page', 'The library, with sample snippets'),
       shot('kuracode-extension', 3, 'KuraCode Save button on code blocks', 'One click saves a cleaned-up snippet'),
     ],
-    primaryLink: { label: 'Get KuraCode', href: 'https://kuracode.wefik.world/download' },
+    primaryLink: { label: 'Install KuraCode', href: 'https://kuracode.wefik.world/download' },
     links: [
-      { label: 'Product site', href: 'https://kuracode.wefik.world/' },
+      { label: 'Open the web app', href: 'https://kuracode.wefik.world/app' },
       { label: 'Guide', href: 'https://kuracode.wefik.world/docs' },
     ],
     problem:
@@ -122,6 +149,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Free plugin, with a demo that runs in your browser.',
     price: 'free',
+    action: { verb: 'Install', note: 'Free plugin' },
+    steps: [
+      'Download the ZIP. Do not unpack it.',
+      'In WordPress, open Plugins, Add New, then Upload Plugin.',
+      'Choose the ZIP, install it and activate it.',
+    ],
     tagline: 'The WordPress file manager with an undo button.',
     seoTitle: 'Mimic Manager: WordPress File Manager with Undo',
     seoDescription:
@@ -132,12 +165,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
       shot('mimic-manager', 1, 'Mimic Manager home page: The WordPress file manager with an undo button', 'mimicmanager.wefik.world'),
       shot('mimic-manager', 2, 'Mimic Manager explaining that a bad edit undoes itself', 'A bad PHP edit rolls itself back'),
     ],
-    primaryLink: { label: 'Download free', href: 'https://mimicmanager.wefik.world/' },
+    primaryLink: { label: 'Download the plugin', href: 'https://mimicmanager.wefik.world/demo/mimic-manager.zip' },
     links: [
-      {
-        label: 'Guide: restore deleted files',
-        href: 'https://mimicmanager.wefik.world/guides/restore-deleted-wordpress-files',
-      },
+      { label: 'Try the live demo', href: 'https://mimicmanager.wefik.world/' },
     ],
     problem:
       'Editing a live WordPress site over FTP means one missing semicolon can take the whole site down, including the dashboard you would use to fix it.',
@@ -165,6 +195,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Free download for Windows and macOS.',
     price: 'free',
+    action: { verb: 'Download', note: 'Free, Windows and Mac' },
+    steps: [
+      'Download the file for your computer: Windows, Mac with Apple Silicon, or Mac with Intel.',
+      'Run it. Windows and macOS may warn you because the app is not code-signed yet; the install guide shows what to click.',
+      'On first start WeClip fetches its video tools, about 150 MB. After that it works offline.',
+    ],
     tagline: 'Turns long videos and live streams into vertical shorts, on your own computer.',
     seoTitle: 'WeClip: AI Video Clipper for Windows & macOS',
     seoDescription:
@@ -175,8 +211,8 @@ export const WEFIK_CATALOG: WefikProduct[] = [
       shot('weclip', 1, 'WeClip home page: Your fastest path from long video to Shorts', 'weclip.wefik.in'),
       shot('weclip', 2, 'WeClip editor with source framing, vertical preview, layouts and timeline', 'The WeClip editor'),
     ],
-    primaryLink: { label: 'Download WeClip', href: 'https://weclip.wefik.in/download/' },
-    links: [{ label: 'Product site', href: 'https://weclip.wefik.in/' }],
+    primaryLink: { label: 'Download for Windows', href: 'https://weclip.wefik.in/download/#windows' },
+    links: [{ label: 'Download for Mac', href: 'https://weclip.wefik.in/download/#mac-arm64' }],
     problem:
       'The best thirty seconds of a stream are buried in hours of footage. Finding them, reframing them for a phone and adding captions takes longer than recording did.',
     approach:
@@ -203,6 +239,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Free on WordPress.org.',
     price: 'free',
+    action: { verb: 'Install', note: 'Free plugin' },
+    steps: [
+      'In WordPress, open Plugins, then Add New.',
+      'Search for Site Checkup and press Install Now, then Activate.',
+      'Open Site Checkup in the menu and run your first scan. Nothing changes until you apply a fix.',
+    ],
     tagline: 'Finds weak spots in a WordPress site’s security and fixes them, with undo.',
     seoTitle: 'Site Checkup: WordPress Security Audit Plugin',
     seoDescription:
@@ -215,9 +257,9 @@ export const WEFIK_CATALOG: WefikProduct[] = [
       shot('site-checkup', 3, 'Site Checkup list of security checks', 'The full list of checks'),
       shot('site-checkup', 4, 'Site Checkup printable website security report', 'A report you can hand to a client'),
     ],
-    primaryLink: { label: 'Get it on WordPress.org', href: 'https://wordpress.org/plugins/genioussonu-site-checkup/' },
+    primaryLink: { label: 'Install from WordPress.org', href: 'https://wordpress.org/plugins/genioussonu-site-checkup/' },
     links: [
-      { label: 'Plugin page', href: 'https://www.genioussonu.me/plugin/genioussonu-site-checkup' },
+      { label: 'Download the ZIP', href: 'https://downloads.wordpress.org/plugin/genioussonu-site-checkup.zip' },
       { label: 'Source on GitHub', href: 'https://github.com/GeniousSonu/Site-Checkup-Pro' },
     ],
     problem:
@@ -246,6 +288,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Live. Open a shop from the WeDesk site.',
     price: 'unlisted',
+    action: { verb: 'Open', note: 'Web app' },
+    steps: [
+      'Type your shop’s name and sign up.',
+      'Print your poster, A4 for the wall or A5 for the counter.',
+      'Customers scan it, and jobs start to appear in your list.',
+    ],
     tagline: 'One QR code for your print shop’s counter. Customers scan, you print.',
     seoTitle: 'WeDesk: QR Code File Drop for Print Shops',
     seoDescription:
@@ -284,6 +332,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Live. Set up a shop in the browser.',
     price: 'unlisted',
+    action: { verb: 'Open', note: 'Web app' },
+    steps: [
+      'Choose your language: English, Hindi, Bengali or Odia.',
+      'Press Create my shop and fill in the details.',
+      'Add a product and make your first bill.',
+    ],
     tagline: 'Billing, stock and loyalty coins for small shops, even with no internet.',
     seoTitle: 'Tillivo: Offline Billing & Stock App for Shops',
     seoDescription:
@@ -291,7 +345,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     platforms: ['Installable web app'],
     logo: logo('tillivo'),
     shots: [shot('tillivo', 1, 'Tillivo welcome screen with Create my shop and Log in', 'The Tillivo start screen')],
-    primaryLink: { label: 'Create a shop', href: 'https://tillivo.pages.dev/' },
+    primaryLink: { label: 'Open Tillivo', href: 'https://tillivo.pages.dev/' },
     links: [],
     problem:
       'Small shops run on handwritten bills, a stock register nobody updates and discounts remembered by whoever is at the counter. Most billing software stops when the network does.',
@@ -317,6 +371,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Live. Your HR team creates the accounts.',
     price: 'unlisted',
+    action: { verb: 'Enquire', note: 'For companies' },
+    steps: [
+      'Ask us for a demo.',
+      'We set up your company together.',
+      'Your HR team creates the accounts and shares each person’s first password.',
+    ],
     tagline: 'Employees, attendance, leave, payroll and learning for Indian companies.',
     seoTitle: 'WEFIK HRMS: HR & Payroll for Indian Companies',
     seoDescription:
@@ -350,6 +410,12 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Free in the browser, plus an Android app.',
     price: 'free',
+    action: { verb: 'Play', note: 'Free, no ads' },
+    steps: [
+      'Play in the browser with nothing to install, or',
+      'download the Android app, or',
+      'on iPhone and iPad, open it in Safari and add it to the Home Screen.',
+    ],
     tagline: 'A learning garden for ages 3 to 9. No ads, no accounts, works offline.',
     seoTitle: 'WeKids: Free Learning Games for Ages 3 to 9',
     seoDescription:
@@ -360,8 +426,8 @@ export const WEFIK_CATALOG: WefikProduct[] = [
       shot('wekids', 1, 'WeKids welcome page: A learning garden that grows with your child', 'wekids.wefik.in'),
       shot('wekids', 2, 'WeKids home screen with maths, reading, science, puzzles, stories and music', 'The home screen children see'),
     ],
-    primaryLink: { label: 'Try WeKids', href: 'https://wekids.wefik.in/get.html' },
-    links: [{ label: 'About WeKids', href: 'https://wekids.wefik.in/welcome.html' }],
+    primaryLink: { label: 'Play in the browser', href: 'https://wekids.wefik.in/?play' },
+    links: [{ label: 'Get the Android app', href: 'https://wekids.wefik.in/get.html' }],
     problem:
       'Most free apps for small children are paid for with ads, purchases or data, and repeat the same questions until the child is bored.',
     approach:
@@ -388,6 +454,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'live',
     stageNote: 'Answering visitors on wefik.in today. We set it up for you.',
     price: 'unlisted',
+    action: { verb: 'Enquire', note: 'Set up with us' },
     tagline: 'An AI assistant for your website that hands over to your team when needed.',
     seoTitle: 'WeFu: AI Chat Assistant for Your Website',
     seoDescription:
@@ -420,6 +487,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'building',
     stageNote: 'The app works. The public download is not open yet.',
     price: 'free',
+    action: { verb: 'View', note: 'Not released yet' },
     tagline: 'GST invoices, quotations, stock and returns, on your own computer.',
     seoTitle: 'WEBILL: Offline GST Billing Software',
     seoDescription:
@@ -455,6 +523,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'building',
     stageNote: 'Works end to end in development. Not deployed yet.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Not released yet' },
     tagline: 'Post once, hire anywhere: a job marketplace, applicant tracker and careers widget.',
     seoTitle: 'wefikHire: Job Board & Applicant Tracker',
     seoDescription:
@@ -489,6 +558,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'building',
     stageNote: 'Built and tested. Waiting for WhatsApp approval and a pilot school.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Looking for a pilot school' },
     tagline: 'A teacher marks a child absent. Minutes later the parents are asked about it on WhatsApp.',
     seoTitle: 'WeSchool: Absence Alerts on WhatsApp',
     seoDescription:
@@ -523,6 +593,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'building',
     stageNote: 'Command-line tools built and in use on our own sites. No public app yet.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Not released yet' },
     tagline: 'Checks whether AI search can read and cite your website, and says what to change.',
     seoTitle: 'WeRank: Check If AI Search Can Cite Your Site',
     seoDescription:
@@ -552,6 +623,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'building',
     stageNote: 'The site is online. The first reference pages are still being written.',
     price: 'free',
+    action: { verb: 'View', note: 'Early days' },
     tagline: 'A technical reference where every page says when it was checked and against which version.',
     seoTitle: 'WEFIK Dev Docs: Dated Technical Reference',
     seoDescription:
@@ -582,6 +654,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'planned',
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Planned' },
     tagline: 'QR ordering and a kitchen screen for sit-down restaurants.',
     seoTitle: 'ZuEat: QR Ordering for Restaurants',
     seoDescription:
@@ -609,6 +682,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'planned',
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Planned' },
     tagline: 'The waiting room, moved to the customer’s phone.',
     seoTitle: 'WeQueue: Live Queue for Walk-in Businesses',
     seoDescription:
@@ -634,6 +708,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'planned',
     stageNote: 'Designed, not built yet. Talk to us if you want to help shape it.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Planned' },
     tagline: 'Loyalty cards that live in Apple Wallet and Google Wallet.',
     seoTitle: 'WeLoyal: Loyalty Cards in Phone Wallets',
     seoDescription:
@@ -659,6 +734,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     stage: 'planned',
     stageNote: 'On paper only, and waiting on a privacy and legal review.',
     price: 'unlisted',
+    action: { verb: 'View', note: 'Planned' },
     tagline: 'Event photos delivered to the guests who are in them.',
     seoTitle: 'WeShots: Event Photo Galleries for Guests',
     seoDescription:
@@ -677,6 +753,301 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     facts: [{ label: 'Status', value: 'Planning, pending review' }],
     audience: 'Wedding and event photographers.',
   },
+  {
+    slug: 'forge-gym-template',
+    name: 'Forge',
+    category: CATEGORY.templates,
+    stage: 'live',
+    stageNote: 'One-time payment. Try every page in the live preview first.',
+    price: 'paid',
+    priceInr: 99900,
+    delivery: 'store',
+    action: { verb: 'Buy', note: 'Website template' },
+    steps: [
+      'Open index.html to see the site. There is nothing to build or install.',
+      'Change the text in the HTML files, and the colours in one block at the top of style.css.',
+      'Upload the folder to any web host.',
+    ],
+    tagline: 'A bold five-page website for gyms and strength clubs.',
+    seoTitle: 'Forge: Gym Website Template in HTML & CSS',
+    seoDescription:
+      'A five-page gym website template with a filterable class timetable, monthly and yearly prices and a free trial form. Plain HTML, CSS and JavaScript.',
+    platforms: ['HTML', 'CSS', 'JavaScript'],
+    logo: logo('forge-gym-template'),
+    demoUrl: '/demos/gym/index.html',
+    shots: [
+      shot('forge-gym-template', 1, 'Forge gym template home page: Get strong. Stay strong.', 'Home'),
+      shot('forge-gym-template', 2, 'Forge class timetable with filters', 'Class timetable'),
+      shot('forge-gym-template', 3, 'Forge membership plans with a monthly and yearly switch', 'Memberships'),
+      shot('forge-gym-template', 4, 'Forge coaches page', 'Coaches'),
+    ],
+    links: [],
+    problem: 'Most gym sites hide the two things people look for, class times and prices, behind a contact form.',
+    approach: 'Forge puts both one tap away. The timetable filters by type and time of day, prices switch between monthly and yearly, and every page leads to a free trial.',
+    features: [
+      { title: 'Filterable timetable', body: 'Visitors narrow classes by type, morning, evening or weekend.' },
+      { title: 'Price switch', body: 'Show monthly and yearly prices in the same place.' },
+      { title: 'Open now', body: 'Reads your hours and says whether the gym is open.' },
+      { title: 'No framework', body: 'Plain HTML, CSS and JavaScript. No build step and no subscription.' },
+      { title: 'Easy to recolour', body: 'Every colour and font sits in one block at the top of the stylesheet.' },
+      { title: 'Checked for accessibility', body: 'Every page passes automated WCAG 2.1 AA checks, on phone and desktop.' },
+    ],
+    contents: [
+      'Five pages: Home, Classes, Memberships, Coaches, Contact',
+      'One stylesheet and one small script',
+      'README with editing, form and launch steps',
+      'Font files and their licences',
+    ],
+    facts: [
+      { label: 'Libraries', value: 'None' },
+      { label: 'Fonts', value: 'Included, under the SIL Open Font License' },
+      { label: 'Photos', value: 'Not included. Drawings mark where yours go' },
+    ],
+    audience: 'Gyms, strength clubs and personal trainers.',
+  },
+  {
+    slug: 'meadow-school-template',
+    name: 'Meadow',
+    category: CATEGORY.templates,
+    stage: 'live',
+    stageNote: 'One-time payment. Try every page in the live preview first.',
+    price: 'paid',
+    priceInr: 99900,
+    delivery: 'store',
+    action: { verb: 'Buy', note: 'Website template' },
+    steps: [
+      'Open index.html to see the site. There is nothing to build or install.',
+      'Change the text in the HTML files, and the colours in one block at the top of style.css.',
+      'Upload the folder to any web host.',
+    ],
+    tagline: 'A cheerful five-page website for schools and nurseries.',
+    seoTitle: 'Meadow: School Website Template in HTML & CSS',
+    seoDescription:
+      'A cheerful five-page school website template with admissions steps, a fees table, a filterable calendar and a visit form. Plain HTML, CSS and JavaScript.',
+    platforms: ['HTML', 'CSS', 'JavaScript'],
+    logo: logo('meadow-school-template'),
+    demoUrl: '/demos/school/index.html',
+    shots: [
+      shot('meadow-school-template', 1, 'Meadow school template home page with colourful tile illustrations', 'Home'),
+      shot('meadow-school-template', 2, 'Meadow learning page with three stages', 'Learning'),
+      shot('meadow-school-template', 3, 'Meadow admissions page with four steps and fees', 'Admissions'),
+      shot('meadow-school-template', 4, 'Meadow school life page with clubs and calendar', 'School life'),
+    ],
+    links: [],
+    problem: 'Parents visit a school website to find fees, dates and how to apply. They often leave with a PDF from two years ago.',
+    approach: 'Meadow answers those questions on the page: four admission steps, one clear fees table, and a calendar parents can filter by terms, holidays or events.',
+    features: [
+      { title: 'Admissions in four steps', body: 'From first visit to first day, with the documents to bring.' },
+      { title: 'Filterable calendar', body: 'Terms, holidays and events in one list.' },
+      { title: 'Drawn from tiles', body: 'A set of illustrations you can recolour and rearrange.' },
+      { title: 'No framework', body: 'Plain HTML, CSS and JavaScript. No build step and no subscription.' },
+      { title: 'Easy to recolour', body: 'Every colour and font sits in one block at the top of the stylesheet.' },
+      { title: 'Checked for accessibility', body: 'Every page passes automated WCAG 2.1 AA checks, on phone and desktop.' },
+    ],
+    contents: [
+      'Five pages: Home, Learning, Admissions, School life, Contact',
+      'One stylesheet and one small script',
+      'README with editing, form and launch steps',
+      'Font files and their licences',
+    ],
+    facts: [
+      { label: 'Libraries', value: 'None' },
+      { label: 'Fonts', value: 'Included, under the SIL Open Font License' },
+      { label: 'Photos', value: 'Not included. Drawings mark where yours go' },
+    ],
+    audience: 'Schools, nurseries and coaching centres.',
+  },
+  {
+    slug: 'tend-clinic-template',
+    name: 'Tend',
+    category: CATEGORY.templates,
+    stage: 'live',
+    stageNote: 'One-time payment. Try every page in the live preview first.',
+    price: 'paid',
+    priceInr: 99900,
+    delivery: 'store',
+    action: { verb: 'Buy', note: 'Website template' },
+    steps: [
+      'Open index.html to see the site. There is nothing to build or install.',
+      'Change the text in the HTML files, and the colours in one block at the top of style.css.',
+      'Upload the folder to any web host.',
+    ],
+    tagline: 'A calm five-page website for clinics and doctors.',
+    seoTitle: 'Tend: Clinic Website Template in HTML & CSS',
+    seoDescription:
+      'A calm five-page clinic website template with services and fees, doctor profiles, opening hours and an appointment form. Plain HTML, CSS, JavaScript.',
+    platforms: ['HTML', 'CSS', 'JavaScript'],
+    logo: logo('tend-clinic-template'),
+    demoUrl: '/demos/clinic/index.html',
+    shots: [
+      shot('tend-clinic-template', 1, 'Tend clinic template home page: A doctor who has time for you', 'Home'),
+      shot('tend-clinic-template', 2, 'Tend services and fees page', 'Services and fees'),
+      shot('tend-clinic-template', 3, 'Tend doctors page with filters', 'Doctors'),
+      shot('tend-clinic-template', 4, 'Tend appointment request page', 'Appointments'),
+    ],
+    links: [],
+    problem: 'Somebody who feels unwell should not have to hunt for a phone number, a price or whether you are open.',
+    approach: 'Tend keeps the phone number, address and opening status right under the headline. Fees are listed openly, and the appointment form asks only what a receptionist needs.',
+    features: [
+      { title: 'Appointment requests', body: 'Day, time and doctor, without asking for symptoms online.' },
+      { title: 'Doctor directory', body: 'Filter by speciality, with working days for each doctor.' },
+      { title: 'Fees in the open', body: 'A clear list of visits, tests and prices.' },
+      { title: 'No framework', body: 'Plain HTML, CSS and JavaScript. No build step and no subscription.' },
+      { title: 'Easy to recolour', body: 'Every colour and font sits in one block at the top of the stylesheet.' },
+      { title: 'Checked for accessibility', body: 'Every page passes automated WCAG 2.1 AA checks, on phone and desktop.' },
+    ],
+    contents: [
+      'Five pages: Home, Services, Doctors, Appointments, Contact',
+      'One stylesheet and one small script',
+      'README with editing, form and launch steps',
+      'Font files and their licences',
+    ],
+    facts: [
+      { label: 'Libraries', value: 'None' },
+      { label: 'Fonts', value: 'Included, under the SIL Open Font License' },
+      { label: 'Photos', value: 'Not included. Drawings mark where yours go' },
+    ],
+    audience: 'Clinics, dentists, physiotherapists and small practices.',
+  },
+  {
+    slug: 'crumb-cafe-template',
+    name: 'Crumb',
+    category: CATEGORY.templates,
+    stage: 'live',
+    stageNote: 'Free download. Use it on as many websites as you like.',
+    price: 'free',
+    delivery: 'store',
+    action: { verb: 'Download', note: 'Free template' },
+    steps: [
+      'Open index.html to see the site. There is nothing to build or install.',
+      'Change the text in the HTML files, and the colours in one block at the top of style.css.',
+      'Upload the folder to any web host.',
+    ],
+    tagline: 'A free one-page website for cafes and bakeries.',
+    seoTitle: 'Crumb: Free Cafe Website Template in HTML',
+    seoDescription:
+      'A free one-page cafe website template with a filterable menu, opening hours and a table booking form. Plain HTML, CSS and JavaScript, ready to edit.',
+    platforms: ['HTML', 'CSS', 'JavaScript'],
+    logo: logo('crumb-cafe-template'),
+    demoUrl: '/demos/cafe/index.html',
+    shots: [
+      shot('crumb-cafe-template', 1, 'Crumb cafe template home page: There is always cake', 'The top of the page'),
+      shot('crumb-cafe-template', 2, 'Crumb cafe menu with filters', 'The menu'),
+    ],
+    primaryLink: { label: 'Download the ZIP', href: '/downloads/crumb-cafe-template-1.0.0.zip' },
+    links: [],
+    problem: 'A small cafe needs a menu, opening hours and a way to book. It does not need a monthly website bill.',
+    approach: 'Crumb fits all of it on one page you can edit in an afternoon. It is the same quality as our paid templates, so you can see how we work before you buy one.',
+    features: [
+      { title: 'Menu with filters', body: 'Drinks, bakes, plates and vegan dishes.' },
+      { title: 'Table bookings', body: 'A short form that opens in your email, or posts to a form service.' },
+      { title: 'Open now', body: 'Reads your hours and tells visitors whether to come.' },
+      { title: 'No framework', body: 'Plain HTML, CSS and JavaScript. No build step and no subscription.' },
+      { title: 'Easy to recolour', body: 'Every colour and font sits in one block at the top of the stylesheet.' },
+      { title: 'Checked for accessibility', body: 'Every page passes automated WCAG 2.1 AA checks, on phone and desktop.' },
+    ],
+    contents: [
+      'One page with menu, story, hours and bookings',
+      'One stylesheet and one small script',
+      'README with editing, form and launch steps',
+      'Font files and their licences',
+    ],
+    facts: [
+      { label: 'Libraries', value: 'None' },
+      { label: 'Fonts', value: 'Included, under the SIL Open Font License' },
+      { label: 'Photos', value: 'Not included. Drawings mark where yours go' },
+    ],
+    audience: 'Cafes, bakeries and food trucks.',
+  },
+  {
+    slug: 'local-business-bundle',
+    name: 'Local Business Bundle',
+    category: CATEGORY.bundles,
+    stage: 'live',
+    stageNote: 'One-time payment. Each template also has its own live preview.',
+    price: 'paid',
+    priceInr: 249900,
+    delivery: 'store',
+    action: { verb: 'Buy', note: 'Three templates' },
+    includes: ['forge-gym-template', 'meadow-school-template', 'tend-clinic-template'],
+    tagline: 'The gym, school and clinic templates together, for less than buying each one.',
+    seoTitle: 'Local Business Website Template Bundle',
+    seoDescription:
+      'Three HTML website templates in one bundle: Forge for gyms, Meadow for schools and Tend for clinics. Fifteen pages, one payment, no subscription.',
+    platforms: ['HTML', 'CSS', 'JavaScript'],
+    shots: [shot('local-business-bundle', 1, 'Home pages of the gym, school and clinic website templates', 'Tend, Meadow and Forge')],
+    links: [],
+    problem:
+      'If you build websites for local businesses, every client is a different trade, and starting from a blank page each time eats the budget.',
+    approach:
+      'The bundle gives you three finished starting points with the same file structure. Learn one and you know them all, but no two of your clients end up with the same-looking site.',
+    features: [
+      { title: 'Fifteen pages', body: 'Five each for a gym, a school and a clinic.' },
+      { title: 'Three separate licenses', body: 'Each template gets its own key, so you can use them for different clients.' },
+      { title: 'One way of working', body: 'Same structure, same script, same way to change colours and forms.' },
+    ],
+    facts: [
+      { label: 'Payment', value: 'Once' },
+      { label: 'Download', value: 'Each template as its own ZIP, from your dashboard' },
+    ],
+    audience: 'Freelancers and agencies who build for local businesses.',
+  },
+  {
+    slug: 'site-checkup-agency',
+    name: 'Site Checkup Agency',
+    category: CATEGORY.wordpress,
+    stage: 'planned',
+    stageNote: 'A paid add-on we are planning. The free plugin stays complete without it.',
+    price: 'unlisted',
+    action: { verb: 'View', note: 'Pro add-on' },
+    tagline: 'The Pro add-on to Site Checkup, for teams who look after many WordPress sites.',
+    seoTitle: 'Site Checkup Agency: WordPress Security Pro',
+    seoDescription:
+      'A planned Pro add-on for Site Checkup: one dashboard for all client sites, automatic vulnerability alerts and reports with your own logo. Not out yet.',
+    platforms: ['WordPress'],
+    logo: logo('site-checkup'),
+    shots: [],
+    links: [{ label: 'See the free plugin', href: '/products/site-checkup' }],
+    problem:
+      'Site Checkup looks after one site at a time. An agency with forty clients still has to open forty dashboards, and send forty reports by hand.',
+    approach:
+      'The add-on will bring every client site into one place and do the repeating work on a schedule. It will be a separate plugin, so nothing in the free version is taken away or locked.',
+    features: [
+      { title: 'All sites in one view', body: 'Central management across your client sites.' },
+      { title: 'Vulnerability alerts', body: 'Checks in the background, with email or Slack alerts.' },
+      { title: 'Your logo on reports', body: 'White-label reports, sent to clients every week or month.' },
+      { title: 'Your own checklist', body: 'Add the steps your agency always does, with your own notes.' },
+    ],
+    facts: [{ label: 'Status', value: 'Planning. Features may change before release' }],
+    audience: 'Agencies and freelancers with WordPress care plans.',
+  },
+  {
+    slug: 'agency-pack',
+    name: 'Agency Pack',
+    category: CATEGORY.bundles,
+    stage: 'planned',
+    stageNote: 'Opens for sale when Site Checkup Agency is ready.',
+    price: 'unlisted',
+    action: { verb: 'View', note: 'Pro bundle' },
+    includes: ['site-checkup-agency', 'forge-gym-template', 'meadow-school-template', 'tend-clinic-template'],
+    tagline: 'Build client sites and look after them: every paid template plus the Pro security add-on.',
+    seoTitle: 'Agency Pack: Templates & WordPress Pro Bundle',
+    seoDescription:
+      'A planned bundle for web agencies: all three business website templates plus the Site Checkup Agency add-on for WordPress. Not on sale yet.',
+    platforms: ['HTML', 'WordPress'],
+    shots: [],
+    links: [{ label: 'See the template bundle', href: '/products/local-business-bundle' }],
+    problem: 'Agencies buy tools one at a time, from different sellers, with different license rules for each.',
+    approach:
+      'One purchase from one maker: the templates to start a client’s website, and the add-on to keep their WordPress site safe afterwards.',
+    features: [
+      { title: 'All paid templates', body: 'Forge, Meadow and Tend.' },
+      { title: 'Site Checkup Agency', body: 'The Pro add-on, once it is released.' },
+      { title: 'One license to read', body: 'The same terms for everything in the pack.' },
+    ],
+    facts: [{ label: 'Status', value: 'Planning. Price announced at release' }],
+    audience: 'Web agencies and busy freelancers.',
+  },
 ];
 
 export const LIVE_CATALOG = WEFIK_CATALOG.filter((p) => p.stage === 'live');
@@ -685,7 +1056,7 @@ export const UPCOMING_CATALOG = WEFIK_CATALOG.filter((p) => p.stage !== 'live');
 export const STAGE_LABEL: Record<ProductStage, string> = {
   live: 'Live',
   building: 'In progress',
-  planned: 'Planned',
+  planned: 'Coming soon',
 };
 
 export function getCatalogProduct(slug: string): WefikProduct | undefined {

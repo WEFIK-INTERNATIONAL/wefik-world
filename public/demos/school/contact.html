@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and visits | Meadow School</title>
+  <meta name="description" content="Book a visit to Meadow School or contact the school office.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/images/favicon.svg" alt="" width="40" height="40"> Meadow School</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Learning</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="school-life.html">School life</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="btn" href="contact.html#visit">Book a visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head"><div class="wrap"><h1>Come and see us</h1><p class="lead">Visits run on school days at 09:30 and last about an hour. Children are welcome.</p></div></section>
+    <section class="section"><div class="wrap two" id="visit">
+      <form class="panel" data-form data-mailto="office@example.com" data-subject="School visit request">
+        <div class="form-grid">
+          <div class="field">
+            <label for="parent">Your name</label>
+            <input id="parent" name="Your name" type="text" required autocomplete="name" aria-describedby="parent-error">
+            <p class="field-error" id="parent-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="Phone" type="tel" required autocomplete="tel" aria-describedby="phone-error">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" required autocomplete="email" aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="stage">Stage</label>
+            <select id="stage" name="Stage" required>
+              <option value="">Choose one</option>
+              <option>Early years</option>
+              <option>Primary</option>
+              <option>Middle and secondary</option>
+            </select>
+            <p class="field-error" id="stage-error"></p>
+          </div>
+          <div class="field">
+            <label for="date">A day that suits you</label>
+            <input id="date" name="A day that suits you" type="date" required data-from-today aria-describedby="date-error">
+            <p class="field-error" id="date-error"></p>
+          </div>
+          <div class="field">
+            <label for="child">Child’s age</label>
+            <input id="child" name="Child’s age" type="number" required min="2" max="17" aria-describedby="child-error">
+            <p class="field-error" id="child-error"></p>
+          </div>
+          <div class="field wide">
+            <label for="msg">What would you like to see? (optional)</label>
+            <textarea id="msg" name="What would you like to see?" aria-describedby="msg-error"></textarea>
+            <p class="field-error" id="msg-error"></p>
+          </div>
+        </div>
+        <button class="btn" type="submit">Ask for a visit</button>
+        <p class="form-status" role="status" data-form-status></p>
+      </form>
+      <div><h2>School office</h2><p style="margin-top:1.25rem">4 Garden Road, Your City<br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="mailto:office@example.com">office@example.com</a></p><p style="margin-top:1.25rem">Monday to Friday, 08:00 to 15:30<br>Saturday, 09:00 to 12:00</p><h3 style="margin-top:2.5rem">If your child is absent</h3><p style="margin-top:.5rem">Call or message the office before 09:00. If we do not hear from you, we will call you.</p></div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="strip" aria-hidden="true"><svg class="mosaic" viewBox="0 0 1200 100" aria-hidden="true"><g transform="translate(0 0)"><rect width="100" height="100" fill="#FFC83A"/><path d="M0 0a100 100 0 0 1 100 100H0z" fill="#F2603F"/></g><g transform="translate(100 0)"><rect width="100" height="100" fill="#1F4BD8"/><circle cx="50" cy="50" r="22" fill="#FFC83A"/><g stroke="#FFC83A" stroke-width="7" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g></g><g transform="translate(200 0)"><rect width="100" height="100" fill="#F8B4C8"/><path d="M50 88V46" stroke="#1C8C5E" stroke-width="7" stroke-linecap="round"/><path d="M50 60C22 60 14 40 16 22c22 0 34 14 34 38zM50 48c0-22 12-34 34-34 2 20-8 34-34 34z" fill="#1C8C5E"/></g><g transform="translate(300 0)"><rect width="100" height="100" fill="#F2603F"/><path d="M15 100V50a35 35 0 0 1 70 0v50z" fill="#FFC83A"/></g><g transform="translate(400 0)"><rect width="100" height="100" fill="#1C8C5E"/><circle cx="20" cy="20" r="8" fill="#FFFFFF"/><circle cx="20" cy="50" r="8" fill="#FFFFFF"/><circle cx="20" cy="80" r="8" fill="#FFFFFF"/><circle cx="50" cy="20" r="8" fill="#FFFFFF"/><circle cx="50" cy="50" r="8" fill="#FFFFFF"/><circle cx="50" cy="80" r="8" fill="#FFFFFF"/><circle cx="80" cy="20" r="8" fill="#FFFFFF"/><circle cx="80" cy="50" r="8" fill="#FFFFFF"/><circle cx="80" cy="80" r="8" fill="#FFFFFF"/></g><g transform="translate(500 0)"><rect width="100" height="100" fill="#FFC83A"/><path d="M0 100V75h25V50h25V25h25V0h25v100z" fill="#1F4BD8"/></g><g transform="translate(600 0)"><rect width="100" height="100" fill="#F8B4C8"/><circle cx="50" cy="52" r="32" fill="#1F4BD8"/><circle cx="39" cy="47" r="4.5" fill="#F8B4C8"/><circle cx="61" cy="47" r="4.5" fill="#F8B4C8"/><path d="M36 60c6 9 22 9 28 0" stroke="#F8B4C8" stroke-width="6" stroke-linecap="round" fill="none"/></g><g transform="translate(700 0)"><rect width="100" height="100" fill="#F2603F"/><path d="M50 32c-10-9-24-10-36-8v48c12-2 26-1 36 8 10-9 24-10 36-8V24c-12-2-26-1-36 8z" fill="#FFFFFF"/><path d="M50 32v48" stroke="#F2603F" stroke-width="5"/></g><g transform="translate(800 0)"><rect width="100" height="100" fill="#1C8C5E"/><path d="M0 0a100 100 0 0 1 100 100H0z" fill="#FFC83A"/></g><g transform="translate(900 0)"><rect width="100" height="100" fill="#1F4BD8"/><circle cx="50" cy="50" r="34" fill="#FFFFFF"/><path d="M50 16v68M16 50h68M27 25c14 14 14 36 0 50M73 25c-14 14-14 36 0 50" stroke="#1F4BD8" stroke-width="4" fill="none"/></g><g transform="translate(1000 0)"><rect width="100" height="100" fill="#FFC83A"/><path d="M15 100V50a35 35 0 0 1 70 0v50z" fill="#1C8C5E"/></g><g transform="translate(1100 0)"><rect width="100" height="100" fill="#F8B4C8"/><circle cx="50" cy="50" r="22" fill="#F2603F"/><g stroke="#F2603F" stroke-width="7" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g></g></svg></div>
+    <div class="wrap footer-cols">
+      <address><strong>Meadow School</strong><br>4 Garden Road, Your City<br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="mailto:office@example.com">office@example.com</a></address>
+      <div><strong>School office</strong><br>Monday to Friday, 08:00 to 15:30<br>Saturday, 09:00 to 12:00</div>
+      <ul><li><a href="admissions.html">Admissions and fees</a></li><li><a href="school-life.html#calendar">Term dates</a></li><li><a href="academics.html">What we teach</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <p class="wrap footer-legal">© <span data-year>2026</span> Meadow School</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

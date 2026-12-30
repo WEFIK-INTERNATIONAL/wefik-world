@@ -5,7 +5,7 @@ import { TransitionLink } from '@/components/transitions/transition-link';
 import { SafeImage } from '@/components/ui/safe-image';
 import { ProductLogo } from '@/components/marketplace/product-logo';
 import { DEFAULT_BLUR_DATA_URL } from '@/lib/image-placeholder';
-import { Layout, Plug, Code2, Layers, Package, ArrowUpRight } from 'lucide-react';
+import { Layout, Plug, Code2, Layers, Package, ArrowUpRight, Download, ShoppingBag, Play, MonitorPlay, MessageCircle, type LucideIcon } from 'lucide-react';
 
 export interface ProductCardProps {
   id: string;
@@ -28,6 +28,7 @@ export interface ProductCardProps {
   /** Shown in place of the price, e.g. "Live" or "Planned". */
   price_label?: string;
   footer_label?: string;
+  action_label?: string;
   isWishlisted?: boolean;
   layout?: 'vertical' | 'horizontal';
   priority?: boolean;
@@ -65,6 +66,15 @@ function CategoryIcon({ slug }: { slug?: string }) {
   }
 }
 
+const ACTION_ICONS: Record<string, LucideIcon> = {
+  Install: Download,
+  Download,
+  Buy: ShoppingBag,
+  Play,
+  Preview: MonitorPlay,
+  Enquire: MessageCircle,
+};
+
 export function ProductCard({
   title,
   slug,
@@ -78,6 +88,7 @@ export function ProductCard({
   logo_url,
   price_label,
   footer_label,
+  action_label,
   layout = 'vertical',
   priority = false,
   sizes,
@@ -89,6 +100,7 @@ export function ProductCard({
   const priceText = price_label || formatPrice(price_inr, is_free);
   const isFreeProduct = !price_label && (is_free || price_inr <= 0);
   const chips = tech_stack.filter(Boolean).slice(0, layout === 'horizontal' ? 4 : 3);
+  const ActionIcon = (action_label && ACTION_ICONS[action_label]) || ArrowUpRight;
   const isHorizontal = layout === 'horizontal';
   const imageSizes =
     sizes ||
@@ -185,8 +197,8 @@ export function ProductCard({
           {footer_label || (isFreeProduct ? 'Free download' : 'Commercial license')}
         </span>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
-          {isFreeProduct && !footer_label ? 'Get it' : 'View'}
-          <ArrowUpRight
+          {action_label || (isFreeProduct ? 'Get it' : 'View')}
+          <ActionIcon
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />

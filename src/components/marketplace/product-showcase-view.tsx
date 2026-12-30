@@ -1,7 +1,11 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Download, ShoppingBag } from 'lucide-react';
 import { Frame } from '@/components/layout/frame';
 import { SafeImage } from '@/components/ui/safe-image';
+import { BuyBox } from '@/components/marketplace/buy-box';
+import { PreviewButton } from '@/components/marketplace/preview-button';
+import { ProductCard } from '@/components/marketplace/product-card';
+import { ReleaseEmailForm } from '@/components/marketplace/release-email-form';
 import { ClaimFreeButton } from '@/components/marketplace/claim-free-button';
 import { ProductLogo } from '@/components/marketplace/product-logo';
 import { ProductReviews, type ProductReview } from '@/components/marketplace/product-reviews';
@@ -13,9 +17,19 @@ interface ProductShowcaseViewProps {
   /** The database row, when there is one. Only these products can be claimed or reviewed. */
   row: ProductData | null;
   reviews: ProductReview[];
+  /** The products inside, when this is a bundle. */
+  included: ProductData[];
 }
 
 function ShowcaseLink({ link, className }: { link: ProductLink; className: string }) {
+  if (link.href.endsWith('.zip')) {
+    return (
+      <a href={link.href} download className={className}>
+        {link.label}
+        <Download className="w-4 h-4" aria-hidden="true" />
+      </a>
+    );
+  }
   if (link.href.startsWith('/')) {
     return (
       <Link href={link.href} className={className}>
@@ -43,11 +57,27 @@ function Shot({ shot, sizes, priority = false }: { shot: ProductShot; sizes: str
   );
 }
 
+const STEPS_HEADING: Partial<Record<WefikProduct['action']['verb'], string>> = {
+  Install: 'How to install it',
+  Download: 'How to set it up',
+  Buy: 'How to use it',
+  Play: 'Ways to play',
+};
+
 const HERO_LINK = 'inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full text-[15px] font-semibold';
 
-export function ProductShowcaseView({ product, row, reviews }: ProductShowcaseViewProps) {
+export function ProductShowcaseView({ product, row, reviews, included }: ProductShowcaseViewProps) {
   const [heroShot, ...moreShots] = product.shots;
-  const [firstLink, ...otherLinks] = product.primaryLink ? [product.primaryLink, ...product.links] : product.links;
+  const isPaid = product.price === 'paid';
+  const isStoreProduct = product.delivery === 'store';
+  // Paid products lead with Buy; the rest lead with their own link
+  const links = [product.primaryLink, ...product.links].filter((link) => link !== undefined);
+  const firstLink = isPaid ? undefined : links[0];
+  const otherLinks = isPaid ? links : links.slice(1);
+  const price = row?.price_inr || product.priceInr || 0;
+  const partsTotal = included.reduce((sum, p) => sum + p.price_inr, 0);
+  const primaryClass = `${HERO_LINK} bg-[var(--on-product)] text-[var(--product)] hover:opacity-90 transition-opacity`;
+  const secondaryClass = `${HERO_LINK} border border-current hover:opacity-80 transition-opacity`;
 
   return (
     <div data-product={product.slug} className="space-y-16 sm:space-y-24">
@@ -57,24 +87,31 @@ export function ProductShowcaseView({ product, row, reviews }: ProductShowcaseVi
           <div>
             {product.logo && <ProductLogo src={product.logo} size={64} />}
             <p className="mt-6 eyebrow">
-              {product.category.name} · {STAGE_LABEL[product.stage]}
+              {product.category.name} · {isPaid && !row && product.stage === 'live' ? 'On sale soon' : STAGE_LABEL[product.stage]}
             </p>
             <h1 className="mt-3 font-display text-[40px] sm:text-[60px] leading-[1.04] font-medium tracking-[-0.035em]">
               {product.name}
             </h1>
             <p className="mt-4 max-w-[46ch] text-lg sm:text-xl leading-relaxed">{product.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {firstLink && (
-                <ShowcaseLink
-                  link={firstLink}
-                  className={`${HERO_LINK} bg-[var(--on-product)] text-[var(--product)] hover:opacity-90 transition-opacity`}
+              {isPaid && (
+                <a href="#buy" className={primaryClass}>
+                  <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                  {row ? 'Buy' : 'See license options'} · ₹{Math.round(price / 100).toLocaleString('en-IN')}
+                </a>
+              )}
+              {firstLink && <ShowcaseLink link={firstLink} className={primaryClass} />}
+              {product.demoUrl && (
+                <PreviewButton
+                  product={{ title: product.name, demo_url: product.demoUrl, category: product.category }}
+                  className={secondaryClass}
                 />
               )}
               {otherLinks.map((link) => (
                 <ShowcaseLink
                   key={link.href}
                   link={link}
-                  className={`${HERO_LINK} border border-current hover:opacity-80 transition-opacity`}
+                  className={secondaryClass}
                 />
               ))}
             </div>
@@ -83,6 +120,53 @@ export function ProductShowcaseView({ product, row, reviews }: ProductShowcaseVi
           {heroShot && <Shot shot={heroShot} priority sizes="(max-width: 1024px) 100vw, 50vw" />}
         </div>
       </header>
+
+      {included.length > 0 && (
+        <section aria-labelledby="included-heading">
+          <h2 id="included-heading" className="heading-2 text-[var(--text-primary)]">
+            What’s in the bundle
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {included.map((p) => (
+              <ProductCard key={p.id} {...p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Buying: only for products this shop sells and delivers */}
+      {isPaid && (
+        <section id="buy" aria-labelledby="buy-heading" className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
+          <div>
+            <h2 id="buy-heading" className="heading-2 text-[var(--text-primary)]">
+              What you get
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {[
+                ...(product.contents ?? included.map((p) => `${p.title}, with its own license`)),
+                'Use it for client work',
+                'Updates to this product at no extra cost',
+              ].map((item) => (
+                <li key={item} className="flex gap-3 text-[16px] text-[var(--text-secondary)]">
+                  <Check className="w-5 h-5 mt-0.5 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <BuyBox
+            product={{
+              id: row?.id ?? product.slug,
+              slug: product.slug,
+              title: product.name,
+              thumbnail_url: heroShot?.src ?? '',
+              price_inr: price,
+            }}
+            onSale={Boolean(row)}
+            saving={Math.max(0, partsTotal - price)}
+          />
+        </section>
+      )}
 
       {/* Problem and approach */}
       <section aria-label="Why we built it" className="grid gap-10 md:grid-cols-2 md:gap-16">
@@ -142,6 +226,40 @@ export function ProductShowcaseView({ product, row, reviews }: ProductShowcaseVi
         </Frame>
       </section>
 
+      {product.steps && (
+        <section aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="heading-2 text-[var(--text-primary)]">
+            {STEPS_HEADING[product.action.verb] ?? 'How to start'}
+          </h2>
+          <Frame className="mt-8">
+            <ol
+              className={`cells grid-cols-1 ${product.steps.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}
+            >
+              {product.steps.map((step, i) => (
+                <li key={step} className="p-6 sm:p-8">
+                  <span className="font-mono text-sm text-[var(--brand)]">{i + 1}</span>
+                  <p className="mt-3 text-[16px] leading-relaxed text-[var(--text-primary)]">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </Frame>
+        </section>
+      )}
+
+      {product.stage !== 'live' && (
+        <section aria-labelledby="release-heading" className="cf-card p-6 sm:p-10 grid gap-6 md:grid-cols-2 items-center">
+          <div>
+            <h2 id="release-heading" className="heading-3 text-[var(--text-primary)]">
+              Hear when it’s out
+            </h2>
+            <p className="mt-2 text-[16px] text-[var(--text-secondary)]">
+              One email when {product.name} is released, and news of our other releases.
+            </p>
+          </div>
+          <ReleaseEmailForm id={product.slug} />
+        </section>
+      )}
+
       <section aria-labelledby="facts-heading">
         <h2 id="facts-heading" className="heading-2 text-[var(--text-primary)]">
           Good to know
@@ -158,18 +276,20 @@ export function ProductShowcaseView({ product, row, reviews }: ProductShowcaseVi
             </div>
           ))}
         </dl>
-        {row?.is_free && (
+        {isStoreProduct && row?.is_free && (
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <ClaimFreeButton product={{ id: row.id, slug: row.slug }} />
             <p className="text-[15px] text-[var(--text-secondary)]">
-              Adds it to your Wefik World account, so you can review it.
+              Optional. Adds a license key to your account, so you can review it and find updates in one place.
             </p>
           </div>
         )}
       </section>
 
-      {row && (
+      {/* Reviews need a license from this shop, so other products only show the ones they already have */}
+      {row && (isStoreProduct || reviews.length > 0) && (
         <ProductReviews
+          canPost={isStoreProduct}
           product={{
             id: row.id,
             slug: row.slug,

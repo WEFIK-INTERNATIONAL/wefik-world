@@ -124,6 +124,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     ...others.filter((p) => p.category?.slug !== category?.slug),
   ].slice(0, 3);
 
+  const included = (catalogProduct?.includes ?? []).flatMap((includedSlug) => {
+    const entry = getCatalogProduct(includedSlug);
+    return others.find((p) => p.slug === includedSlug) ?? (entry ? catalogToProductData(entry) : []);
+  });
+
   const initialReviews = row ? await getApprovedReviews(row.id) : [];
 
   // JSON-LD Schemas
@@ -233,7 +238,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Product story, or the purchase view for products outside the catalogue */}
         {catalogProduct ? (
-          <ProductShowcaseView product={catalogProduct} row={row} reviews={initialReviews} />
+          <ProductShowcaseView product={catalogProduct} row={row} reviews={initialReviews} included={included} />
         ) : (
           <ProductDetailView product={product} initialReviews={initialReviews} />
         )}

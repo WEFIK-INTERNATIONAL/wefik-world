@@ -33,7 +33,7 @@ export default function ThemeForestAlternativePage() {
             ThemeForest is a marketplace of independent sellers with a very large choice of themes. WEFIK World is the opposite: a small catalogue where one team makes everything.
           </p>
           <p className="text-slate font-normal text-[15px] leading-relaxed">
-            If you need a ready-made theme today, ThemeForest is the better place to look, because we do not have themes on sale yet. If you want plugins, apps and tools from people you can talk to directly, start here.
+            If you need a WordPress theme or a very wide choice of designs, ThemeForest is the better place to look. If you want a finished HTML site for a local business, or plugins and apps from people you can talk to directly, start here.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function ThemeForestAlternativePage() {
               <tr>
                 <td className="py-3.5 pr-4 font-medium">What you will find</td>
                 <td className="py-3.5 px-4 text-center text-slate">Mostly website themes and templates</td>
-                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Plugins, extensions, apps and business tools</td>
+                <td className="py-3.5 px-4 text-center bg-lime/10 font-semibold text-deep-green">Plugins, apps, business tools and HTML templates</td>
               </tr>
               <tr>
                 <td className="py-3.5 pr-4 font-medium">Size of the catalogue</td>
