@@ -659,6 +659,12 @@ details > summary::-webkit-details-marker {
 [data-product="tend-clinic-template"] { --product: #12463F; --on-product: #F4F8F5; }
 [data-product="crumb-cafe-template"] { --product: #FFD9E0; --on-product: #4B1023; }
 [data-product="site-checkup-agency"] { --product: #2563EB; --on-product: #FFFFFF; }
+[data-product="werank"] { --product: #0F7A66; --on-product: #FFFFFF; }
+[data-product="wequeue"] { --product: #2563EB; --on-product: #FFFFFF; }
+[data-product="weloyal"] { --product: #E11D48; --on-product: #FFFFFF; }
+[data-product="weshots"] { --product: #EA580C; --on-product: #160800; }
+[data-product="local-business-bundle"] { --product: #4D7C0F; --on-product: #FFFFFF; }
+[data-product="agency-pack"] { --product: #1E2026; --on-product: #FFFFFF; }
 
 .product-panel {
   background: var(--product);

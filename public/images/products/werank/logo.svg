@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- WeRank by WEFIK: rising bars with a spark, for "can AI search read and cite you". Original artwork. -->
+  <rect width="64" height="64" rx="14" fill="#0B5E4F"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#0F7A66"/>
+  <rect x="14" y="36" width="8" height="14" rx="2.5" fill="#fff" opacity=".7"/>
+  <rect x="26" y="28" width="8" height="22" rx="2.5" fill="#fff" opacity=".85"/>
+  <rect x="38" y="20" width="8" height="30" rx="2.5" fill="#fff"/>
+  <path d="M47 9.5l1.6 4.4 4.4 1.6-4.4 1.6L47 21.5l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#B7F36B"/>
+</svg>

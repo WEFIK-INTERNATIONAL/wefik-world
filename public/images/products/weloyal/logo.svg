@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- WeLoyal by WEFIK: a wallet loyalty card with a star stamp. Original artwork. -->
+  <rect width="64" height="64" rx="14" fill="#BE123C"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#E11D48"/>
+  <rect x="11" y="18" width="42" height="28" rx="6" fill="#fff"/>
+  <rect x="11" y="24" width="42" height="5" fill="#FDA4AF"/>
+  <path d="M42 33.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill="#E11D48"/>
+  <rect x="16" y="35" width="14" height="3.5" rx="1.75" fill="#FDA4AF"/>
+  <rect x="16" y="40.5" width="9" height="3" rx="1.5" fill="#FECDD3"/>
+</svg>

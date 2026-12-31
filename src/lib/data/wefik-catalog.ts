@@ -594,6 +594,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     price: 'unlisted',
     action: { verb: 'View', note: 'Not released yet' },
     tagline: 'Checks whether AI search can read and cite your website, and says what to change.',
+    logo: logo('werank'),
     seoTitle: 'WeRank: Check If AI Search Can Cite Your Site',
     seoDescription:
       'WeRank checks whether AI assistants can read and cite your website, and says what to change. In progress, with no public app yet.',
@@ -683,6 +684,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     price: 'unlisted',
     action: { verb: 'View', note: 'Planned' },
     tagline: 'The waiting room, moved to the customer’s phone.',
+    logo: logo('wequeue'),
     seoTitle: 'WeQueue: Live Queue for Walk-in Businesses',
     seoDescription:
       'Let customers join a queue from a QR code and watch their place move. Planned for clinics, salons, barbershops and labs. Not built yet.',
@@ -709,6 +711,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     price: 'unlisted',
     action: { verb: 'View', note: 'Planned' },
     tagline: 'Loyalty cards that live in Apple Wallet and Google Wallet.',
+    logo: logo('weloyal'),
     seoTitle: 'WeLoyal: Loyalty Cards in Phone Wallets',
     seoDescription:
       'Shop loyalty cards that live in Apple Wallet and Google Wallet, with no app to install. Planned for cafes, salons and gyms. Not built yet.',
@@ -735,6 +738,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     price: 'unlisted',
     action: { verb: 'View', note: 'Planned' },
     tagline: 'Event photos delivered to the guests who are in them.',
+    logo: logo('weshots'),
     seoTitle: 'WeShots: Event Photo Galleries for Guests',
     seoDescription:
       'Branded event galleries that help guests find their own photos, only if they opt in. Planned, and waiting on a privacy review.',
@@ -970,6 +974,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     action: { verb: 'Buy', note: 'Three templates' },
     includes: ['forge-gym-template', 'meadow-school-template', 'tend-clinic-template'],
     tagline: 'The gym, school and clinic templates together, for less than buying each one.',
+    logo: logo('local-business-bundle'),
     seoTitle: 'Local Business Website Template Bundle',
     seoDescription:
       'Three HTML website templates in one bundle: Forge for gyms, Meadow for schools and Tend for clinics. Fifteen pages, one payment, no subscription.',
@@ -1030,6 +1035,7 @@ export const WEFIK_CATALOG: WefikProduct[] = [
     action: { verb: 'View', note: 'Pro bundle' },
     includes: ['site-checkup-agency', 'forge-gym-template', 'meadow-school-template', 'tend-clinic-template'],
     tagline: 'Build client sites and look after them: every paid template plus the Pro security add-on.',
+    logo: logo('agency-pack'),
     seoTitle: 'Agency Pack: Templates & WordPress Pro Bundle',
     seoDescription:
       'A planned bundle for web agencies: all three business website templates plus the Site Checkup Agency add-on for WordPress. Not on sale yet.',
