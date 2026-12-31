@@ -29,7 +29,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'Pricing', href: '/pricing' },
       { label: 'Contact', href: '/contact' },
       { label: 'Brand assets', href: '/brand-assets' },
-      { label: 'ThemeForest alternative', href: '/themeforest-alternative' },
       { label: 'Wefik agency', href: 'https://wefik.in', external: true },
     ],
   },
