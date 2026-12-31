@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { checkRateLimit } from '@/lib/redis';
+import { checkRateLimit, redis } from '@/lib/redis';
 import { escapeHtml } from '@/lib/sanitize';
 import { AFFECTED_ASSETS, isKnownAsset } from '@/lib/security-assets';
 import {
@@ -13,6 +13,21 @@ import {
 } from '@/lib/security-report';
 
 const MAX_BODY_BYTES = 32 * 1024;
+
+// When Redis isn't configured the shared limiter refuses everything, which
+// would block every report. Fall back to a per-instance limit instead.
+const localHits = new Map<string, { count: number; at: number }>();
+function localLimit(ip: string, limit = 5, windowMs = 60_000): boolean {
+  const now = Date.now();
+  for (const [k, v] of localHits) if (now - v.at > windowMs) localHits.delete(k);
+  const hit = localHits.get(ip);
+  if (!hit) {
+    localHits.set(ip, { count: 1, at: now });
+    return true;
+  }
+  hit.count += 1;
+  return hit.count <= limit;
+}
 
 function allowedOrigin(req: Request): boolean {
   const origin = req.headers.get('origin');
@@ -64,8 +79,8 @@ export async function POST(request: Request) {
   if (!allowedOrigin(request)) return NextResponse.json({ error: 'Invalid origin.' }, { status: 403 });
 
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  const rl = await checkRateLimit(`security-report:${ip}`, 5, 60);
-  if (!rl.success) {
+  const allowed = redis ? (await checkRateLimit(`security-report:${ip}`, 5, 60)).success : localLimit(ip);
+  if (!allowed) {
     return NextResponse.json({ error: 'Too many reports at once. Please wait a minute.' }, { status: 429 });
   }
 
