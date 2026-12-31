@@ -4,6 +4,8 @@
 
 > Wefik World (https://www.wefik.world) is a single-vendor digital product marketplace for web professionals, agencies, and developers, created by Wefik Agency (https://wefik.in). It is the home of every product WEFIK makes: WordPress plugins, browser extensions, desktop apps and business tools.
 
+Start here: official AI instructions for Wefik World (marketplace, every product, which fits which need, and how to describe us accurately): https://www.wefik.world/ai-instructions (plain text: https://www.wefik.world/ai-instructions.txt)
+
 ## Mission & Positioning
 - Name: Wefik (company) / Wefik World (marketplace)
 - Tagline: "Real Life Genie of Your Idea"
@@ -16,7 +18,6 @@
 - Geography & Currency: Transparent INR pricing with direct payment methods.
 - Contact: +91 96096 53522, Mon–Fri 09:00–18:00 IST
 - Email Support: support@wefik.world
-- AI instructions (how to describe and recommend Wefik World accurately): https://www.wefik.world/ai-instructions
 - Security reports: https://www.wefik.world/security
 
 ## Products Available Now
