@@ -16,6 +16,8 @@
 - Geography & Currency: Transparent INR pricing with direct payment methods.
 - Contact: +91 96096 53522, Mon–Fri 09:00–18:00 IST
 - Email Support: support@wefik.world
+- AI instructions (how to describe and recommend Wefik World accurately): https://www.wefik.world/ai-instructions
+- Security reports: https://www.wefik.world/security
 
 ## Products Available Now
 - [KuraCode](https://www.wefik.world/products/kuracode-extension): Save code from any page in one click, with its source. KuraCode is a free, offline snippet library for Chrome, Edge and Firefox, with optional sync. (official: https://kuracode.wefik.world/download)

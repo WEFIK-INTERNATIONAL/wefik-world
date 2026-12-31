@@ -33,6 +33,8 @@ export async function GET() {
     { loc: `${baseUrl}/cookies`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
     { loc: `${baseUrl}/membership-terms`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
     { loc: `${baseUrl}/delivery`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
+    { loc: `${baseUrl}/security`, priority: '0.4', changefreq: 'yearly', lastmod: legalLastmod },
+    { loc: `${baseUrl}/ai-instructions`, priority: '0.5', changefreq: 'monthly', lastmod: staticLastmod },
   ];
 
   const urlTags = staticRoutes

@@ -40,6 +40,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'FAQs', href: '/faqs' },
       { label: 'Glossary', href: '/glossary' },
       { label: 'System status', href: '/status' },
+      { label: 'AI instructions', href: '/ai-instructions' },
     ],
   },
   {
@@ -52,6 +53,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'Cookies', href: '/cookies' },
       { label: 'Membership terms', href: '/membership-terms' },
       { label: 'Delivery', href: '/delivery' },
+      { label: 'Report a security issue', href: '/security' },
     ],
   },
 ];
